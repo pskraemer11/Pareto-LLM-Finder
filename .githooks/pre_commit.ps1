@@ -48,6 +48,10 @@ foreach ($file in $staged) {
 }
 if ($hits -eq 0) { Write-Info 'keine Geheimnis-Muster gefunden.' }
 
+Write-Info 'TOML-Pruefung ...'
+& python -c "import tomllib,pathlib,sys; [tomllib.loads(pathlib.Path(p).read_text(encoding='utf-8')) for p in sys.argv[1:]]" automation/automation.toml
+if ($LASTEXITCODE -ne 0) { Write-Fail 'automation/automation.toml ist kein gueltiges TOML.' }
+
 Write-Info 'Ruff-Pruefung ...'
 & python -m ruff check .
 if ($LASTEXITCODE -ne 0) { Write-Fail 'Ruff hat Befunde gemeldet (siehe Ausgabe oben).' }
