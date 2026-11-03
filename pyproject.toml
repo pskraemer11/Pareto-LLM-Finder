@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# Historische Review-Belege, archivierte Einmal-Skripte und Sicherungskopien sind
+# Nachweis, nicht laufender Code, und werden nicht gelintet.
+extend-exclude = [
+    "review",
+    "backups",
+    "automation/archive",
+]
+
+[tool.ruff.lint]
+# Ruff-Standardregelwerk (Syntax- und Namefehler), bewusst eng gehalten.
+select = ["E4", "E7", "E9", "F"]

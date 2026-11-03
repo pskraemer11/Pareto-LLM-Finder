@@ -1,0 +1,24 @@
+# --- Python / Tooling ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- LibreOffice / Excel ---
+.~lock.*
+~$*.xlsx
+*.xlsx#
+
+# --- Regenerierbare QA-Render-, Profil- und Testartefakte ---
+# Nachweis und Hashes stehen in review\*.md sowie in der SHA-256-Tabelle des
+# PROJECT_MANIFEST.md; die Dateien selbst sind jederzeit neu erzeugbar.
+qa/
+review/qa/
+review/lo_*/
+review/uno_*/
+review/recalc_*/
+review/render_*/
+**/lo-profile*/
+**/lo_profile*/
+**/uno_chart_profile*/

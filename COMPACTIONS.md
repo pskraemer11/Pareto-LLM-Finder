@@ -1,0 +1,72 @@
+=============== Compaction 14.10.2026 / 14:20 ================
+## Objective
+- **Current:** Production-ready monthly model/price comparison, preserving complete AA benchmark coverage while narrowing the OpenRouter price catalog.
+- **Completed:** V22 workbook repair evidence recorded; next-run OpenRouter API filter set in the refresh code, project instructions, and active monthly automation.
+
+## Important Details
+- **Decision:** Use `https://openrouter.ai/api/v1/models?category=programming&max_price=1&zdr=true`. `max_price` limits prompt/input price to $1/M tokens, not output price; `zdr=true` selects models with ZDR endpoints. Account guardrails remain additional. Filter applies only to OpenRouter; keep the AA dataset and unmatched AA-only rows.
+- **Bug / Finding:** V22 connects E4 to chart boundary helper series and withholds task cost when cache-read price is missing; such rows stay out of chart/Pareto. The review reports 208 cost-verified candidates and 9 Pareto points. A fresh post-save LibreOffice reopen remains `qa_pending` after a crash/UNO rejection.
+- **Verification:** Filtered URL, request key forwarding, and provenance passed an offline mocked-fetch test; Python compile and project/active-automation TOML checks passed. No live API request or workbook refresh was performed for the filter change.
+
+## Work State
+### Completed / Active / Blocked
+- Completed: Active automation `monatlicher-preis-und-benchmark-abgleich` updated and remains ACTIVE on its existing monthly schedule; pre-change copies of the three project automation files were saved.
+- Active: V22 is the newest workbook artifact; AA coverage is intentionally not filtered by the OpenRouter query.
+- Blocked: None. V22’s independent LibreOffice fresh-reopen QA is pending, not passed.
+
+## Next Move
+1. On the next authorized refresh, fetch the filtered OpenRouter catalog, record count and exact-match coverage, keep AA-only rows, and rerun workbook/Calc QA including a fresh LibreOffice reopen.
+
+## Relevant Files
+- `automation/refresh_workbook_20261013.py`: filtered OpenRouter request and query provenance.
+- `automation/memory.md`, `automation/automation.toml`: future-run policy and query scope.
+- `review/workbook_chart_and_cache_fix_20261014_v22.md`: V22 evidence and remaining QA caveat.
+- `workbook/Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_20261014_v22.xlsx`: latest workbook artifact.
+- `CHANGELOG.md`: file-level record for this compaction.
+
+=============== Compaction 15.10.2026 / 17:35 ===============
+## Objective
+- **Completed:** Prevent the AA Coding chart from being displaced or hidden after changing E4 and recalculating in LibreOffice Calc.
+
+## Root Cause
+- In V26, the Intelligence chart anchor was inside the hidden helper columns O:AN while the Coding chart began in visible column AO. Calc collapsed the hidden columns during its XLSX roundtrip, placing both charts at the same visible X position. The Coding chart was then pushed down to roughly row 97, outside the initially visible area.
+- F9 changes the filtered point data; the apparent disappearance was a chart-layout collision, not missing benchmark or cost data.
+
+## Changes and Verification
+- The generator now anchors the charts at AO5 and AZ5. The UNO postprocessor additionally aligns their native DrawPage shapes side by side, after calculation and before save.
+- V28 preserves E4=30. On an isolated copy, changing E4 to 50 and recalculating changed visible pairs from 142/68 (Intelligence/Coding) to 179/90. After Calc save/reopen, both charts remained with 12 and 10 series, side-by-side anchors, working boundary series, zero formula errors, and valid ZIP structure.
+- A single-sheet A3 landscape Calc PDF render visually showed both charts, Pareto labels and USD axes. The ordinary sheet-capture tool still selected another sheet and was not used as evidence.
+- Original V27 remained unchanged; a byte-identical backup was created before V28.
+
+## Work State
+- **Latest output:** `workbook\Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_20261015_v28.xlsx`.
+- **Report:** `review\workbook_chart_position_after_f9_20261015_v28.md`.
+- **Source changes:** `automation\refresh_workbook_20261013.py`, `automation\apply_calc_xy_labels.py`, and `automation\memory.md`.
+- **Next:** Use the same visible-anchor and post-Calc placement procedure for future refreshes; preserve the user-facing workbook as a separate external synchronization step.
+
+=============== Compaction 03.11.2026 / 03.11.2026 18:38 ===============
+## Objective
+- **Completed:** Die monatliche Automation wieder lauffaehig machen: still abgebrochene Laeufe vom 01.10. und 01.11.2026 diagnostizieren, die aktive Konfiguration an den Projektstand angleichen und den Termin gegen einen geschlossenen Rechner bzw. eine geschlossene App absichern.
+
+## Root Cause
+- Der Lauf vom 01.11.2026 startete erst um 15:43 statt 09:00 Uhr, weil die Codex-App um 09:00 nicht aktiv war (erste Session des Tages 14:51). Der Lauf brach nach 30 Sekunden ab; der Turn blieb ohne Fehlermeldung auf `inProgress`, es gab keine Workbook- und keine Memory-Aenderung.
+- Die aktive App-Konfiguration enthielt in `cwds` nur `...\Python-Projekte\Benchmarks`, sodass der kanonische Projektordner fuer den Lauf nur lesbar war. `target.project_id` zeigte auf die nicht mehr existierende ID `b1bf0891-d06d-4d0b-9289-0c577acca48d`. Das Modellfeld wurde nicht durchgesetzt (01.10.: `gpt-5.6-luna`/openai als damaliger globaler Standard; 01.11.: `deepseek/deepseek-v4.1-flash-1017`/openrouter).
+- Der Prompt verlangte den `OPENROUTER_MANAGEMENT_KEY` und verbot den `OPENROUTER_API_KEY` fuer Benchmarkabfragen, obwohl die Policy ihn als nicht erforderlich fuehrt. Die Schnittstelle akzeptiert den normalen API-Key (am 03.11.2026 verifiziert).
+
+## Changes and Verification
+- App- und Projektkonfiguration: `cwds` um den kanonischen Projektordner erweitert, `target.project_id` auf `01a135c2-1b1e-7272-adbd-ce2c3ff9b76a` gesetzt, `model` provider-qualifiziert auf `opencode-go/gpt-6-luna` (im aktuellen Proxy-Katalog vorhanden), `published_workbook`, `working_workbook` und `openrouter_log` auf real existierende Dateien gezogen, AA-Snapshot-Fallback auf den Stand 13.10.2026 aktualisiert.
+- App-Memory mit der Projektkopie synchronisiert (13 auf 23 Abschnitte); Prompt- und Policy-Widerspruch zum Management-Key entfernt. Backups in beiden Ordnern.
+- Absicherung Termin: Windows-Aufgabe `Codex Desktop Autostart (Monatslauf)` startet die App bei der Anmeldung (Verzögerung 2 Minuten); Waechter-Automation `monatlicher-preis-und-benchmark-abgleich-watchdog` prueft am 2. des Monats 14:00 den Stand und holt einen ausgefallenen Lauf nach.
+- Verifiziert: TOML-Parse beider Automationsdateien, Memory-Identitaet Projekt/App, Probelauf von `check_monthly_run_status.py` (erkennt den 01.11.-Abbruch als `stalled`), manueller Start der Aufgabenplanung (`LastTaskResult 0`), Live-Abruf von `/api/v1/benchmarks` (HTTP 200, 41/152/109 Datensaetze) und `/api/v2/language/models/free` (HTTP 200, 4 Seiten).
+
+## Work State
+- **Naechster Termin:** 01.12.2026 14:00 (Monatslauf), 02.12.2026 14:00 (Waechter) - beide Termine am 03.11.2026 auf Nutzerwunsch in den Nachmittag verlegt.
+- **Entschieden 03.11.2026:** Datierte Dateinamen bleiben; jede freigegebene Synchronisierung erzeugt eine neue datierte Datei im selben Publikationsordner, bestehende werden nie ueberschrieben, aeltere bleiben bis zur ausdruecklichen Loeschungsanweisung liegen. Die Konfiguration nutzt dafuer Ordner und Namensmuster statt eines festen Dateinamens. Neustart der Codex-App noetig, damit die App die neuen Automationsdateien und die Task-Konfiguration einliest.
+- **Archiviert (03.11.2026):** Die Einmal-Artefakte des Workbook-Refreshs vom 13.10.2026 (`refresh_workbook_20261013.py` und drei Vorstaende) liegen jetzt unter `automation/archive/` mit README. Der Monatslauf verweist nicht darauf; `automation/apply_calc_xy_labels.py` bleibt im aktiven Ordner.
+- **Hinweis:** Artificial Analysis schaltet die geerbten `/api/v2/data/*`-Endpunkte am 04.11.2026 ab (danach HTTP 410). Das Projekt nutzt bereits den unterstuetzten Ersatzendpunkt `/api/v2/language/models/free`.
+
+## Relevant Files
+- `automation/automation.toml`, `automation/memory.md`: kanonische Projektkopie der Automationskonfiguration und der Policy.
+- `automation/check_monthly_run_status.py`: Statuspruefung fuer den Waechter.
+- `automation/start_codex_app.ps1`: Startskript der Anmeldeaufgabe.
+- `PROJECT_MANIFEST.md`, `CHANGELOG.md`: Dokumentation und Dateinachweis.

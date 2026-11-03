@@ -1,0 +1,407 @@
+{
+  "review_version": "1.0",
+  "workbook": "$HOME\\Python-Projekte\\automatisierter Benchmark-Abgleich\\workbook\\Preisvergleich OpenCode Go+Zen, Marktplätze.xlsx",
+  "reviewed_at": "2026-10-13T17:10:59.906118+02:00",
+  "freshness_days": 31,
+  "verdict": "needs revision",
+  "sheets": [
+    "whichllm - local Bench",
+    "Benchmarks",
+    "OpenCode Zen",
+    "OpenAI_ChatGPT",
+    "Vergleich Marktplätze",
+    "OpenRouter Free"
+  ],
+  "sheet_dimensions": {
+    "whichllm - local Bench": {
+      "rows": 1026,
+      "columns": 257
+    },
+    "Benchmarks": {
+      "rows": 43,
+      "columns": 257
+    },
+    "OpenCode Zen": {
+      "rows": 145,
+      "columns": 258
+    },
+    "OpenAI_ChatGPT": {
+      "rows": 55,
+      "columns": 16
+    },
+    "Vergleich Marktplätze": {
+      "rows": 112,
+      "columns": 16384
+    },
+    "OpenRouter Free": {
+      "rows": 32,
+      "columns": 13
+    }
+  },
+  "zip_testzip": null,
+  "formula_error_count": 0,
+  "stale_date_count": 7,
+  "source_date_hits": [
+    {
+      "text": "01.09.2026",
+      "date": "2026-09-01",
+      "age_days": "42"
+    },
+    {
+      "text": "01.09.2026",
+      "date": "2026-09-01",
+      "age_days": "42"
+    },
+    {
+      "text": "01.09.2026",
+      "date": "2026-09-01",
+      "age_days": "42"
+    },
+    {
+      "text": "01.09.2026",
+      "date": "2026-09-01",
+      "age_days": "42"
+    },
+    {
+      "text": "27.08.2026",
+      "date": "2026-08-27",
+      "age_days": "47"
+    },
+    {
+      "text": "27.08.2026",
+      "date": "2026-08-27",
+      "age_days": "47"
+    },
+    {
+      "text": "27.08.2026",
+      "date": "2026-08-27",
+      "age_days": "47"
+    }
+  ],
+  "findings": [
+    {
+      "code": "freshness",
+      "severity": "high",
+      "confidence": "high",
+      "message": "The workbook contains dated source sections older than the configured freshness window.",
+      "evidence": [
+        {
+          "text": "01.09.2026",
+          "date": "2026-09-01",
+          "age_days": "42"
+        },
+        {
+          "text": "01.09.2026",
+          "date": "2026-09-01",
+          "age_days": "42"
+        },
+        {
+          "text": "01.09.2026",
+          "date": "2026-09-01",
+          "age_days": "42"
+        },
+        {
+          "text": "01.09.2026",
+          "date": "2026-09-01",
+          "age_days": "42"
+        },
+        {
+          "text": "27.08.2026",
+          "date": "2026-08-27",
+          "age_days": "47"
+        },
+        {
+          "text": "27.08.2026",
+          "date": "2026-08-27",
+          "age_days": "47"
+        },
+        {
+          "text": "27.08.2026",
+          "date": "2026-08-27",
+          "age_days": "47"
+        }
+      ],
+      "remediation": "Refresh each stale provider section and retain an explicit as-of/retrieval field."
+    },
+    {
+      "code": "scope-openai-block",
+      "severity": "medium",
+      "confidence": "high",
+      "message": "The central comparison contains an OpenAI-direct provider block although the target comparison is centered on OpenCode Zen/Go and OpenRouter.",
+      "evidence": [
+        "L2"
+      ],
+      "remediation": "Keep non-target providers in a clearly historical/separate section or remove them from the central provider comparison."
+    },
+    {
+      "code": "identity-columns",
+      "severity": "high",
+      "confidence": "high",
+      "message": "No explicit provider model-ID/permaslug field was found in the central comparison headers.",
+      "evidence": [
+        "model id",
+        "provider model",
+        "permaslug",
+        "provider-id"
+      ],
+      "remediation": "Add exact provider IDs to the central model grain; do not rely on display names or free-form match notes."
+    },
+    {
+      "code": "benchmark-provenance",
+      "severity": "high",
+      "confidence": "high",
+      "message": "Separate benchmark-source and transport-source fields are missing from the central comparison headers.",
+      "evidence": {
+        "benchmark_source": [
+          "benchmark source",
+          "benchmark_source"
+        ],
+        "transport_source": [
+          "transport source",
+          "transport_source"
+        ]
+      },
+      "remediation": "Add source, transport, as-of/version, fallback level, and snapshot metadata as explicit columns or source records."
+    },
+    {
+      "code": "retrieval-metadata",
+      "severity": "medium",
+      "confidence": "high",
+      "message": "Per-source retrieval/as-of metadata is not explicit enough for a recurring update.",
+      "evidence": [
+        "retrieved",
+        "retrieval",
+        "abruf",
+        "as_of",
+        "as of"
+      ],
+      "remediation": "Store retrieval time and source as-of/version for every provider section."
+    },
+    {
+      "code": "local-lmstudio",
+      "severity": "high",
+      "confidence": "high",
+      "message": "The workbook has no explicit evidence of the standalone LM Studio main-model inventory.",
+      "evidence": [
+        "lm studio",
+        "model-list.json",
+        "gguf-liste",
+        "installed",
+        "inventory"
+      ],
+      "remediation": "Integrate the reconciled LM Studio candidate list and exact local identities; a whichllm hardware/recommendation sheet is insufficient."
+    },
+    {
+      "code": "math-fields",
+      "severity": "high",
+      "confidence": "high",
+      "message": "The central comparison has no dedicated MATH-500/AIME/GPQA benchmark fields.",
+      "evidence": [
+        "legacy math / knowledge"
+      ],
+      "remediation": "Add separate exact benchmark columns and provenance; keep legacy math/knowledge material historical or out of scope."
+    },
+    {
+      "code": "knowledge-scope",
+      "severity": "medium",
+      "confidence": "high",
+      "message": "Knowledge scoring remains in the central benchmark header even though Knowledge indices are out of scope.",
+      "evidence": [
+        "legacy math / knowledge"
+      ],
+      "remediation": "Remove it from the active ranking or label it strictly historical/out of scope."
+    },
+    {
+      "code": "cost-magic-number",
+      "severity": "medium",
+      "confidence": "high",
+      "message": "Cost formulas contain a fixed cache multiplier whose empirical derivation is not documented in the workbook.",
+      "evidence": {
+        "formula_cells": [
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F7",
+            "formula": "=IF(COUNTA(B7:E7)>0,B7+(C7+E7)/3+10*D7,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F8",
+            "formula": "=IF(COUNTA(B8:E8)>0,B8+(C8+E8)/3+10*D8,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F9",
+            "formula": "=IF(COUNTA(B9:E9)>0,B9+(C9+E9)/3+10*D9,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F10",
+            "formula": "=IF(COUNTA(B10:E10)>0,B10+(C10+E10)/3+10*D10,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F11",
+            "formula": "=IF(COUNTA(B11:E11)>0,B11+(C11+E11)/3+10*D11,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F12",
+            "formula": "=IF(COUNTA(B12:E12)>0,B12+(C12+E12)/3+10*D12,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F13",
+            "formula": "=IF(COUNTA(B13:E13)>0,B13+(C13+E13)/3+10*D13,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F14",
+            "formula": "=IF(COUNTA(B14:E14)>0,B14+(C14+E14)/3+10*D14,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F15",
+            "formula": "=IF(COUNTA(B15:E15)>0,B15+(C15+E15)/3+10*D15,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F16",
+            "formula": "=IF(COUNTA(B16:E16)>0,B16+(C16+E16)/3+10*D16,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F17",
+            "formula": "=IF(COUNTA(B17:E17)>0,B17+(C17+E17)/3+10*D17,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F18",
+            "formula": "=IF(COUNTA(B18:E18)>0,B18+(C18+E18)/3+10*D18,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F19",
+            "formula": "=IF(COUNTA(B19:E19)>0,B19+(C19+E19)/3+10*D19,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F20",
+            "formula": "=IF(COUNTA(B20:E20)>0,B20+(C20+E20)/3+10*D20,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F21",
+            "formula": "=IF(COUNTA(B21:E21)>0,B21+(C21+E21)/3+10*D21,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F22",
+            "formula": "=IF(COUNTA(B22:E22)>0,B22+(C22+E22)/3+10*D22,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F23",
+            "formula": "=IF(COUNTA(B23:E23)>0,B23+(C23+E23)/3+10*D23,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F24",
+            "formula": "=IF(COUNTA(B24:E24)>0,B24+(C24+E24)/3+10*D24,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F25",
+            "formula": "=IF(COUNTA(B25:E25)>0,B25+(C25+E25)/3+10*D25,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F26",
+            "formula": "=IF(COUNTA(B26:E26)>0,B26+(C26+E26)/3+10*D26,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F27",
+            "formula": "=IF(COUNTA(B27:E27)>0,B27+(C27+E27)/3+10*D27,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F28",
+            "formula": "=IF(COUNTA(B28:E28)>0,B28+(C28+E28)/3+10*D28,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F29",
+            "formula": "=IF(COUNTA(B29:E29)>0,B29+(C29+E29)/3+10*D29,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F30",
+            "formula": "=IF(COUNTA(B30:E30)>0,B30+(C30+E30)/3+10*D30,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F31",
+            "formula": "=IF(COUNTA(B31:E31)>0,B31+(C31+E31)/3+10*D31,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F32",
+            "formula": "=IF(COUNTA(B32:E32)>0,B32+(C32+E32)/3+10*D32,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F33",
+            "formula": "=IF(COUNTA(B33:E33)>0,B33+(C33+E33)/3+10*D33,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F34",
+            "formula": "=IF(COUNTA(B34:E34)>0,B34+(C34+E34)/3+10*D34,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F35",
+            "formula": "=IF(COUNTA(B35:E35)>0,B35+(C35+E35)/3+10*D35,\"\")"
+          },
+          {
+            "sheet": "OpenCode Zen",
+            "cell": "F36",
+            "formula": "=IF(COUNTA(B36:E36)>0,B36+(C36+E36)/3+10*D36,\"\")"
+          }
+        ],
+        "documentation_markers": {
+          "openrouter": true,
+          "log": true,
+          "sample": false,
+          "empirical_derivation": false
+        }
+      },
+      "remediation": "Document the OpenRouter-log period, sample size, task mix, derivation, units, outlier handling, and refresh rule; retain the formula only if the derivation is reproducible."
+    },
+    {
+      "code": "aa-snapshot",
+      "severity": "medium",
+      "confidence": "high",
+      "message": "AA API endpoint and content-hash metadata are not both visible in the workbook.",
+      "evidence": {
+        "aa_api_endpoint": false,
+        "content_hash": false,
+        "snapshot_marker": true
+      },
+      "remediation": "Record the API URL, retrieval time, index version, row count, and content hash in provenance."
+    }
+  ],
+  "checks": {
+    "openpyxl_reopen": true,
+    "zip_integrity": true,
+    "formula_error_tokens": true,
+    "cost_formula_documentation": {
+      "openrouter": true,
+      "log": true,
+      "sample": false,
+      "empirical_derivation": false
+    },
+    "render_check": "not_run_by_python_helper",
+    "semantic_conformance": "needs revision"
+  }
+}

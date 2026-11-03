@@ -1,0 +1,258 @@
+Lauf 2026-09-01 11:50 Europe/Berlin
+
+- Arbeitsmappe aktualisiert: "$HOME\Documents\Computer+Handy\AI-Grundsatz_u_Prompting\Preise (Online)\Preisvergleich OpenCode Go+Zen, Marktplätze.xlsx"
+- Backup erstellt: "Preisvergleich OpenCode Go+Zen, Marktplätze.backup_20260901_114914.xlsx"
+- OpenCode Go/Zen Preise und Modell-/Quellenhinweise auf Stand 01.09.2026 gebracht; offizielle Quellen: https://opencode.ai/docs/de/go/ und https://opencode.ai/docs/zen/.
+- AA öffentliche Evaluationsseiten verwendet: livecodebench, scicode, terminalbench-v2-1, ifbench, math-500. Nur exakte aktuell sichtbare Modell-/Effort-Treffer übernommen; übrige alte Benchmarkwerte in Go/Zen als unverified markiert.
+- Bestätigte AA-Treffer: MiniMax M3 Terminal 65.1685 / IFBench 82.8571; Nemotron 3 Ultra Terminal 53.9326 / IFBench 81.36; DeepSeek V4 Pro Terminal 78.6517; GPT 5.6 Luna Terminal 80.8989; GPT 5.6 Terra Terminal 88.0150; Kimi K3 Terminal 85.0187.
+- Bestehenden Formeldefekt Vergleich Marktplätze!F17 korrigiert; fehlende Go-F23-Formel ergänzt; Zen-Gewichtssummen für komplett leere Preiszeilen bleiben leer statt 0.
+- QA: openpyxl reopen, ZIP testzip, Formel-Fehlertoken-Scan und LibreOffice PDF/PNG-Sichtprüfung bestanden. PDF liegt temporär unter $HOME\AppData\Local\Temp\opencode_workbook_qa.
+- Empire-Routingpolitik geprüft: exakte Identitäts-Joins, getrennte Preis-/Benchmark-Evidenz, Quellenfrische/Status, keine Fuzzy-Fallbacks; API-Schlüssel nicht gelesen oder ausgegeben. Andere Marketplace-Preiszeilen behalten ihren letzten dokumentierten Stand und sind explizit als nicht automatisch aktuell bestätigt vermerkt.
+
+## Aktualisierter Auftrag ab 30.09.2026
+
+Auftrag aktualisiert: 2026-09-30 18:39:49 Europe/Berlin; OpenRouter ergänzt im selben Lauf.
+
+Arbeite regelmäßig im kanonischen Projektordner `$HOME\Python-Projekte\automatisierter Benchmark-Abgleich` an der dortigen Arbeitskopie `workbook\Preisvergleich OpenCode Go+Zen, Marktplätze.xlsx`. Die externe Veröffentlichungsdatei `$HOME\Documents\Computer+Handy\AI-Grundsatz_u_Prompting\Preise (Online)\Preisvergleich OpenCode Go+Zen, Marktplätze.xlsx` darf nur nach ausdrücklicher Synchronisationsfreigabe aktualisiert werden. Ziel ist eine gemeinsame, quellenbasierte Übersicht aus:
+
+1. extern gerouteten Modellen, insbesondere OpenRouter und anderen dokumentierten Marktplätzen, mit Schwerpunkt auf Modellen bis zu mittlerer Größe/Preisklasse und auf der Pareto-Grenze aus Artificial-Analysis-Intelligence, Agentic Coding und Kosten je Aufgabe;
+2. den tatsächlich lokal in LM Studio installierten generativen Text-, Chat-, Coding- und Agentic-Modellen als Basismodellbestand.
+
+### Externe Modelle und Artificial Analysis
+
+- Artificial Analysis bevorzugt über die offizielle JSON-API aktualisieren, nicht durch Scraping der Webansicht. Dokumentation: https://artificialanalysis.ai/data-api/docs#getLanguageModelsFree.
+- Den API-Key ausschließlich aus der Umgebungsvariable `ARTIFICIAL_ANALYSIS_API_KEY` beziehen. Nie ausgeben, loggen, in die Arbeitsmappe schreiben oder in Snapshot-/Zwischendateien speichern.
+- Die lokale Referenzdatei im Projekt ist `$HOME\Python-Projekte\automatisierter Benchmark-Abgleich\data\arificial-analysis-models-30-09-2026.json`; vor jeder Verwendung Aktualität, Struktur, Abrufzeit und Herkunft prüfen. Bei einer neueren API-Antwort die aktuelle Antwort verwenden und die URL/Abrufzeit dokumentieren.
+- Die AA-Daten als Primärquelle für Modellidentität, Intelligence-/Coding-/Agentic-Indizes, verfügbare Evaluationen und – sofern geliefert – Kosten-/Preisfelder verwenden. `null`, fehlende oder nicht gemessene Werte bleiben leer bzw. `unverified`, niemals 0.
+- Anbieterpreise separat aus den jeweiligen offiziellen Preis-/Modellendpunkten oder Herstellerdokumentationen erfassen. Preisquelle und AA-Benchmarkquelle nicht vermischen.
+- Die Preis-/Benchmark-Grain bleibt die exakte Modellidentität: `Publisher/Modellname@Quantisierung` für lokale Modelle und die exakte Provider-/Modellvariante für externe Modelle. Release-, Reasoning-, Kontext- und Free-/Paid-Varianten getrennt halten; kein Fuzzy-Fallback auf ähnliche Modelle.
+- Die Pareto-Auswahl auf einem transparent dokumentierten Kosten-je-Aufgabe-Proxy durchführen. Tokenpreise, Tokenannahmen und AA-offizielle Taskkosten klar trennen; die verwendete Formel, Einheiten, Datum und Ausschlussgründe in der Arbeitsmappe festhalten.
+
+### OpenRouter als externe Preis- und Modellquelle
+
+- OpenRouter neben OpenCode Zen ausdrücklich als externe Preis-/Modellquelle erfassen. Die Preise der ausgewählten OpenRouter-Modelle müssen in derselben Excel-Arbeitsmappe neben den Zen-Preisen stehen, mit eigenem Anbieter-, Modell-ID-, Abrufzeit- und Evidenzstatusfeld.
+- OpenRouter-Rankings, Workspace-Tools und die OpenRouter-Benchmark-API dürfen als Dokumentations-/Diagnosequellen verlinkt bleiben, ihre Benchmark-Scores/Indices werden im aktiven Workbook jedoch nicht übernommen.
+- OpenRouter-Preise ausschließlich aus aktuellen offiziellen OpenRouter-Modell-/Preisangaben oder dokumentierten API-Endpunkten übernehmen. Input, Output, Cached Read und Cached Write getrennt erfassen; fehlende Komponenten bleiben leer bzw. `unverified`, nicht 0.
+- OpenRouter-Modellidentitäten werden für den Join mit AA aus normalisiertem Basisnamen, Version, Annex und Reasoning-Effort gebildet; der Provider dient als Tie-Breaker. Keine unsichere Preis- oder Benchmarkvererbung.
+- Die OpenRouter-Preiswerte gemeinsam mit Zen in der Kosten-je-Aufgabe-Berechnung verwenden, aber Providerpreise, Währung, Tokenannahmen und Free-/Paid-Status getrennt halten.
+
+### Lokale LM-Studio-Modelle
+
+- Für den lokalen Bestand die Projektkopie `$HOME\Python-Projekte\automatisierter Benchmark-Abgleich\docs\Skill - LLM-Benchmark von LM-Studio Modellen.md` befolgen; die Projektlogik in `$HOME\Python-Projekte\Benchmarks\src\` bleibt maßgeblich.
+- Den dort beschriebenen Modellbestand scannen, OCR-, Embedding-, `mmproj*.gguf`-, MTP-, DSpark- und DFlash/Drafter-Hilfsmodelle ausschließen und nur eine positive Liste generativer Modelle übernehmen.
+- Jedes lokale Modell eindeutig als `Publisher/Modellname@Quantisierung` erfassen und zusätzlich GGUF-Größe, Kontextlänge sowie – sofern vorhanden – relevante Runtime-/Benchmark-Metadaten dokumentieren.
+- Die Basismodellfamilie aus LM-Studio-Bezeichnung, Dateipfad, Tags und Modellmetadaten ableiten. Quantisierte Modelle nicht als eigene unabhängige Qualitätsmessung ausgeben, wenn nur das Basismodell gemessen wurde.
+- Wenn ein quantisiertes Modell keinen eigenen AA-Wert hat, darf ein exakt zugeordnetes Basismodell-Ergebnis als `Score [Base Model]` übernommen werden. Die Zuordnung, Quelle und Unsicherheit sichtbar kennzeichnen.
+- Für lokale Modelle keine externen Preise erfinden: Preisfelder bleiben leer oder `not applicable`; lokale Benchmarkwerte und lokale Laufmessungen getrennt von externen Providerwerten halten.
+
+### Hugging-Face-Fallback
+
+- Für Modelle ohne passenden Artificial-Analysis-Wert die im vorgenannten LM-Studio-Skill beschriebene Hugging-Face-MCP-Schnittstelle und erforderlichenfalls die LMArena/Hugging-Face-Leaderboard-Daten nutzen.
+- Hugging Face nur als gekennzeichnete Ergänzung/Fallback verwenden, nicht als stillen Ersatz für einen AA-Wert. Benchmarkname, Version, Modell-ID, Basismodellbezug, Datum und Metrik speichern.
+- Ähnliche Modellnamen, Familienmittelwerte oder nicht belastbar zuordenbare Leaderboardwerte nicht übertragen; stattdessen `unverified` und einen kurzen Ausschlussgrund setzen.
+
+### Zusammenführung, Arbeitsmappe und Qualitätssicherung
+
+- Externe Pareto-Kandidaten und lokale Basismodelle in der vorhandenen Struktur zusammenführen, ohne das Layout unnötig zu verändern. Externe und lokale Datenbereiche, Quellen, Status und abgeleitete Werte getrennt halten.
+- Die Kategorien Coding, Agentic Coding, Agentic Instruction Following und Mathematics getrennt ausweisen. Fehlende Kategorien nicht als 0 in Mittelwerte oder Rankings einrechnen; vorhandene Gewichte nur nach dokumentierter Renormalisierung verwenden.
+- Vor Änderungen ein Backup erstellen. Nach der Aktualisierung Workbook-Reopen, Zelltypen/Formeln, Formel-Fehlertoken, Quellen-/Abrufmetadaten und ZIP-Integrität prüfen; anschließend LibreOffice-Render/PDF/PNG visuell kontrollieren.
+- Danach die Empire-Routingpolitik gegen den neuen Datenstand prüfen: exakte Identitäts-Joins, getrennte Preis-/Benchmark-Evidenz, Quellenfrische, Status-/Ausschlussgründe, keine Fuzzy-Fallbacks und keine Vermischung von Empire-Cache-/Providerdaten mit der AA-API-Primärquelle.
+- Im Laufbericht Änderungen, Quellen, Datenstand, Pareto-/Kostenmethode, lokale Scanabdeckung, Fallbacks, Unsicherheiten, nicht aktualisierte Bereiche und den Backup-Pfad zusammenfassen. Niemals API-Schlüssel oder personenbezogene Daten ausgeben.
+
+## Produktionsreife Präzisierung ab 30.09.2026
+
+Die folgenden Regeln konkretisieren und, bei Widersprüchen, überschreiben die allgemeineren Regeln des aktualisierten Auftrags. Der monatliche Lauf ist **gestuft fail-closed**: Sicherheits-, Integritäts- und neue Identitäts-/Formelfehler blockieren den Gesamt-Lauf; Ausfälle einzelner Datenquellen blockieren nur den betroffenen Bereich; einzelne unvollständige Modelle werden aus der betroffenen Auswertung ausgeschlossen. Die bestehende Arbeitsmappe bleibt bei einem Gesamt-Lauf-Blocker unverändert.
+
+### 1. Artificial-Analysis-Ingestion
+
+- Für den Free-Tier ist ausschließlich der dokumentierte Endpunkt `https://artificialanalysis.ai/api/v2/language/models/free` die primäre API-Quelle. Den API-Key ausschließlich aus `ARTIFICIAL_ANALYSIS_API_KEY` im Header `x-api-key` beziehen; nie ausgeben, loggen, persistieren oder in die Arbeitsmappe übernehmen. Die API-Dokumentation bleibt als Quellenlink erhalten: https://artificialanalysis.ai/data-api/docs#getLanguageModelsFree.
+- Alle Seiten abrufen, bis `has_more` false ist. Vor der Verwendung prüfen: `tier`, `intelligence_index_version`, `page`, `page_size`, `total_pages`, `total_count` beziehungsweise die tatsächlich gelieferte Gesamtzahl, eindeutige Modell-IDs sowie konsistente Schemas über alle Seiten. Eine einzelne erste Seite ist kein vollständiger Snapshot.
+- Neben den normalisierten Arbeitsmappendaten einen nicht geheimen Ingestion-Nachweis führen: Quell-URL, Abrufzeit in Europe/Berlin und UTC, API-Tier, Indexversion, Seitenzahl, Datensatzanzahl und SHA-256 des Roh-Snapshots. Der API-Key darf weder im Roh-Snapshot noch im Hash-/Laufbericht erscheinen.
+- Die lokale Referenzdatei `$HOME\Python-Projekte\Benchmarks\Doku-intern\arificial-analysis-models-30-09-2026.json` nur als Vergleichs- oder Offline-Fallback verwenden. Wenn die Live-Antwort neuer und vollständig ist, hat sie Vorrang. Abweichungen, fehlende Seiten und veraltete lokale Zeilen im Laufbericht ausweisen.
+- `null`, fehlende oder nicht gemessene Werte bleiben leer beziehungsweise `unverified`; sie werden weder in `0` umgewandelt noch als fehlender Benchmark in einen Mittelwert eingerechnet.
+
+### 2. Benchmark-Konformität und Priorität
+
+- Artificial Analysis liefert zunächst drei priorisierte Gruppen: **Intelligence Index**, **Coding Index** und **Agentic Index**. Diese Gruppen sind zusammengesetzte Komposit-Indizes. Sie sind die primären Vergleichswerte und haben bei Konflikten, Überschneidungen oder unvollständiger Abdeckung Vorrang vor einzelnen Tests aus OpenRouter, Hugging Face oder anderen Quellen.
+- Die AA-Gruppen dürfen nicht durch einen einzelnen Test ersetzt oder aus einzelnen Fremdtests nachgebildet werden. Einzeltests dürfen nur als ergänzende, separat beschriftete Evidenz erscheinen.
+- Knowledge-Indizes werden für diese Arbeitsmappe grundsätzlich nicht erhoben, nicht gewichtet und nicht für die Pareto-Auswahl verwendet.
+- Für die getrennte Mathematik-Evidenz bevorzugen, sofern mit exakter Modellidentität und aktueller Version verfügbar: `MATH-500`, `AIME 2025`, `AIME 2026` und bedingt `GPQA Diamond`. Unterschiedliche AIME-Jahrgänge exakt getrennt halten; wenn eine Quelle nur `AIME 2024/2025` anbietet, diese Quellenbezeichnung unverändert übernehmen und nicht in `AIME 2025` oder `AIME 2026` umbenennen.
+- `GSM8K` und vergleichbare einfache Mathematiktests nicht in die entscheidende Mathematikwertung oder Pareto-Auswahl aufnehmen. Sie dürfen höchstens als historische Zusatzinformation mit dem Status `supplementary`, niemals als Ersatz für MATH-500 oder AIME, erscheinen.
+- Die Spalten beziehungsweise Kategorien `Coding`, `Agentic Coding`, `Agentic Instruction Following` und `Mathematics` getrennt führen. Fehlende Kategorien werden nicht mit null bewertet. Eine mathematische Einzelmetrik darf die AA-Kompositgruppe nicht überschreiben.
+
+### 3. Lokaler LM-Studio-Bestand
+
+- Berücksichtigt werden ausschließlich selbständige Hauptmodelle, keine Neben- oder Supportdateien. Es gibt keine zusätzliche, handgepflegte Ausschlusslogik: Für die Aufnahme ist die bestehende Projektlogik in `$HOME\Python-Projekte\Benchmarks\src\benchmark_config.py` maßgeblich, insbesondere `is_registry_candidate`, `is_support_file` und `is_support_model_record` sowie deren `BLACKLIST`/`EXCLUDE_KEYWORDS`.
+- Alle nicht blackgelisteten, selbständigen Hauptmodelle aufnehmen, auch wenn sie nicht in einer bevorzugten Benchmarkfamilie liegen. Keine zusätzlichen manuellen Ausschlüsse aufgrund von Größe, Vision-Fähigkeit, Modellname oder vermuteter Eignung erfinden. Supportdateien wie `mmproj`, DFlash/DSpark-Sidecars, MTP-Supportdateien und IMatrix-Artefakte bleiben aufgrund der Projektlogik ausgeschlossen; ein selbständiges Hauptmodell darf dadurch nicht versehentlich ausgeschlossen werden.
+- `model-list.json` und `gguf-liste.txt` beide scannen und in einem Reconciliation-Bericht abgleichen. Für jeden Eintrag den Status `main_model`, `support_file`, `blacklisted`, `inventory_only`, `gguf_only` oder `matched` führen. Counts vor und nach dem Join sowie nicht zuordenbare Einträge ausweisen.
+- Die kanonische Identität als vollständiges Tripel `Publisher/Modellname@Quantisierung` bilden. Die Funktionen und Semantik aus `$HOME\Python-Projekte\Benchmarks\src\model_identity.py` verwenden, insbesondere `build_model_identity`, `decompose_model_identity`, `canonicalize_source_identity`, `same_model_identity` und für fail-closed Auflösung `resolve_registry_match`. Normalisierung ist kein Beweis für Identität; unsichere oder mehrdeutige Joins bleiben `unverified`.
+- GGUF-Größe, Kontextlänge, Format, Quantisierung, Pfad, LM-Studio-Modellschlüssel, Basismodellbezug und Scanzeit dokumentieren. Ein Base-Model-Score darf nur als `Score [Base Model]` erscheinen, wenn die Base-Model-Zuordnung exakt und nachvollziehbar ist.
+- Für lokale Modelle keine Providerpreise oder künstlichen Kostenwerte eintragen. Preisstatus ist `not applicable`; lokale Laufzeitmessungen und externe Benchmark-/Preiswerte bleiben getrennte Evidenz.
+
+### 4. OpenRouter-Ingestion
+
+- Für die Preis-/Modell-API `https://openrouter.ai/api/v1/models` den Schlüssel aus `OPENROUTER_API_KEY` verwenden. Ein Management-Key ist für den aktiven Workbook-Refresh nicht erforderlich, weil OpenRouter-Benchmarkwerte bewusst nicht übernommen werden. Schlüssel nur im jeweiligen Request einsetzen; niemals ausgeben, loggen oder persistieren.
+- Aktuelle Providerpreise primär über `https://openrouter.ai/api/v1/models` erfassen. Input, Output, Cached Read und Cached Write getrennt speichern, inklusive Einheit, Währung, Provider, exakter OpenRouter-Modell-ID, Modellvariante, Free-/Paid-Status, Abrufzeit und Evidenzstatus. Preiswerte `-1` oder andere Router-Sentinels sind keine negativen Preise; sie werden als `not applicable` beziehungsweise `unverified` markiert.
+- OpenRouter-Benchmarkwerte aus `/api/v1/benchmarks`, Rankings und Workspace-Tools bleiben im aktiven Workbook unberücksichtigt. Die Benchmarkspalten werden ausschließlich aus der direkten AA-Free-API befüllt; ein Ausfall der OpenRouter-Benchmark-API ist für diesen vereinfachten Workflow daher kein Lauf-Gate.
+- OpenRouter-Modelle nur über exakte Modell-ID und exakte Variante zusammenführen. Provider-Routing, Auto-Router und unterschiedliche Reasoning-/Effort-Varianten getrennt halten. Kein Fuzzy-Matching und kein Übertragen eines Scores von einem ähnlichen Modell.
+
+### 5. Hugging-Face-Fallback
+
+- Hugging Face beziehungsweise das Open LLM Leaderboard v2 nur für Modelle ohne passenden AA-Wert oder ohne passende AA-Kompositgruppe verwenden. Ein HF-Wert darf nie einen vorhandenen AA-Intelligence-, AA-Coding- oder AA-Agentic-Index ersetzen.
+- Für Mathematik aus dem Open LLM Leaderboard v2 ausdrücklich das **MATH Level 5 Subset** verwenden, nicht das gesamte zu leichte MATH-Dataset. Dataset-/Leaderboard-Version, Modell-ID, Base-Model-Bezug, Datum und Metrik speichern.
+- AIME- oder Reasoning-Community-Spaces dürfen ergänzende Evidenz liefern, müssen aber als HF-/Community-Quelle gekennzeichnet werden. Nicht belastbar zuordenbare Leaderboardwerte, Familienmittelwerte und ähnliche Modellnamen bleiben `unverified`.
+
+### 6. Arbeitsmappe, Kosten je Aufgabe und Pareto-Auswahl
+
+- Die bestehenden Go-/Zen- und Marktplatzblätter erhalten ihre bisherige Struktur. Zusätzlich müssen die Daten in eindeutig getrennten Tabellen oder stabilen Zusatzblättern für `AA`, `OpenRouter`, `LM Studio`, `Benchmark-Provenienz` und `Pareto-Auswahl` nachvollziehbar bleiben. Jede Zeile enthält mindestens Quelle, Anbieter, exakte Modell-ID, kanonische Identität, Abruf-/As-of-Zeit, Benchmarkversion, Status und Ausschlussgrund.
+- Preiswerte zuerst in eine einheitliche Einheit und Währung normalisieren; die Originaleinheit bleibt als Provenienz erhalten. Eine fehlende Preis-Komponente bleibt leer beziehungsweise `unverified`, niemals null.
+- Die Kosten je Aufgabe werden ausschließlich aus expliziten, konfigurierten Taskprofilen berechnet: `input_tokens * input_price + output_tokens * output_price + cache_read_tokens * cache_read_price + cache_write_tokens * cache_write_price`. Tokenannahmen, Preiseinheit, Währung, Taskprofil, Datum und Rundung in der Arbeitsmappe dokumentieren. Keine undokumentierten Konstanten wie 79.3 oder 109 verwenden.
+- Für mindestens getrennte Profile `Coding` und `Agentic Coding` die Taskannahmen sichtbar machen. Wenn kein belastbares Taskprofil oder keine vergleichbare Preisbasis vorhanden ist, keine Kosten- oder Pareto-Rangfolge erzeugen.
+- Die Pareto-Auswahl maximiert die priorisierten AA-Gruppen beziehungsweise die klar getrennten Benchmarkdimensionen und minimiert die berechneten Kosten je Aufgabe. Modelle mit fehlenden Primärwerten, nicht vergleichbaren Varianten oder `unverified`-Status werden nicht stillschweigend in die Frontier aufgenommen.
+
+### 7. Laufstatus, Gate-Ebenen und Fehlerbehandlung
+
+- Jeder Lauf endet genau mit einem Status: `SUCCESS` (alle vorgesehenen Kern- und Quellenbereiche aktuell), `PARTIAL_SUCCESS` (sichere Bereiche aktualisiert, mindestens ein optionaler Bereich unverändert oder veraltet), `NO_UPDATE` (keine ausreichende Primärdatenbasis für eine fachlich sinnvolle Aktualisierung) oder `FAILED` (Sicherheits-, Integritäts-, Backup-, Korruptions- oder neu eingeführter Formel-/Identitätsfehler).
+- **Gesamt-Lauf-Gates:** Backup kann nicht erstellt werden; Zielarbeitsmappe ist nicht lesbar; ZIP-Integrität oder Reopen nach dem Schreiben scheitert; in geänderten Bereichen entstehen Formel-/Strukturfehler; ein Geheimnis würde in einen Snapshot, ein Log oder die Arbeitsmappe gelangen; ein für die Ausgabe verwendeter Modell-Join ist mehrdeutig; oder es existiert weder ein valider AA-Snapshot noch ein zulässiger Bestand für eine fachlich belastbare AA-basierte Auswahl. In diesen Fällen keine neue Arbeitsmappe veröffentlichen und den Status `FAILED` oder `NO_UPDATE` setzen.
+- **Bereichs-Gates:** Ein fehlender API-Key, ein Authentifizierungsfehler oder ein Schema-/Abruffehler bei OpenRouter blockiert nur die OpenRouter-Aktualisierung. Ein nicht lesbares LM-Studio-Inventar blockiert nur die lokale Aktualisierung. Ein nicht verfügbarer Hugging-Face-Fallback blockiert nur die davon abhängigen Ergänzungswerte. Die übrigen sicheren Bereiche dürfen aktualisiert werden; der nicht aktualisierte Bereich bleibt unverändert und wird im Laufbericht als `stale`/`not updated` ausgewiesen. Der Gesamtlauf erhält dann `PARTIAL_SUCCESS`.
+- **Zeilen- und Ranking-Ausschlüsse:** Fehlendes MATH-500, AIME, GPQA, Cachepreis, Benchmarkversion, Base-Model-Bezug oder eine nicht vergleichbare Provider-/Quantisierungsvariante blockiert nicht den Lauf. Die betroffene Zeile bleibt mit leerem Wert und `unverified`/`not comparable` erhalten, wird aber aus der betroffenen Mathematik-, Kosten- oder Pareto-Auswertung ausgeschlossen. Fehlende Werte werden nie als `0` behandelt.
+- **Warnungen:** Nicht erreichbare dynamische Rankingseiten, nicht bestätigte Workspace-Tools, fehlende optionale Cachekomponenten oder eine nicht verfügbare LibreOffice-Renderprüfung werden als Warnung beziehungsweise `qa_pending` dokumentiert. Eine Renderprüfung ist für den Status `SUCCESS` erforderlich; bei rein technischer Nichtverfügbarkeit darf ein sicherer Datenstand mit `PARTIAL_SUCCESS` gespeichert werden, aber nicht als vollständig visuell geprüft gelten.
+- Ein Quellenfehler darf niemals durch Löschen alter Werte, Nullwerte oder eine stillschweigende Fuzzy-Zuordnung verdeckt werden. Vorhandene Daten eines nicht aktualisierten Bereichs bleiben erhalten und erhalten ihren bisherigen beziehungsweise einen explizit aktualisierten Frische-/Statushinweis.
+
+### 8. Qualitäts- und Sicherheitstests
+
+- AA-Bereich: alle Seiten eingelesen, `has_more=false`, eindeutige IDs, erwartete Gesamtzahl, konsistente Indexversion und gültiges Schema. Ein Scheitern ist ein Bereichs- beziehungsweise Gesamt-Lauf-Gate gemäß Abschnitt 7, nicht automatisch ein vollständiger Abbruch aller unabhängigen Quellen.
+- OpenRouter-Bereich: `/api/v1/models` erreichbar, Modell-IDs eindeutig, Preisfelder numerisch oder ausdrücklich leer, keine unbehandelten negativen Preise, Cachekomponenten getrennt, Short-Context-Auswahl nachvollziehbar. OpenRouter-Benchmark-API und Management-Key sind kein aktives Gate.
+- LM-Studio-Bereich: Blacklist-/Supportdatei-Entscheidungen aus der Projektlogik, Reconciliation-Counts, eindeutige vollständige Identitäten und keine mehrdeutigen Joins. Mehrdeutige einzelne Modelle werden ausgeschlossen; ein globaler Joinfehler wird zum Gesamt-Lauf-Gate.
+- Benchmarkbereich: AA-Kompositwerte haben Vorrang, Knowledge-Spalten fehlen oder sind ausdrücklich out of scope, MATH-500/AIME/GPQA und HF MATH Level 5 bleiben quellen- und versionsgetrennt. Fehlende Einzelwerte erzeugen Ausschlüsse oder Warnungen, keinen künstlichen Nullwert.
+- Workbookbereich: Backup vor Änderung; Reopen, Zelltypen/Formeln, Formel-Fehlertoken, Pflicht-Provenienz, Blank-statt-null-Regel, ZIP-Integrität und LibreOffice-Render-/PDF-/PNG-Kontrolle. Nur Backup-, Integritäts- und neu eingeführte Struktur-/Formelfehler blockieren den Gesamt-Lauf.
+- Laufbericht: Datenstand, Quellen, Seiten-/Datensatzabdeckung, lokale Reconciliation, Fallbacks, Kostenprofil, Pareto-Methode, Laufstatus je Bereich, Unsicherheiten, nicht aktualisierte Bereiche und Backup-Pfad nennen. Keine Geheimnisse oder personenbezogenen Daten ausgeben.
+
+## Review-Lauf 2026-09-30 19:10 Europe/Berlin
+
+- Read-only-Dry-Run des aktualisierten Auftrags durchgeführt; die Arbeitsmappe blieb unverändert.
+- Artificial Analysis: Der Free-Endpunkt `/api/v2/language/models/free` antwortete erfolgreich über vier Seiten mit 686 Modellen. Die lokale Referenzdatei enthält nur 200 Modelle der ersten Seite; 85 von 200 gemeinsamen Datensätzen wichen von der aktuellen Antwort ab. Der allgemeine `/api/v2/language/models`-Endpunkt war für den vorhandenen Free-Tier mit 403 gesperrt.
+- OpenRouter: öffentliche Modell-API erreichbar; die bestehende `OpenRouter Free`-Tabelle ist auf 27.08.2026 datiert, enthält 17 IDs und stimmt nur bei 14 IDs mit dem aktuellen öffentlichen Modellkatalog überein. Eine aktuelle eigene Paid-Preis-/Benchmarktabelle fehlt.
+- LM Studio: `model-list.json` mit 67 Einträgen und `gguf-liste.txt` mit 90 Dateien geprüft. Es gibt noch keine nachvollziehbare Reconciliation, keine integrierte lokale Positivliste in der Zielmappe und keine sichtbare Base-Model-/Quantisierungszuordnung.
+- Arbeitsmappe: Reopen, ZIP-Integrität und Formel-Fehlertokenprüfung bestanden. Die vorhandenen Kostenformeln sind Tokenpreis-Proxies mit undokumentierten Konstanten; eine explizite Kosten-je-Aufgabe-/Pareto-Tabelle fehlt. Gesamturteil des Reviews: `Needs revision`; die Aufgabe ist als Zielbeschreibung plausibel, aber für einen verlässlich automatisierten, aktuellen und konformen Lauf noch nicht ausreichend spezifiziert.
+
+## Änderungslauf 2026-09-30 21:00 Europe/Berlin
+
+- Produktionsreife Spezifikation ergänzt: vollständige AA-Free-Paginierung mit Snapshot-Metadaten, Vorrang der drei AA-Kompositgruppen, kein Knowledge-Index, priorisierte MATH-/AIME-/GPQA-Evidenz und expliziter HF-MATH-Level-5-Fallback.
+- Lokale Modellaufnahme auf selbständige Hauptmodelle mit der bestehenden `benchmark_config.py`-Blacklist/Supportfile-Logik und exakter `model_identity.py`-Identität festgelegt; keine zusätzliche Ad-hoc-Ausschlussliste.
+- OpenRouter auf `OPENROUTER_API_KEY`, offizielle Modell-/Preis-API, getrennte Cachepreise, dynamische Ranking-/Workspace-Evidenz und Sentinel-Behandlung präzisiert.
+- Kosten-je-Aufgabe, Pareto-Auswahl, Arbeitsmappen-Provenienz, Reconciliation sowie eine gestufte fail-closed-Fehlerbehandlung mit Gesamt-Lauf-Gates, Bereichs-Gates, Zeilenausschlüssen und Warnungen als Produktionsanforderungen festgeschrieben. Die Arbeitsmappe wurde in diesem Änderungslauf nicht verändert.
+
+## Änderungslauf 2026-09-30 22:03 Europe/Berlin
+
+- Die zuvor zu breit formulierte Liste blockierender Anforderungen wurde in vier Ebenen umgesetzt: Gesamt-Lauf-Gates, Bereichs-Gates, Zeilen-/Ranking-Ausschlüsse und Warnungen.
+- Die Laufstatus `SUCCESS`, `PARTIAL_SUCCESS`, `NO_UPDATE` und `FAILED` sowie die Regeln zum Erhalt unveränderter Datenbereiche bei Teilfehlern wurden ergänzt.
+- OpenRouter-, LM-Studio- und Hugging-Face-Ausfälle blockieren nun nur die jeweils betroffenen Bereiche; Workbook-, Backup-, Sicherheits-, Integritäts- und neu eingeführte Formel-/Identitätsfehler bleiben Gesamt-Lauf-Gates.
+- Die Arbeitsmappe wurde in diesem Änderungslauf nicht verändert.
+
+## Änderungslauf 2026-10-10
+
+- Auf ausdrückliche Nutzeranweisung wurde das Original unverändert gesichert als `Preisvergleich OpenCode Go+Zen, Marktplätze.backup_20261010.xlsx` und eine separate Arbeitskopie `Preisvergleich OpenCode Go+Zen, Marktplätze_Arbeitskopie_20261010.xlsx` erstellt.
+- `OpenCode Go` wurde aus der Arbeitskopie entfernt. Die neue `Vergleich Marktplätze`-Ansicht enthält ausschließlich OpenCode Zen und OpenRouter; Together AI, DeepInfra und OpenAI direkt wurden aus dieser Anbieterübersicht entfernt.
+- Live-AA-Free-API: 697 Modelle, 4 Seiten, Indexversion 4.3, 58 exakte Modellvarianten mit Intelligence Index > 40. Zusätzlich wurden 15 aktuelle OpenRouter-`:free`-Modelle dedupliziert aufgenommen; insgesamt 73 Vergleichszeilen, davon 10 exakte OpenRouter-ID-Treffer.
+- AA-Snapshot ohne Schlüssel kanonisch unter `data/artificial-analysis-free-snapshot-20261010.json`, SHA-256 wird beim Lauf neu dokumentiert; die frühere `Doku-intern`-Kopie bleibt als historische Kompatibilitätskopie erhalten.
+- Fail-closed: Effort-/Release-Varianten erben keinen Basispreis ohne exakte Identität; fehlende Preise und nicht vorhandene OpenRouter-IDs bleiben leer bzw. `unverified`. LibreOffice-PDF/XLSX-Roundtrip, ZIP- und Formelprüfung bestanden.
+
+## Änderungslauf 2026-09-30 23:30 Europe/Berlin
+
+- Die neue User-Umgebungsvariable `OPENROUTER_MANAGEMENT_KEY` gegen `https://openrouter.ai/api/v1/benchmarks` getestet; sie war in der User-Umgebung vorhanden, aber nicht als bereits laufende Prozessvariable vererbt.
+- Vollabfragen ohne `max_results` für `source=artificial-analysis` und `task_type=intelligence`, `coding` und `agentic` erfolgreich geprüft: HTTP 200, konsistente `meta`-Werte und Übereinstimmung von Zeilenanzahl, `meta.model_count` und eindeutigen `model_permaslug`-Werten.
+- Die Automationsregel trennt nun `OPENROUTER_API_KEY` für Preise/Modelle von `OPENROUTER_MANAGEMENT_KEY` für Benchmarks und dokumentiert, dass `task_type` aus Anfrage und `meta` stammt und nicht zwingend je Datenzeile vorhanden ist.
+- Die Arbeitsmappe wurde in diesem Änderungslauf nicht verändert.
+
+## Änderungslauf 2026-09-30 23:14 Europe/Berlin
+
+- Die offizielle OpenRouter-Benchmark-API `https://openrouter.ai/api/v1/benchmarks` als zweite Benchmark-Transportebene ergänzt.
+- Für den Fallback die drei expliziten Artificial-Analysis-Abfragen über `source=artificial-analysis` mit `task_type=intelligence`, `coding` und `agentic` festgelegt; `benchmark_source`, `transport_source`, `fallback_level`, `meta`-Felder und exakte Modell-IDs müssen erhalten bleiben.
+- OpenRouter-eigene Benchmarks über `source=openrouter`/`benchmark_type` als getrennte Ergänzung definiert; Preis-API, AA-Transport und OpenRouter-eigene Benchmark-Evidenz bleiben getrennt.
+- Die Arbeitsmappe wurde in diesem Änderungslauf nicht verändert.
+
+## Nachbesserung 2026-10-10
+
+- Der aktualisierte `OPENROUTER_MANAGEMENT_KEY` war in der laufenden Umgebung verfügbar. Die drei offiziellen OpenRouter-AA-Abfragen antworteten mit HTTP 200 und validen Metadaten: intelligence=346, coding=152, agentic=108.
+- In der Arbeitskopie wurden separate Spalten für `OR AA model_permaslug`, OR AA Intelligence/Coding/Agentic, `as_of` und Transportstatus ergänzt. 27 der 73 Vergleichszeilen haben einen exakten Display-Name-/Permaslug-Treffer und sind als transportiert-verifiziert markiert; direkte AA-Werte bleiben Primärwerte.
+- Ein zwischenzeitlicher Merge-Konflikt im Quellenblock wurde durch Neuaufbau aus dem unveränderten Original behoben. Backup blieb unverändert; LibreOffice-PDF/XLSX-Roundtrip, Merge-, Formel- und ZIP-Prüfung bestanden.
+
+## Pfadkorrektur 2026-10-10
+
+- Der nicht geheime AA-Snapshot wurde byte-identisch nach `data/artificial-analysis-free-snapshot-20261010.json` kopiert. Die `Doku-intern`-Datei bleibt als historische Kompatibilitätskopie erhalten.
+- `automation.toml`, der Workbook-Update-Helper und die Automation-Dokumentation verweisen nun auf `data/` als kanonischen Datenpfad; OpenRouter-Preis- und Benchmark-Endpunkte sowie getrennte `benchmark_source`/`transport_source` bleiben dokumentiert.
+
+## Nachbesserung Arbeitskopie 2026-10-10
+
+- Die geöffnete Arbeitskopie war durch eine laufende Calc-Sitzung schreibgesperrt. Daher wurde die aktualisierte Datei als `Preisvergleich OpenCode Go+Zen, Marktplätze_Arbeitskopie_20261010_aktualisiert.xlsx` erzeugt; `..._Arbeitskopie_20261010.xlsx` blieb unverändert und erhielt zusätzlich den Sicherungspunkt `..._aktualisiert.before_fill_20261010.xlsx`.
+- OpenCode Zen: 43 Preiszeilen aus der offiziellen Zen-Preistabelle, 40 exakte AA Coding-Indizes und 34 exakte AA Agentic-Indizes. MATH-500, separater Agentic-Coding-Test und Instruction Following bleiben bei fehlender Primärquelle `unverified`.
+- OpenRouter: öffentliche Modellkatalogabfrage mit 458 Modellen; vier weitere eindeutige aktuelle Modell-ID-Preiszuordnungen ergänzt. Qualitäts-/Effort-/Release-Varianten ohne identische öffentliche Provider-ID erben keinen Basispreis und bleiben `unverified`.
+- Direkte AA-Abfrage lieferte 697 Modelle live; der kanonische Snapshot bleibt als dokumentierter Fallback erhalten. Struktur-, Formel-, ZIP- und LibreOffice-PDF-Prüfungen bestanden; Original und Backup sind byte-identisch.
+
+## Kanonischer Projektordner und OpenRouter-Logprofil ab 2026-10-13
+
+- Der kanonische Projektordner für alle nicht geheimen Daten, Reports, Snapshots, Arbeitskopien und Prüfergebnisse ist `$HOME\Python-Projekte\automatisierter Benchmark-Abgleich`. Der Skill bleibt ausschließlich unter `$HOME\.agents\skills\monthly-price-benchmark-workbook\`.
+- Die externe Workbook-Datei bleibt Publikationsziel und wird nicht ohne ausdrückliche Synchronisationsfreigabe überschrieben. Vor einer solchen Synchronisierung sind Backup, getrennte Arbeitskopie, Reopen-, ZIP-, Formel- und LibreOffice-Renderprüfung erforderlich.
+- Der OpenRouter-Export `openrouter_activity_2026-10-13.csv` und die Auswertung `analysis\openrouter_token_profile.py` sind die reproduzierbare Grundlage für die empirische Tokenrelation. 585 Zeilen, 11 Modelle, 7 Provider, 7 aktive Tage; Primärkohorte 582 Zeilen.
+- Definition: uncached input = `tokens_prompt - tokens_cached`; Cache separat; Output = `tokens_completion`; Reasoning separat, nicht nochmals addieren. Primärkohorte aggregiert Cache/uncached Input = 2,095181 und Output/uncached Input = 0,022736. Cache-aktive Teilkohorte: 143 von 582 Zeilen, Cache/uncached Input = 17,3074 und Output/uncached Input = 0,1553.
+- Diese Werte sind ein empirisches Nutzungsprofil, kein automatisch ableitbarer Preisfaktor. Ein Koeffizient wie `10*cached_read` muss im Workbook als Volumenverhältnis, Taskprofilgewicht oder Preis-/Nutzungskoeffizient sowie mit Zeitraum, Stichprobe, Aufgabenmix, Ausreißerbehandlung, Einheiten und Aktualisierungsregel dokumentiert werden.
+- Unveränderte Sicherung der vorherigen Automation-Memory liegt unter `$HOME\Python-Projekte\automatisierter Benchmark-Abgleich\automation\memory.before_project_migration_20261013.md`.
+
+## Kostenabgleich aus dem OpenRouter-Log 2026-10-13
+
+- Für die Kostenprofilbildung nicht den Median der Einzelzeilen verwenden, sondern zwei nach Aufgabenzeilen gewichtete Profile: ohne Cache (`cache=0`, nur `output/uncached_input`) und mit Cache (`cache/uncached_input` sowie `output/uncached_input`).
+- Primärkohorte: 439 von 582 Aufgaben ohne Cache (75,43 %) und 143 mit Cache (24,57 %). Die beobachteten Kostenanteile betragen 63,05 % beziehungsweise 36,95 %.
+- Die aggregierten Ist-Kosten aus `cost_total` betragen ohne Cache 4,410194 USD beziehungsweise 0,010046 USD je Aufgabe; mit Cache 2,584599 USD beziehungsweise 0,018074 USD je Aufgabe. Die nach Aufgabenanteil gewichtete Ist-Kosten betragen 0,012019 USD je Aufgabe; die Rekonstruktion hat Residuum 0.
+- `cost_cache` ist als signiertes Kosten-Adjustment zu behandeln, nicht als positiver Cachepreis. Im Cache-Profil beträgt das Adjustment -14,325894 USD. Die eigentliche Preisformel bleibt `((uncached_input * input_price) + (cache * cache_price) + (output * output_price)) / 1_000_000`; dafür ist ein zeitlich passender, exakter Modell-/Provider-Preissnapshot erforderlich.
+
+## Vollperioden-Abrechnung 2026-10-13
+
+- Für den Abgleich des Kontenverbrauchs ist der längere Export `openrouter_activity_since_ 2nd_June_2026-10-13.csv` maßgeblich. Er umfasst 988 gültige Tokenzeilen vom 02.06.2026 bis zum letzten vorhandenen Eintrag am 12.10.2026; der Log ist damit gegenüber der früheren Sieben-Tage-Kurzstichprobe zu bevorzugen.
+- Die vom Nutzer bereitgestellte Kontenreferenz beträgt 12,78 USD: zwei Aufladungen zu je 10,00 USD abzüglich 7,22 USD Restbetrag. Diese Referenz ist in `docs\openrouter_billing_reference_20261013.md` dokumentiert und darf nicht als API-Kontostand ausgegeben werden.
+- Reproduzierbarer Lauf: `python analysis\openrouter_token_profile.py --input "openrouter_activity_since_ 2nd_June_2026-10-13.csv" --json analysis\openrouter_token_profile_since_20260602_20261013.json --markdown analysis\openrouter_token_profile_since_20260602_20261013.md --billing-total 12.78 --billing-period-start 2026-06-02 --billing-period-end 2026-10-13`.
+- Der vollständige Logwert `cost_total` beträgt 12,782220 USD; die Differenz zur Kontenreferenz beträgt 0,002220 USD und liegt innerhalb der Prüftoleranz von 0,01 USD. Weil der letzte Logeintrag am 12.10.2026 liegt, während die Kontenreferenz bis 13.10.2026 reicht, lautet der Status `match_within_cent_tolerance_but_log_coverage_incomplete`. Für diesen Abgleich werden alle gültigen Logzeilen einschließlich `length`-begrenzter Requests verwendet. Die zwei empirischen Cache-/Nicht-Cache-Profile werden weiterhin nur aus der Primärkohorte gebildet und nach Anfragezahl gewichtet.
+
+## Workbook-Refresh 2026-10-13
+
+- Die geprüfte Arbeitskopie `workbook\Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_20261013.xlsx` wurde nach erfolgreicher QA als kanonische Projektmappe `workbook\Preisvergleich OpenCode Go+Zen, Marktplätze.xlsx` übernommen. Das Backup `workbook\Preisvergleich OpenCode Go+Zen, Marktplätze.backup_20261013.xlsx` bewahrt den vorherigen Stand byte-identisch; die externe Veröffentlichungsdatei blieb unverändert.
+- Direkte AA-Free-API: 699 Datensätze, 4 Seiten, Indexversion 4.3. OpenRouter: 462 Katalogmodelle und 15 aktuelle `:free`-Modelle. OpenRouter-AA-Transport: 347 Intelligence-, 152 Coding- und 108 Agentic-Zeilen; die Provenienzfelder `benchmark_source=artificial-analysis` und `transport_source=openrouter` bleiben getrennt.
+- OpenCode Zen: 104 offizielle Preiszeilen. Der zentrale Vergleich enthält 60 AA-Varianten mit Intelligence Index > 40 plus 15 aktuelle OpenRouter-Free-Varianten. Knowledge wird nicht als aktive Dimension verwendet; MATH-500, AIME 2025/2026, GPQA Diamond und HF MATH Level 5 bleiben exakte, getrennte Evidenzfelder.
+- Das empirische Vollperioden-Kostenprofil umfasst 988 gültige Logzeilen. Die gewichtete Primärrelation beträgt 0,013043 USD je Aufgabe; die rekonstruierte Abweichung ist 0. Die fehlenden OpenRouter-Zeilen am 13.10. sind fachlich erwartbar, weil der aktuelle Chat direkt über OpenAI lief; 12,782220 USD gegen 12,78 USD gelten damit als centgenauer Abgleich.
+- Der LM-Studio-Bereich wurde nicht aktualisiert, weil `D:\LLM-Modelle\models\model-list.json`, `D:\LLM-Modelle\models\gguf-liste.txt` und die lokalen API-Endpunkte nicht verfügbar waren. Vorhandene lokale Zeilen wurden erhalten und als `not updated` gekennzeichnet. Gesamtstatus des Refreshs: `PARTIAL_SUCCESS`.
+- Prüfnachweis: Python-/Ruff-Lauf, Reopen, 256 Formeln ohne Formel-Fehlertoken, ZIP-Integrität, LibreOffice-XLSX-Roundtrip mit Formelneuberechnung, PDF-/PNG-Renderprüfung. Laufbericht: `review\workbook_refresh_20261013.md`.
+
+## Nachbesserung Vergleich Marktplätze 2026-10-13
+
+- Die zentrale Vergleichstabelle wurde auf die tatsächliche Datenabdeckung erweitert: 699 AA-Datensätze, 689 eindeutige Varianten mit mindestens einem AA-Composite-Index, 461 OpenRouter-Katalogmodelle und 356 preisbehaftete Short-Context-Modelle. Die v2-Arbeitskopie enthält 900 Datenzeilen.
+- OpenRouter-Benchmarkwerte und die frühere OR-AA-Transportdarstellung wurden aus dem aktiven Workbook entfernt. AA ist die alleinige Benchmarkquelle; OpenRouter liefert nur Modelle, Provider-IDs, Short-Context-Auswahl und Preise.
+- Der neue deterministische Modellabgleich normalisiert Basisname/Version, Annex und Reasoning-Effort und verwendet den Provider als Tie-Breaker. 151 eindeutige AA-Varianten erhielten mindestens eine OpenRouter-Preiszuordnung; mehrere Provider-IDs bleiben als separate Preiszeilen sichtbar.
+- Die Spalten enthalten 695 AA-Intelligence-, 258 AA-Coding- und 166 AA-Agentic-Werte, 459 OpenRouter-Preiszeilen und 459 berechnete OpenRouter-Kosten je Aufgabe. Fehlende Providerzuordnung bleibt leer; keine Preis- oder Benchmarkvererbung über unklare Varianten.
+- Nur kurze Kontextvarianten werden priorisiert; ausdrücklich long/extended gekennzeichnete Varianten werden ausgelassen. Der Effort-Status weist aus, wenn eine Seite keinen Effort veröffentlicht.
+- Die v2-Datei `workbook\Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_20261013_v2.xlsx` wurde nach Reopen, Formel-, ZIP- und LibreOffice-Renderprüfung als kanonische Projektmappe übernommen. Die ältere `_aktualisiert_20261013.xlsx` war zunächst gesperrt, wurde nach dem Schließen erfolgreich durch v2 ersetzt und ist nun byte-identisch. Bericht: `review\workbook_refresh_20261013_v2.md`.
+
+## LibreOffice-Windows-Laufzeit 2026-10-14
+
+- Für alle XLSX-/Calc-/UNO-Prüfungen ist `$HOME\.agents\references\libreoffice-windows-runtime.md` maßgeblich. `soffice.com` und das installierte `python-core-*` werden dynamisch unter `C:\Program Files\LibreOffice\program` aufgelöst.
+- Die lokale Meldung `Could not find platform independent libraries <prefix>` entsteht, wenn LibreOffice seinen eingebetteten Python-Provider ohne passende Standardbibliothek startet. Für eine normale `soffice`-Konvertierung werden geerbte `PYTHONHOME`-/`PYTHONPATH`-Werte nur im Kindprozess temporär entfernt und danach restauriert. Zusätzliche `PYTHONHOME`-/`PYTHONPATH`-Werte dürfen nur für einen ausdrücklich benötigten Aufruf von LibreOffice `program\python.exe` gesetzt werden. Diese Variablen niemals global setzen, weil sie den normalen Python-3.12-Interpreter stören können.
+- Vor dem Start `soffice.com`, `python-core-*\lib\os.py`, eine passende `program\python*.dll` und `program\python.exe -c "import uno"` prüfen. Für jede Neuberechnung/Konvertierung eine XLSX-Arbeitskopie und ein isoliertes `-env:UserInstallation=file:///...`-Profil verwenden; die Eingabedatei nicht überschreiben.
+- Ein isolierter Einzeltest mit temporär bereinigter Kindprozessumgebung unterdrückte die Warnung und endete zunächst mit Exitcode 0. Wiederholte Headless-Konvertierungen auf diesem System endeten jedoch später mit `0xC0000409`; die Python-Umgebungsbereinigung ist daher kein stabiler Installationsfix. Der stabile Smoke-Test `program\python.exe -c "import uno"` lief erfolgreich. Bis zur Reparatur/Aktualisierung von LibreOffice oder einem reproduzierbar stabilen Launcher bleibt der Headless-Roundtrip `qa_pending`; ein erzeugtes Output-Dokument zählt nur nach Exitcode-, Output-, Reopen- und ZIP-Prüfung als bestanden.
+- Die Python-Pfadkorrektur behebt nicht automatisch Diagrammverluste beim OOXML-/Calc-Roundtrip. Native Calc-Diagramme bei Bedarf über UNO erzeugen/anpassen und nach dem Speichern erneut mit UNO sowie PDF/PNG prüfen.
+
+## Diagramm-Cache-Reparatur 2026-10-14
+
+- Die V18-Arbeitskopie enthielt gültige XY-Formelbezüge, aber keine `numCache`-Werte in `xl/charts/chart1.xml`. LibreOffice importierte deshalb einen leeren Diagrammrahmen, obwohl die Hilfsbereiche und die Pareto-Daten vorhanden waren.
+- `automation\refresh_workbook_20261013.py` schreibt nach dem normalen `openpyxl`-Speichern nun einen initialen Cache für die Hauptserie, die Pareto-Serie und die festen Pareto-Beschriftungsserien. Die Formelreferenzen bleiben erhalten; der Cache ist der sichtbare Startzustand und ersetzt keine spätere Neuberechnung.
+- Die Reparatur wurde auf V19 angewendet: 239 Hauptpunkte, 10 Pareto-Punkte, Pareto-Beschriftungsserien, ZIP-Test erfolgreich. Die LibreOffice-Renderprüfung blieb wegen des lokalen `0xC0000409`-Absturzes `qa_pending`.
+- V19 ist nur als sichtbarer Cache-Snapshot geeignet: LibreOffice zeigte die Punkte, übernahm Änderungen an `E4` aber nicht zuverlässig, weil statische `numCache`-Werte und zwei unsichtbare Grenzserien das alte X-Maximum festhielten.
+- Die dynamische Produktionsvariante V20 entfernt diese statischen Caches und Grenzserien. Haupt-, Pareto- und Labelserien referenzieren ausschließlich die formelbasierten Hilfsbereiche `N/O` und `Y/Z`; `calcMode=auto`, `fullCalcOnLoad=true` und `forceFullCalc=true` bleiben gesetzt. Für künftige Monatsläufe darf `add_scatter_chart_caches()` nicht aufgerufen werden.
+- V20 blieb beim Öffnen in Calc leer, weil die Formelzellen keine gespeicherten `<v>`-Ergebnisse enthielten. Die V21-Variante schreibt initiale Ergebnis-Caches direkt in die Formelzellen `N/O`, `Y/Z` und `P260:Q261`, nicht in die Diagramm-XML. Diese Variante ist für den GUI-Test mit `E4`/`F9` zu verwenden.
+
+## Diagramm-/Cache-Preis-Nachbesserung V22 2026-10-14
+
+- Der Monatsrefresh in `automation\refresh_workbook_20261013.py` erzeugt V22 auf Basis der V21-Arbeitsmappe. `E4` filtert weiter Diagrammpunkte; zusätzlich setzt eine dynamische XY-Grenzserie die Zellgrenzen `C4/E4` und `G4/I4` als Datenendpunkte, sodass Calc die automatische Achse nach Neuberechnung anpasst. Automatische Ticks können über den Maximalwert hinaus gerundet sein.
+- Diagramm-Hilfsspalten `N:AA` sind ausgeblendet. Damit Calc und Excel sie weiterhin plotten, muss OOXML `plotVisOnly=0` gesetzt bleiben (`chart.visible_cells_only=False`). Ohne diese Einstellung ist ein leerer Diagrammrahmen trotz valider Zellbereiche möglich.
+- Bei einem cache-aktiven empirischen Taskprofil gilt fehlender OpenRouter-/Zen-Cache-Read-Preis als `unverified`, nicht als 0. Die Taskkostenformel bleibt leer, die Vergleichszeile bekommt einen Statushinweis und die Zeile fließt weder in den Intelligence-Kostenplot noch in Pareto ein. Ein ausdrücklich numerischer Preis 0 bleibt zulässig.
+- Für den geprüften V22-Stand: 132 OpenRouter-Preiszeilen ohne Cache-Read-Preis, darunter 46 von 254 AA/OpenRouter-Zuordnungen; 208 Diagramm-Kandidatenzeilen und 9 Pareto-Kandidaten. Bei gespeichertem `E4=100` bleiben 196 Hauptpunkte im sichtbaren Bereich. Im Calc-Test änderte `E4` den Grenzserien-Endpunkt unmittelbar von 100 auf 50; die automatische Tick-Skala rundete die oberen sichtbaren Ticks entsprechend auf 120 bzw. 60.
+- Bericht: `review\workbook_chart_and_cache_fix_20261014_v22.md`. Die Testkopie wurde in Calc interaktiv auf die Achsenänderung geprüft. V22 selbst wurde von LibreOffice neu berechnet und gespeichert und danach strukturell validiert; ein gesonderter letzter Neuöffnungsversuch scheiterte an einem LibreOffice-Crash und bleibt `qa_pending`.
+- Effort-Varianten künftig nicht unscharf oder per Wildcard verheiraten. Standard ist exakter Effort-Abgleich; eine Preisvererbung auf andere Efforts darf nur über eine ausdrücklich geprüfte, belegte Alias-Freigabe erfolgen. Ungeklärte Paare bleiben aus Taskkosten/Pareto ausgeschlossen.

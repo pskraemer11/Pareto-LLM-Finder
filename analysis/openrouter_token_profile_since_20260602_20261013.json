@@ -1,0 +1,1211 @@
+{
+  "analysis_version": "1.2",
+  "input": "openrouter_activity_since_ 2nd_June_2026-10-13.csv",
+  "generated_at": "2026-10-13T17:42:24.853673+02:00",
+  "schema": {
+    "fieldnames": [
+      "generation_id",
+      "created_at",
+      "cost_total",
+      "cost_web_search",
+      "cost_cache",
+      "cost_file_processing",
+      "byok_usage_inference",
+      "tokens_prompt",
+      "tokens_completion",
+      "tokens_reasoning",
+      "tokens_cached",
+      "model_permaslug",
+      "provider_name",
+      "variant",
+      "cancelled",
+      "streamed",
+      "user",
+      "finish_reason_raw",
+      "finish_reason_normalized",
+      "generation_time_ms",
+      "time_to_first_token_ms",
+      "app_name",
+      "api_key_name",
+      "api_key_disabled"
+    ],
+    "malformed_identity_or_time_rows": 0
+  },
+  "row_count": 988,
+  "date_range": {
+    "min": "2026-06-02 11:16:30.034000",
+    "max": "2026-10-12 16:23:48.473000"
+  },
+  "data_quality": {
+    "missing_required_token_rows": 0,
+    "cancelled_rows": 0,
+    "finish_reason_counts": {
+      "stop": 732,
+      "length": 6,
+      "tool_calls": 248,
+      "<missing>": 2
+    },
+    "models": 21,
+    "providers": 15,
+    "active_days": 16,
+    "reasoning_nonzero_rows": 249,
+    "reasoning_gt_completion_rows": 2,
+    "completion_token_sum": 229401,
+    "reasoning_token_sum": 86799,
+    "cost_total_missing_rows": 0,
+    "cost_total_negative_rows": 0,
+    "cost_cache_nonzero_rows": 258,
+    "cost_cache_negative_rows": 239,
+    "cost_cache_positive_rows": 19
+  },
+  "cohorts": {
+    "all_rows_with_valid_tokens": {
+      "definition": "Required token fields present, non-negative, and tokens_cached <= tokens_prompt.",
+      "profile": {
+        "rows_with_complete_token_fields": 988,
+        "invalid_cache_gt_prompt": 0,
+        "sums": {
+          "input_uncached": 11375827,
+          "cache": 24279228,
+          "output": 229401,
+          "reasoning": 86799,
+          "prompt_total": 35655055
+        },
+        "volume_relation_uncached_input_cache_output": {
+          "uncached_input": 11375827,
+          "cache": 24279228,
+          "output": 229401,
+          "cache_per_uncached_input": 2.1342824570029064,
+          "output_per_uncached_input": 0.02016565476953895,
+          "uncached_input_share_of_three_way_volume": 0.3170126642020155,
+          "cache_share_of_three_way_volume": 0.6765945678541149,
+          "output_share_of_three_way_volume": 0.0063927679438696245
+        },
+        "row_level_ratio_distribution": {
+          "cache_share_of_prompt": {
+            "n": 986,
+            "median": 0.0,
+            "p25": 0.0,
+            "p75": 0.0
+          },
+          "cache_to_uncached_input": {
+            "n": 984,
+            "median": 0.0,
+            "p25": 0.0,
+            "p75": 0.0
+          },
+          "output_to_uncached_input": {
+            "n": 984,
+            "median": 0.0037359508692705245,
+            "p25": 0.0019450996111534532,
+            "p75": 0.02465678449048884
+          },
+          "output_to_prompt": {
+            "n": 986,
+            "median": 0.0025995389232510097,
+            "p25": 0.0018194974386563172,
+            "p75": 0.004260595021239343
+          }
+        },
+        "actual_cost": {
+          "cost_total_rows": 988,
+          "cost_total_sum_usd": 12.78222,
+          "cost_total_average_usd_per_row": 0.012937469635627532,
+          "cache_cost_adjustment_sum_usd": -18.599772,
+          "cache_cost_adjustment_average_usd_per_row": -0.01882568016194332,
+          "cache_cost_adjustment_per_million_cached_tokens_usd": -0.7660775705059485,
+          "cost_before_cache_adjustment_sum_usd": 31.381992000000004
+        }
+      }
+    },
+    "primary_rows": {
+      "definition": "Not cancelled, valid token fields, finish_reason_normalized in complete|stop|tool_calls; length-truncated and other finishes are excluded from the primary relation.",
+      "profile": {
+        "rows_with_complete_token_fields": 980,
+        "invalid_cache_gt_prompt": 0,
+        "sums": {
+          "input_uncached": 11374046,
+          "cache": 24152700,
+          "output": 221225,
+          "reasoning": 86335,
+          "prompt_total": 35526746
+        },
+        "volume_relation_uncached_input_cache_output": {
+          "uncached_input": 11374046,
+          "cache": 24152700,
+          "output": 221225,
+          "cache_per_uncached_input": 2.123492379053153,
+          "output_per_uncached_input": 0.019449982882080837,
+          "uncached_input_share_of_three_way_volume": 0.31817319086445495,
+          "cache_share_of_three_way_volume": 0.6756383460196944,
+          "output_share_of_three_way_volume": 0.006188463115850687
+        },
+        "row_level_ratio_distribution": {
+          "cache_share_of_prompt": {
+            "n": 980,
+            "median": 0.0,
+            "p25": 0.0,
+            "p75": 0.0
+          },
+          "cache_to_uncached_input": {
+            "n": 978,
+            "median": 0.0,
+            "p25": 0.0,
+            "p75": 0.0
+          },
+          "output_to_uncached_input": {
+            "n": 978,
+            "median": 0.003725120355278446,
+            "p25": 0.001943466175821158,
+            "p75": 0.02364590375879206
+          },
+          "output_to_prompt": {
+            "n": 980,
+            "median": 0.002558363249035493,
+            "p25": 0.001817300949269211,
+            "p75": 0.004194390653091733
+          }
+        },
+        "actual_cost": {
+          "cost_total_rows": 980,
+          "cost_total_sum_usd": 12.781912,
+          "cost_total_average_usd_per_row": 0.013042767346938775,
+          "cache_cost_adjustment_sum_usd": -18.599657,
+          "cache_cost_adjustment_average_usd_per_row": -0.018979241836734693,
+          "cache_cost_adjustment_per_million_cached_tokens_usd": -0.7700860359297305,
+          "cost_before_cache_adjustment_sum_usd": 31.381569
+        }
+      }
+    },
+    "cache_active_primary_rows": {
+      "definition": "Primary rows with tokens_cached > 0; characterizes cache-bearing traffic separately from the typical uncached row.",
+      "profile": {
+        "rows_with_complete_token_fields": 241,
+        "invalid_cache_gt_prompt": 0,
+        "sums": {
+          "input_uncached": 1716135,
+          "cache": 24152700,
+          "output": 169552,
+          "reasoning": 70695,
+          "prompt_total": 25868835
+        },
+        "volume_relation_uncached_input_cache_output": {
+          "uncached_input": 1716135,
+          "cache": 24152700,
+          "output": 169552,
+          "cache_per_uncached_input": 14.073892788154778,
+          "output_per_uncached_input": 0.09879875417726461,
+          "uncached_input_share_of_three_way_volume": 0.0659078843862333,
+          "cache_share_of_three_way_volume": 0.9275804987459476,
+          "output_share_of_three_way_volume": 0.006511616867819039
+        },
+        "row_level_ratio_distribution": {
+          "cache_share_of_prompt": {
+            "n": 241,
+            "median": 0.9702729415342507,
+            "p25": 0.9421273951780226,
+            "p75": 0.9930109029913335
+          },
+          "cache_to_uncached_input": {
+            "n": 239,
+            "median": 31.644134321849105,
+            "p25": 16.277944149391658,
+            "p75": 142.08
+          },
+          "output_to_uncached_input": {
+            "n": 239,
+            "median": 0.1595238095238095,
+            "p25": 0.03905516120015275,
+            "p75": 0.610986710857289
+          },
+          "output_to_prompt": {
+            "n": 241,
+            "median": 0.0030752026838132512,
+            "p25": 0.00140104875184578,
+            "p75": 0.009552513281569268
+          }
+        },
+        "actual_cost": {
+          "cost_total_rows": 241,
+          "cost_total_sum_usd": 3.613212,
+          "cost_total_average_usd_per_row": 0.01499258091286307,
+          "cache_cost_adjustment_sum_usd": -19.411293,
+          "cache_cost_adjustment_average_usd_per_row": -0.08054478423236515,
+          "cache_cost_adjustment_per_million_cached_tokens_usd": -0.8036903948626861,
+          "cost_before_cache_adjustment_sum_usd": 23.024505
+        }
+      }
+    },
+    "excluded_from_primary": 8
+  },
+  "weighted_cost_profile": {
+    "weight_basis": "request_count",
+    "formula": "weighted_cost = share_without_cache * actual_cost_without_cache_per_task + share_with_cache * actual_cost_with_cache_per_task",
+    "price_formula_template_usd_per_task": "(uncached_input * input_price_usd_per_million + cache * cache_price_usd_per_million + output * output_price_usd_per_million) / 1_000_000",
+    "profiles": {
+      "without_cache": {
+        "name": "without_cache",
+        "rows": 739,
+        "task_share": 0.7540816326530613,
+        "average_tokens_per_task": {
+          "input_uncached": 13068.891745602165,
+          "cache": 0.0,
+          "output": 69.92286874154263
+        },
+        "cache_per_uncached_input": 0.0,
+        "output_per_uncached_input": 0.005350328865113791,
+        "actual_cost": {
+          "cost_total_rows": 739,
+          "cost_total_sum_usd": 9.1687,
+          "cost_total_average_usd_per_row": 0.012406901217861975,
+          "cache_cost_adjustment_sum_usd": 0.811636,
+          "cache_cost_adjustment_average_usd_per_row": 0.0010982895805142084,
+          "cache_cost_adjustment_per_million_cached_tokens_usd": null,
+          "cost_before_cache_adjustment_sum_usd": 8.357064,
+          "cost_share_of_observed_total": 0.717318347990504
+        }
+      },
+      "with_cache": {
+        "name": "with_cache",
+        "rows": 241,
+        "task_share": 0.24591836734693878,
+        "average_tokens_per_task": {
+          "input_uncached": 7120.892116182573,
+          "cache": 100218.67219917012,
+          "output": 703.5352697095435
+        },
+        "cache_per_uncached_input": 14.073892788154778,
+        "output_per_uncached_input": 0.09879875417726461,
+        "actual_cost": {
+          "cost_total_rows": 241,
+          "cost_total_sum_usd": 3.613212,
+          "cost_total_average_usd_per_row": 0.01499258091286307,
+          "cache_cost_adjustment_sum_usd": -19.411293,
+          "cache_cost_adjustment_average_usd_per_row": -0.08054478423236515,
+          "cache_cost_adjustment_per_million_cached_tokens_usd": -0.8036903948626861,
+          "cost_before_cache_adjustment_sum_usd": 23.024505,
+          "cost_share_of_observed_total": 0.2826816520094959
+        }
+      }
+    },
+    "weighted_average_tokens_per_task": {
+      "input_uncached": 11606.169387755102,
+      "cache": 24645.61224489796,
+      "output": 225.73979591836735
+    },
+    "actual_cost_reconciliation": {
+      "observed_cost_field": "cost_total",
+      "signed_cache_adjustment_field": "cost_cache",
+      "observed_total_cost_usd": 12.781912,
+      "observed_average_cost_usd_per_task": 0.013042767346938775,
+      "reconstructed_average_from_two_profiles_usd": 0.013042767346938777,
+      "reconstruction_residual_usd": 1.734723475976807e-18,
+      "cache_adjustment_is_not_a_positive_cache_price": true
+    },
+    "interpretation": "The two-profile weighting exactly reconstructs the observed mean cost when weighted by request count. It validates the cohort weighting, not a universal three-component price table. Exact price-based prediction still requires a historical, exact model/provider price snapshot for the log period."
+  },
+  "billing_reconciliation": {
+    "scope": "all rows with complete valid token fields, including rows excluded from the primary relation",
+    "observed_cost_field": "cost_total",
+    "observed_log_cost_total_usd": 12.78222,
+    "provided_account_consumption_usd": 12.78,
+    "difference_log_minus_account_usd": 0.002220000000001221,
+    "absolute_difference_usd": 0.002220000000001221,
+    "comparison_tolerance_usd": 0.01,
+    "log_start_date": "2026-06-02",
+    "log_end_date": "2026-10-12",
+    "billing_period_start": "2026-06-02",
+    "billing_period_end": "2026-10-13",
+    "coverage_start_covered": true,
+    "coverage_end_covered": false,
+    "coverage_complete": false,
+    "status": "match_within_cent_tolerance_but_log_coverage_incomplete",
+    "interpretation": "The full valid-token log is used for billing reconciliation because length-truncated or otherwise non-primary requests can still incur cost. The account value is a user-provided period total, not an API snapshot."
+  },
+  "by_model": [
+    {
+      "group": "deepseek/deepseek-v4-flash-20260423",
+      "rows": 36,
+      "finish_reasons": {
+        "tool_calls": 35,
+        "stop": 1
+      },
+      "provider_names": {
+        "GMICloud": 36
+      },
+      "sums": {
+        "input_uncached": 847928,
+        "cache": 7283200,
+        "output": 25387,
+        "reasoning": 12938,
+        "prompt_total": 8131128
+      },
+      "cache_per_uncached_input": 8.589408534686907,
+      "output_per_uncached_input": 0.029940042079044448,
+      "median_cache_share_of_prompt": 0.9936014518389182,
+      "median_output_to_uncached_input": 0.1927178831023197
+    },
+    {
+      "group": "google/gemini-3.8-flash-20260902",
+      "rows": 78,
+      "finish_reasons": {
+        "stop": 6,
+        "tool_calls": 72
+      },
+      "provider_names": {
+        "Google": 78
+      },
+      "sums": {
+        "input_uncached": 721857,
+        "cache": 6040325,
+        "output": 42708,
+        "reasoning": 35363,
+        "prompt_total": 6762182
+      },
+      "cache_per_uncached_input": 8.3677584341497,
+      "output_per_uncached_input": 0.05916407266259107,
+      "median_cache_share_of_prompt": 0.9543166918637361,
+      "median_output_to_uncached_input": 0.03631013914376765
+    },
+    {
+      "group": "openai/gpt-5.6-luna-20260709",
+      "rows": 52,
+      "finish_reasons": {
+        "stop": 2,
+        "tool_calls": 50
+      },
+      "provider_names": {
+        "Azure": 52
+      },
+      "sums": {
+        "input_uncached": 245402,
+        "cache": 4889694,
+        "output": 55224,
+        "reasoning": 16631,
+        "prompt_total": 5135096
+      },
+      "cache_per_uncached_input": 19.925241033080415,
+      "output_per_uncached_input": 0.22503484079184358,
+      "median_cache_share_of_prompt": 0.989389635180717,
+      "median_output_to_uncached_input": 0.5250577030414203
+    },
+    {
+      "group": "google/gemini-3.5-flash-lite-20260721",
+      "rows": 659,
+      "finish_reasons": {
+        "stop": 659
+      },
+      "provider_names": {
+        "Google": 659
+      },
+      "sums": {
+        "input_uncached": 4503757,
+        "cache": 4020,
+        "output": 12568,
+        "reasoning": 0,
+        "prompt_total": 4507777
+      },
+      "cache_per_uncached_input": 0.0008925881214283985,
+      "output_per_uncached_input": 0.002790559082117441,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.002151771625304834
+    },
+    {
+      "group": "unbiased/pareto-20260917",
+      "rows": 38,
+      "finish_reasons": {
+        "tool_calls": 31,
+        "stop": 7
+      },
+      "provider_names": {
+        "Unbiased": 38
+      },
+      "sums": {
+        "input_uncached": 1555204,
+        "cache": 2353992,
+        "output": 30489,
+        "reasoning": 0,
+        "prompt_total": 3909196
+      },
+      "cache_per_uncached_input": 1.5136226501475047,
+      "output_per_uncached_input": 0.019604502046033832,
+      "median_cache_share_of_prompt": 0.7952612503932868,
+      "median_output_to_uncached_input": 0.031964261904379315
+    },
+    {
+      "group": "openai/gpt-5.6-terra-20260709",
+      "rows": 34,
+      "finish_reasons": {
+        "tool_calls": 21,
+        "stop": 13
+      },
+      "provider_names": {
+        "Azure": 34
+      },
+      "sums": {
+        "input_uncached": 1689906,
+        "cache": 2232922,
+        "output": 15377,
+        "reasoning": 6803,
+        "prompt_total": 3922828
+      },
+      "cache_per_uncached_input": 1.3213291153472442,
+      "output_per_uncached_input": 0.009099322684220305,
+      "median_cache_share_of_prompt": 0.8827358745157485,
+      "median_output_to_uncached_input": 0.028763377290178135
+    },
+    {
+      "group": "inclusionai/ling-3.0-flash-fin-20260827",
+      "rows": 3,
+      "finish_reasons": {
+        "stop": 1,
+        "tool_calls": 2
+      },
+      "provider_names": {
+        "Novita": 3
+      },
+      "sums": {
+        "input_uncached": 215916,
+        "cache": 416540,
+        "output": 6591,
+        "reasoning": 1570,
+        "prompt_total": 632456
+      },
+      "cache_per_uncached_input": 1.929176161099687,
+      "output_per_uncached_input": 0.030525760017784693,
+      "median_cache_share_of_prompt": 0.9706022888015252,
+      "median_output_to_uncached_input": 0.05816259087904825
+    },
+    {
+      "group": "z-ai/glm-5.3-flash-20260826",
+      "rows": 29,
+      "finish_reasons": {
+        "tool_calls": 19,
+        "stop": 10
+      },
+      "provider_names": {
+        "Z.AI": 26,
+        "Phala": 3
+      },
+      "sums": {
+        "input_uncached": 85471,
+        "cache": 484352,
+        "output": 10195,
+        "reasoning": 967,
+        "prompt_total": 569823
+      },
+      "cache_per_uncached_input": 5.666857764621919,
+      "output_per_uncached_input": 0.11928022370160639,
+      "median_cache_share_of_prompt": 0.9602336851888734,
+      "median_output_to_uncached_input": 0.27876106194690264
+    },
+    {
+      "group": "google/gemini-3.7-flash-20260813",
+      "rows": 13,
+      "finish_reasons": {
+        "stop": 4,
+        "tool_calls": 9
+      },
+      "provider_names": {
+        "Google": 13
+      },
+      "sums": {
+        "input_uncached": 397557,
+        "cache": 169380,
+        "output": 8729,
+        "reasoning": 4037,
+        "prompt_total": 566937
+      },
+      "cache_per_uncached_input": 0.42605211328186904,
+      "output_per_uncached_input": 0.0219565999340975,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.016936622084817526
+    },
+    {
+      "group": "cohere/north-mini-code-20260617",
+      "rows": 5,
+      "finish_reasons": {
+        "stop": 4,
+        "tool_calls": 1
+      },
+      "provider_names": {
+        "Cohere": 5
+      },
+      "sums": {
+        "input_uncached": 474313,
+        "cache": 0,
+        "output": 3376,
+        "reasoning": 1711,
+        "prompt_total": 474313
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.007117662809157666,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.005101084350425748
+    },
+    {
+      "group": "dots-studio/dots-3-note-preview-20260813",
+      "rows": 4,
+      "finish_reasons": {
+        "tool_calls": 4
+      },
+      "provider_names": {
+        "AtlasCloud": 4
+      },
+      "sums": {
+        "input_uncached": 351769,
+        "cache": 98304,
+        "output": 1446,
+        "reasoning": 887,
+        "prompt_total": 450073
+      },
+      "cache_per_uncached_input": 0.2794561203517081,
+      "output_per_uncached_input": 0.0041106521609351595,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.00474553670314157
+    },
+    {
+      "group": "apodex/apodex-1.1-mini-20261001",
+      "rows": 2,
+      "finish_reasons": {
+        "stop": 2
+      },
+      "provider_names": {
+        "Novita": 2
+      },
+      "sums": {
+        "input_uncached": 129833,
+        "cache": 103616,
+        "output": 3146,
+        "reasoning": 1407,
+        "prompt_total": 233449
+      },
+      "cache_per_uncached_input": 0.798071368604284,
+      "output_per_uncached_input": 0.024231127679403542,
+      "median_cache_share_of_prompt": 0.3993525013489555,
+      "median_output_to_uncached_input": 0.04741402904174053
+    },
+    {
+      "group": "inclusionai/ling-3.0-flash-20260723",
+      "rows": 18,
+      "finish_reasons": {
+        "stop": 15,
+        "tool_calls": 3
+      },
+      "provider_names": {
+        "Novita": 17,
+        "DeepInfra": 1
+      },
+      "sums": {
+        "input_uncached": 38607,
+        "cache": 76355,
+        "output": 1066,
+        "reasoning": 901,
+        "prompt_total": 114962
+      },
+      "cache_per_uncached_input": 1.9777501489367213,
+      "output_per_uncached_input": 0.027611573030797525,
+      "median_cache_share_of_prompt": 0.9863197082343451,
+      "median_output_to_uncached_input": 0.44
+    },
+    {
+      "group": "deepseek/deepseek-v4.1-flash-20260910",
+      "rows": 1,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "provider_names": {
+        "Together": 1
+      },
+      "sums": {
+        "input_uncached": 48072,
+        "cache": 0,
+        "output": 237,
+        "reasoning": 140,
+        "prompt_total": 48072
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.004930104842735896,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.004930104842735896
+    },
+    {
+      "group": "qwen/qwen3-235b-a22b-07-25",
+      "rows": 1,
+      "finish_reasons": {
+        "tool_calls": 1
+      },
+      "provider_names": {
+        "DeepInfra": 1
+      },
+      "sums": {
+        "input_uncached": 38441,
+        "cache": 0,
+        "output": 289,
+        "reasoning": 0,
+        "prompt_total": 38441
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.0075180146198069765,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.0075180146198069765
+    },
+    {
+      "group": "openai/gpt-6-luna-20260922",
+      "rows": 1,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "provider_names": {
+        "Azure": 1
+      },
+      "sums": {
+        "input_uncached": 25864,
+        "cache": 0,
+        "output": 1893,
+        "reasoning": 1471,
+        "prompt_total": 25864
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.07319053510671203,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.07319053510671203
+    },
+    {
+      "group": "nvidia/nemotron-nano-9b-v2",
+      "rows": 1,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "provider_names": {
+        "Nvidia": 1
+      },
+      "sums": {
+        "input_uncached": 1937,
+        "cache": 0,
+        "output": 747,
+        "reasoning": 617,
+        "prompt_total": 1937
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.385647909137842,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.385647909137842
+    },
+    {
+      "group": "deepseek/deepseek-r1-0528",
+      "rows": 1,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "provider_names": {
+        "SiliconFlow": 1
+      },
+      "sums": {
+        "input_uncached": 183,
+        "cache": 0,
+        "output": 1483,
+        "reasoning": 675,
+        "prompt_total": 183
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 8.103825136612022,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 8.103825136612022
+    },
+    {
+      "group": "google/gemini-3.1-pro-preview-20260219",
+      "rows": 1,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "provider_names": {
+        "Google": 1
+      },
+      "sums": {
+        "input_uncached": 969,
+        "cache": 0,
+        "output": 183,
+        "reasoning": 157,
+        "prompt_total": 969
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.18885448916408668,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.18885448916408668
+    },
+    {
+      "group": "openai/gpt-6.1-sol-20260929",
+      "rows": 1,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "provider_names": {
+        "Azure": 1
+      },
+      "sums": {
+        "input_uncached": 1024,
+        "cache": 0,
+        "output": 28,
+        "reasoning": 9,
+        "prompt_total": 1024
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.02734375,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.02734375
+    },
+    {
+      "group": "deepseek/deepseek-v4-flash-20260731",
+      "rows": 2,
+      "finish_reasons": {
+        "stop": 2
+      },
+      "provider_names": {
+        "Together": 1,
+        "DeepInfra": 1
+      },
+      "sums": {
+        "input_uncached": 36,
+        "cache": 0,
+        "output": 63,
+        "reasoning": 51,
+        "prompt_total": 36
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 1.75,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 1.310909090909091
+    }
+  ],
+  "by_variant": [
+    {
+      "group": "standard",
+      "rows": 965,
+      "finish_reasons": {
+        "tool_calls": 241,
+        "stop": 724
+      },
+      "provider_names": {
+        "Unbiased": 38,
+        "Google": 751,
+        "Azure": 88,
+        "Together": 2,
+        "Z.AI": 26,
+        "Phala": 3,
+        "SiliconFlow": 1,
+        "Novita": 17,
+        "DeepInfra": 3,
+        "GMICloud": 36
+      },
+      "sums": {
+        "input_uncached": 10200278,
+        "cache": 23534240,
+        "output": 205919,
+        "reasoning": 80143,
+        "prompt_total": 33734518
+      },
+      "cache_per_uncached_input": 2.307215548438974,
+      "output_per_uncached_input": 0.020187587044196247,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.0037046184243022967
+    },
+    {
+      "group": "free",
+      "rows": 15,
+      "finish_reasons": {
+        "stop": 8,
+        "tool_calls": 7
+      },
+      "provider_names": {
+        "Cohere": 5,
+        "AtlasCloud": 4,
+        "Novita": 5,
+        "Nvidia": 1
+      },
+      "sums": {
+        "input_uncached": 1173768,
+        "cache": 618460,
+        "output": 15306,
+        "reasoning": 6192,
+        "prompt_total": 1792228
+      },
+      "cache_per_uncached_input": 0.5269013978912358,
+      "output_per_uncached_input": 0.013040055615760524,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.008914862816394769
+    }
+  ],
+  "by_day": [
+    {
+      "group": "2026-10-05",
+      "rows": 296,
+      "finish_reasons": {
+        "stop": 224,
+        "tool_calls": 72
+      },
+      "provider_names": {
+        "Google": 296
+      },
+      "sums": {
+        "input_uncached": 2434511,
+        "cache": 6040325,
+        "output": 46939,
+        "reasoning": 35363,
+        "prompt_total": 8474836
+      },
+      "cache_per_uncached_input": 2.481124546161426,
+      "output_per_uncached_input": 0.019280668684594153,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.002558363249035493
+    },
+    {
+      "group": "2026-08-07",
+      "rows": 36,
+      "finish_reasons": {
+        "tool_calls": 35,
+        "stop": 1
+      },
+      "provider_names": {
+        "GMICloud": 36
+      },
+      "sums": {
+        "input_uncached": 847928,
+        "cache": 7283200,
+        "output": 25387,
+        "reasoning": 12938,
+        "prompt_total": 8131128
+      },
+      "cache_per_uncached_input": 8.589408534686907,
+      "output_per_uncached_input": 0.029940042079044448,
+      "median_cache_share_of_prompt": 0.9936014518389182,
+      "median_output_to_uncached_input": 0.1927178831023197
+    },
+    {
+      "group": "2026-09-20",
+      "rows": 216,
+      "finish_reasons": {
+        "stop": 166,
+        "tool_calls": 50
+      },
+      "provider_names": {
+        "Google": 163,
+        "Azure": 52,
+        "Together": 1
+      },
+      "sums": {
+        "input_uncached": 1430552,
+        "cache": 4893714,
+        "output": 58574,
+        "reasoning": 16771,
+        "prompt_total": 6324266
+      },
+      "cache_per_uncached_input": 3.420857123683725,
+      "output_per_uncached_input": 0.040945033805132564,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.003743199338575129
+    },
+    {
+      "group": "2026-08-26",
+      "rows": 184,
+      "finish_reasons": {
+        "stop": 155,
+        "tool_calls": 29
+      },
+      "provider_names": {
+        "Google": 151,
+        "Azure": 33
+      },
+      "sums": {
+        "input_uncached": 2984578,
+        "cache": 2402302,
+        "output": 26503,
+        "reasoning": 10764,
+        "prompt_total": 5386880
+      },
+      "cache_per_uncached_input": 0.8049050820585021,
+      "output_per_uncached_input": 0.008879982362665677,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.002934949196626716
+    },
+    {
+      "group": "2026-10-12",
+      "rows": 44,
+      "finish_reasons": {
+        "stop": 10,
+        "tool_calls": 34
+      },
+      "provider_names": {
+        "Cohere": 4,
+        "AtlasCloud": 4,
+        "Novita": 2,
+        "Unbiased": 33,
+        "Google": 1
+      },
+      "sums": {
+        "input_uncached": 1962452,
+        "cache": 2417729,
+        "output": 35452,
+        "reasoning": 3848,
+        "prompt_total": 4380181
+      },
+      "cache_per_uncached_input": 1.231993954501817,
+      "output_per_uncached_input": 0.01806515522417873,
+      "median_cache_share_of_prompt": 0.7228649464534337,
+      "median_output_to_uncached_input": 0.02529856719367027
+    },
+    {
+      "group": "2026-09-13",
+      "rows": 127,
+      "finish_reasons": {
+        "stop": 108,
+        "tool_calls": 19
+      },
+      "provider_names": {
+        "Google": 98,
+        "Z.AI": 26,
+        "Phala": 3
+      },
+      "sums": {
+        "input_uncached": 621151,
+        "cache": 484352,
+        "output": 12019,
+        "reasoning": 967,
+        "prompt_total": 1105503
+      },
+      "cache_per_uncached_input": 0.779765306664563,
+      "output_per_uncached_input": 0.01934956234474387,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.004142723506614994
+    },
+    {
+      "group": "2026-10-10",
+      "rows": 6,
+      "finish_reasons": {
+        "stop": 4,
+        "tool_calls": 2
+      },
+      "provider_names": {
+        "Unbiased": 5,
+        "Cohere": 1
+      },
+      "sums": {
+        "input_uncached": 553017,
+        "cache": 138183,
+        "output": 3018,
+        "reasoning": 157,
+        "prompt_total": 691200
+      },
+      "cache_per_uncached_input": 0.2498711612843728,
+      "output_per_uncached_input": 0.005457336754566315,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.003477531128917727
+    },
+    {
+      "group": "2026-08-30",
+      "rows": 3,
+      "finish_reasons": {
+        "stop": 1,
+        "tool_calls": 2
+      },
+      "provider_names": {
+        "Novita": 3
+      },
+      "sums": {
+        "input_uncached": 215916,
+        "cache": 416540,
+        "output": 6591,
+        "reasoning": 1570,
+        "prompt_total": 632456
+      },
+      "cache_per_uncached_input": 1.929176161099687,
+      "output_per_uncached_input": 0.030525760017784693,
+      "median_cache_share_of_prompt": 0.9706022888015252,
+      "median_output_to_uncached_input": 0.05816259087904825
+    },
+    {
+      "group": "2026-08-27",
+      "rows": 4,
+      "finish_reasons": {
+        "stop": 3,
+        "tool_calls": 1
+      },
+      "provider_names": {
+        "Google": 3,
+        "Azure": 1
+      },
+      "sums": {
+        "input_uncached": 172072,
+        "cache": 0,
+        "output": 323,
+        "reasoning": 76,
+        "prompt_total": 172072
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.0018771212050769446,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.001791984440741077
+    },
+    {
+      "group": "2026-08-24",
+      "rows": 38,
+      "finish_reasons": {
+        "stop": 35,
+        "tool_calls": 3
+      },
+      "provider_names": {
+        "Novita": 17,
+        "Google": 18,
+        "DeepInfra": 2,
+        "Together": 1
+      },
+      "sums": {
+        "input_uncached": 50727,
+        "cache": 76355,
+        "output": 1439,
+        "reasoning": 952,
+        "prompt_total": 127082
+      },
+      "cache_per_uncached_input": 1.50521418573935,
+      "output_per_uncached_input": 0.028367536026179353,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.0663265306122449
+    },
+    {
+      "group": "2026-10-07",
+      "rows": 8,
+      "finish_reasons": {
+        "stop": 8
+      },
+      "provider_names": {
+        "Google": 7,
+        "Azure": 1
+      },
+      "sums": {
+        "input_uncached": 40575,
+        "cache": 0,
+        "output": 2020,
+        "reasoning": 1471,
+        "prompt_total": 40575
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.04978434996919285,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.009186491687020494
+    },
+    {
+      "group": "2026-07-20",
+      "rows": 1,
+      "finish_reasons": {
+        "tool_calls": 1
+      },
+      "provider_names": {
+        "DeepInfra": 1
+      },
+      "sums": {
+        "input_uncached": 38441,
+        "cache": 0,
+        "output": 289,
+        "reasoning": 0,
+        "prompt_total": 38441
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.0075180146198069765,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.0075180146198069765
+    },
+    {
+      "group": "2026-10-06",
+      "rows": 4,
+      "finish_reasons": {
+        "stop": 4
+      },
+      "provider_names": {
+        "Google": 4
+      },
+      "sums": {
+        "input_uncached": 10216,
+        "cache": 0,
+        "output": 65,
+        "reasoning": 0,
+        "prompt_total": 10216
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.0063625685199686765,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.006621506953310004
+    },
+    {
+      "group": "2026-10-09",
+      "rows": 8,
+      "finish_reasons": {
+        "stop": 8
+      },
+      "provider_names": {
+        "Google": 7,
+        "Azure": 1
+      },
+      "sums": {
+        "input_uncached": 7239,
+        "cache": 0,
+        "output": 320,
+        "reasoning": 166,
+        "prompt_total": 7239
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.044205000690703135,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.02733307718579235
+    },
+    {
+      "group": "2026-09-10",
+      "rows": 4,
+      "finish_reasons": {
+        "stop": 4
+      },
+      "provider_names": {
+        "Google": 3,
+        "SiliconFlow": 1
+      },
+      "sums": {
+        "input_uncached": 2734,
+        "cache": 0,
+        "output": 1539,
+        "reasoning": 675,
+        "prompt_total": 2734
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.5629114850036576,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.03344773960933476
+    },
+    {
+      "group": "2026-06-02",
+      "rows": 1,
+      "finish_reasons": {
+        "stop": 1
+      },
+      "provider_names": {
+        "Nvidia": 1
+      },
+      "sums": {
+        "input_uncached": 1937,
+        "cache": 0,
+        "output": 747,
+        "reasoning": 617,
+        "prompt_total": 1937
+      },
+      "cache_per_uncached_input": 0.0,
+      "output_per_uncached_input": 0.385647909137842,
+      "median_cache_share_of_prompt": 0.0,
+      "median_output_to_uncached_input": 0.385647909137842
+    }
+  ],
+  "interpretation": {
+    "input_definition": "tokens_prompt is treated as reported prompt volume; derived uncached input is tokens_prompt - tokens_cached.",
+    "cache_definition": "tokens_cached is retained as a separate volume and is not added to tokens_prompt a second time.",
+    "output_definition": "tokens_completion is treated as reported completion volume. tokens_reasoning is reported separately and is not added again to avoid double counting if it is a completion subcomponent.",
+    "reasoning_quality_note": "OpenRouter documentation describes reasoning tokens as included within completion tokens, but this export contains rows where tokens_reasoning > tokens_completion. The two columns are therefore not added; the anomaly is reported for source reconciliation.",
+    "cost_formula_warning": "A token-volume relation is not itself a price coefficient. Use cost = uncached_input * input_price + cache * cache_price + output * output_price; document any empirical task-profile multiplier separately. Validate the weighted result against the observed cost_total field when available."
+  }
+}

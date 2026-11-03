@@ -1,0 +1,2928 @@
+{
+  "path": "$HOME\\Documents\\Computer+Handy\\AI-Grundsatz_u_Prompting\\Preise (Online)\\Preisvergleich OpenCode Go+Zen, Marktplätze.xlsx",
+  "sheets": [
+    "whichllm - local Bench",
+    "Benchmarks",
+    "OpenCode Zen",
+    "OpenAI_ChatGPT",
+    "Vergleich Marktplätze",
+    "OpenRouter Free"
+  ],
+  "defined_names": [],
+  "external_links": 0,
+  "zip_testzip": null,
+  "sheet_details": {
+    "OpenCode Zen": {
+      "max_row": 145,
+      "max_column": 258,
+      "state": "visible",
+      "freeze_panes": "B7",
+      "merged_ranges": [
+        "A91:N91",
+        "A87:N87",
+        "A88:N88",
+        "A92:N92",
+        "A86:N86",
+        "B5:F5",
+        "A90:N90",
+        "A85:N85",
+        "A75:N75",
+        "A89:N89",
+        "A94:N94"
+      ],
+      "autofilter": "A6:N72",
+      "formula_count": 88,
+      "formulas": [
+        {
+          "cell": "F7",
+          "formula": "=IF(COUNTA(B7:E7)>0,B7+(C7+E7)/3+10*D7,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "F8",
+          "formula": "=IF(COUNTA(B8:E8)>0,B8+(C8+E8)/3+10*D8,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "F9",
+          "formula": "=IF(COUNTA(B9:E9)>0,B9+(C9+E9)/3+10*D9,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F10",
+          "formula": "=IF(COUNTA(B10:E10)>0,B10+(C10+E10)/3+10*D10,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F11",
+          "formula": "=IF(COUNTA(B11:E11)>0,B11+(C11+E11)/3+10*D11,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F12",
+          "formula": "=IF(COUNTA(B12:E12)>0,B12+(C12+E12)/3+10*D12,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F13",
+          "formula": "=IF(COUNTA(B13:E13)>0,B13+(C13+E13)/3+10*D13,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F14",
+          "formula": "=IF(COUNTA(B14:E14)>0,B14+(C14+E14)/3+10*D14,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F15",
+          "formula": "=IF(COUNTA(B15:E15)>0,B15+(C15+E15)/3+10*D15,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "F16",
+          "formula": "=IF(COUNTA(B16:E16)>0,B16+(C16+E16)/3+10*D16,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F17",
+          "formula": "=IF(COUNTA(B17:E17)>0,B17+(C17+E17)/3+10*D17,\"\")",
+          "cached": 0.233333333333333
+        },
+        {
+          "cell": "F18",
+          "formula": "=IF(COUNTA(B18:E18)>0,B18+(C18+E18)/3+10*D18,\"\")",
+          "cached": 0.51
+        },
+        {
+          "cell": "F19",
+          "formula": "=IF(COUNTA(B19:E19)>0,B19+(C19+E19)/3+10*D19,\"\")",
+          "cached": 0.683333333333333
+        },
+        {
+          "cell": "F20",
+          "formula": "=IF(COUNTA(B20:E20)>0,B20+(C20+E20)/3+10*D20,\"\")",
+          "cached": 0.816666666666667
+        },
+        {
+          "cell": "F21",
+          "formula": "=IF(COUNTA(B21:E21)>0,B21+(C21+E21)/3+10*D21,\"\")",
+          "cached": 0.883333333333333
+        },
+        {
+          "cell": "F22",
+          "formula": "=IF(COUNTA(B22:E22)>0,B22+(C22+E22)/3+10*D22,\"\")",
+          "cached": 0.883333333333333
+        },
+        {
+          "cell": "F23",
+          "formula": "=IF(COUNTA(B23:E23)>0,B23+(C23+E23)/3+10*D23,\"\")",
+          "cached": 1.16666666666667
+        },
+        {
+          "cell": "F24",
+          "formula": "=IF(COUNTA(B24:E24)>0,B24+(C24+E24)/3+10*D24,\"\")",
+          "cached": 1.3
+        },
+        {
+          "cell": "F25",
+          "formula": "=IF(COUNTA(B25:E25)>0,B25+(C25+E25)/3+10*D25,\"\")",
+          "cached": 1.3
+        },
+        {
+          "cell": "F26",
+          "formula": "=IF(COUNTA(B26:E26)>0,B26+(C26+E26)/3+10*D26,\"\")",
+          "cached": 1.3
+        },
+        {
+          "cell": "F27",
+          "formula": "=IF(COUNTA(B27:E27)>0,B27+(C27+E27)/3+10*D27,\"\")",
+          "cached": 1.5
+        },
+        {
+          "cell": "F28",
+          "formula": "=IF(COUNTA(B28:E28)>0,B28+(C28+E28)/3+10*D28,\"\")",
+          "cached": 1.54
+        },
+        {
+          "cell": "F29",
+          "formula": "=IF(COUNTA(B29:E29)>0,B29+(C29+E29)/3+10*D29,\"\")",
+          "cached": 2
+        },
+        {
+          "cell": "F30",
+          "formula": "=IF(COUNTA(B30:E30)>0,B30+(C30+E30)/3+10*D30,\"\")",
+          "cached": 2.20833333333333
+        },
+        {
+          "cell": "F31",
+          "formula": "=IF(COUNTA(B31:E31)>0,B31+(C31+E31)/3+10*D31,\"\")",
+          "cached": 2.6
+        },
+        {
+          "cell": "F32",
+          "formula": "=IF(COUNTA(B32:E32)>0,B32+(C32+E32)/3+10*D32,\"\")",
+          "cached": 3
+        },
+        {
+          "cell": "F33",
+          "formula": "=IF(COUNTA(B33:E33)>0,B33+(C33+E33)/3+10*D33,\"\")",
+          "cached": 3.88333333333333
+        },
+        {
+          "cell": "F34",
+          "formula": "=IF(COUNTA(B34:E34)>0,B34+(C34+E34)/3+10*D34,\"\")",
+          "cached": 4.06666666666667
+        },
+        {
+          "cell": "F35",
+          "formula": "=IF(COUNTA(B35:E35)>0,B35+(C35+E35)/3+10*D35,\"\")",
+          "cached": 4.08333333333333
+        },
+        {
+          "cell": "F36",
+          "formula": "=IF(COUNTA(B36:E36)>0,B36+(C36+E36)/3+10*D36,\"\")",
+          "cached": 4.18333333333333
+        },
+        {
+          "cell": "F37",
+          "formula": "=IF(COUNTA(B37:E37)>0,B37+(C37+E37)/3+10*D37,\"\")",
+          "cached": 4.97333333333333
+        },
+        {
+          "cell": "F38",
+          "formula": "=IF(COUNTA(B38:E38)>0,B38+(C38+E38)/3+10*D38,\"\")",
+          "cached": 4.97333333333333
+        },
+        {
+          "cell": "F39",
+          "formula": "=IF(COUNTA(B39:E39)>0,B39+(C39+E39)/3+10*D39,\"\")",
+          "cached": 4.97333333333333
+        },
+        {
+          "cell": "F40",
+          "formula": "=IF(COUNTA(B40:E40)>0,B40+(C40+E40)/3+10*D40,\"\")",
+          "cached": 4.97333333333333
+        },
+        {
+          "cell": "F41",
+          "formula": "=IF(COUNTA(B41:E41)>0,B41+(C41+E41)/3+10*D41,\"\")",
+          "cached": 5.46666666666667
+        },
+        {
+          "cell": "F42",
+          "formula": "=IF(COUNTA(B42:E42)>0,B42+(C42+E42)/3+10*D42,\"\")",
+          "cached": 5.46666666666667
+        },
+        {
+          "cell": "F43",
+          "formula": "=IF(COUNTA(B43:E43)>0,B43+(C43+E43)/3+10*D43,\"\")",
+          "cached": 5.83333333333333
+        },
+        {
+          "cell": "F44",
+          "formula": "=IF(COUNTA(B44:E44)>0,B44+(C44+E44)/3+10*D44,\"\")",
+          "cached": 6
+        },
+        {
+          "cell": "F45",
+          "formula": "=IF(COUNTA(B45:E45)>0,B45+(C45+E45)/3+10*D45,\"\")",
+          "cached": 8
+        },
+        {
+          "cell": "F46",
+          "formula": "=IF(COUNTA(B46:E46)>0,B46+(C46+E46)/3+10*D46,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "F47",
+          "formula": "=IF(COUNTA(B47:E47)>0,B47+(C47+E47)/3+10*D47,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "F48",
+          "formula": "=IF(COUNTA(B48:E48)>0,B48+(C48+E48)/3+10*D48,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "F49",
+          "formula": "=IF(COUNTA(B49:E49)>0,B49+(C49+E49)/3+10*D49,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "F50",
+          "formula": "=IF(COUNTA(B50:E50)>0,B50+(C50+E50)/3+10*D50,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "F51",
+          "formula": "=IF(COUNTA(B51:E51)>0,B51+(C51+E51)/3+10*D51,\"\")",
+          "cached": 8.83333333333333
+        },
+        {
+          "cell": "F52",
+          "formula": "=IF(COUNTA(B52:E52)>0,B52+(C52+E52)/3+10*D52,\"\")",
+          "cached": 10
+        },
+        {
+          "cell": "F53",
+          "formula": "=IF(COUNTA(B53:E53)>0,B53+(C53+E53)/3+10*D53,\"\")",
+          "cached": 11
+        },
+        {
+          "cell": "F54",
+          "formula": "=IF(COUNTA(B54:E54)>0,B54+(C54+E54)/3+10*D54,\"\")",
+          "cached": 11.0416666666667
+        },
+        {
+          "cell": "F55",
+          "formula": "=IF(COUNTA(B55:E55)>0,B55+(C55+E55)/3+10*D55,\"\")",
+          "cached": 12.25
+        },
+        {
+          "cell": "F56",
+          "formula": "=IF(COUNTA(B56:E56)>0,B56+(C56+E56)/3+10*D56,\"\")",
+          "cached": 12.25
+        },
+        {
+          "cell": "F57",
+          "formula": "=IF(COUNTA(B57:E57)>0,B57+(C57+E57)/3+10*D57,\"\")",
+          "cached": 14
+        },
+        {
+          "cell": "F58",
+          "formula": "=IF(COUNTA(B58:E58)>0,B58+(C58+E58)/3+10*D58,\"\")",
+          "cached": 14.6666666666667
+        },
+        {
+          "cell": "F59",
+          "formula": "=IF(COUNTA(B59:E59)>0,B59+(C59+E59)/3+10*D59,\"\")",
+          "cached": 15.6666666666667
+        },
+        {
+          "cell": "F60",
+          "formula": "=IF(COUNTA(B60:E60)>0,B60+(C60+E60)/3+10*D60,\"\")",
+          "cached": 17.5
+        },
+        {
+          "cell": "F61",
+          "formula": "=IF(COUNTA(B61:E61)>0,B61+(C61+E61)/3+10*D61,\"\")",
+          "cached": 20
+        },
+        {
+          "cell": "F62",
+          "formula": "=IF(COUNTA(B62:E62)>0,B62+(C62+E62)/3+10*D62,\"\")",
+          "cached": 20.4166666666667
+        },
+        {
+          "cell": "F63",
+          "formula": "=IF(COUNTA(B63:E63)>0,B63+(C63+E63)/3+10*D63,\"\")",
+          "cached": 20.4166666666667
+        },
+        {
+          "cell": "F64",
+          "formula": "=IF(COUNTA(B64:E64)>0,B64+(C64+E64)/3+10*D64,\"\")",
+          "cached": 20.4166666666667
+        },
+        {
+          "cell": "F65",
+          "formula": "=IF(COUNTA(B65:E65)>0,B65+(C65+E65)/3+10*D65,\"\")",
+          "cached": 20.4166666666667
+        },
+        {
+          "cell": "F66",
+          "formula": "=IF(COUNTA(B66:E66)>0,B66+(C66+E66)/3+10*D66,\"\")",
+          "cached": 22
+        },
+        {
+          "cell": "F67",
+          "formula": "=IF(COUNTA(B67:E67)>0,B67+(C67+E67)/3+10*D67,\"\")",
+          "cached": 35
+        },
+        {
+          "cell": "F68",
+          "formula": "=IF(COUNTA(B68:E68)>0,B68+(C68+E68)/3+10*D68,\"\")",
+          "cached": 40.8333333333333
+        },
+        {
+          "cell": "F69",
+          "formula": "=IF(COUNTA(B69:E69)>0,B69+(C69+E69)/3+10*D69,\"\")",
+          "cached": 390
+        },
+        {
+          "cell": "F70",
+          "formula": "=IF(COUNTA(B70:E70)>0,B70+(C70+E70)/3+10*D70,\"\")",
+          "cached": 390
+        },
+        {
+          "cell": "F71",
+          "formula": "=IF(COUNTA(B71:E71)>0,B71+(C71+E71)/3+10*D71,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F72",
+          "formula": "=IF(COUNTA(B72:E72)>0,B72+(C72+E72)/3+10*D72,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F99",
+          "formula": "=700/150",
+          "cached": 4.66666666666667
+        },
+        {
+          "cell": "G99",
+          "formula": "=52000/700",
+          "cached": 74.2857142857143
+        },
+        {
+          "cell": "F100",
+          "formula": "=870/200",
+          "cached": 4.35
+        },
+        {
+          "cell": "G100",
+          "formula": "=55000/870",
+          "cached": 63.2183908045977
+        },
+        {
+          "cell": "F102",
+          "formula": "=790/280",
+          "cached": 2.82142857142857
+        },
+        {
+          "cell": "G102",
+          "formula": "=68000/790",
+          "cached": 86.0759493670886
+        },
+        {
+          "cell": "F103",
+          "formula": "=510/190",
+          "cached": 2.68421052631579
+        },
+        {
+          "cell": "G103",
+          "formula": "=56000/510",
+          "cached": 109.803921568627
+        },
+        {
+          "cell": "F104",
+          "formula": "=300/125",
+          "cached": 2.4
+        },
+        {
+          "cell": "G104",
+          "formula": "=55000/300",
+          "cached": 183.333333333333
+        },
+        {
+          "cell": "F105",
+          "formula": "=420/200",
+          "cached": 2.1
+        },
+        {
+          "cell": "G105",
+          "formula": "=66000/410",
+          "cached": 160.975609756098
+        },
+        {
+          "cell": "F106",
+          "formula": "=500/190",
+          "cached": 2.63157894736842
+        },
+        {
+          "cell": "G106",
+          "formula": "=57000/500",
+          "cached": 114
+        },
+        {
+          "cell": "F107",
+          "formula": "=500/190",
+          "cached": 2.63157894736842
+        },
+        {
+          "cell": "G107",
+          "formula": "=57000/500",
+          "cached": 114
+        },
+        {
+          "cell": "F108",
+          "formula": "=830/295",
+          "cached": 2.8135593220339
+        },
+        {
+          "cell": "G108",
+          "formula": "=71500/830",
+          "cached": 86.144578313253
+        },
+        {
+          "cell": "F109",
+          "formula": "=790/305",
+          "cached": 2.59016393442623
+        },
+        {
+          "cell": "G109",
+          "formula": "=86000/790",
+          "cached": 108.860759493671
+        },
+        {
+          "cell": "F111",
+          "formula": "=MEDIAN(F99:F109)",
+          "cached": 2.65789473684211
+        },
+        {
+          "cell": "G111",
+          "formula": "=MEDIAN(G99:G109)",
+          "cached": 109.332340531149
+        }
+      ],
+      "formula_error_tokens": [],
+      "magic_formula_hits": [
+        {
+          "cell": "F7",
+          "formula": "=IF(COUNTA(B7:E7)>0,B7+(C7+E7)/3+10*D7,\"\")"
+        },
+        {
+          "cell": "F8",
+          "formula": "=IF(COUNTA(B8:E8)>0,B8+(C8+E8)/3+10*D8,\"\")"
+        },
+        {
+          "cell": "F9",
+          "formula": "=IF(COUNTA(B9:E9)>0,B9+(C9+E9)/3+10*D9,\"\")"
+        },
+        {
+          "cell": "F10",
+          "formula": "=IF(COUNTA(B10:E10)>0,B10+(C10+E10)/3+10*D10,\"\")"
+        },
+        {
+          "cell": "F11",
+          "formula": "=IF(COUNTA(B11:E11)>0,B11+(C11+E11)/3+10*D11,\"\")"
+        },
+        {
+          "cell": "F12",
+          "formula": "=IF(COUNTA(B12:E12)>0,B12+(C12+E12)/3+10*D12,\"\")"
+        },
+        {
+          "cell": "F13",
+          "formula": "=IF(COUNTA(B13:E13)>0,B13+(C13+E13)/3+10*D13,\"\")"
+        },
+        {
+          "cell": "F14",
+          "formula": "=IF(COUNTA(B14:E14)>0,B14+(C14+E14)/3+10*D14,\"\")"
+        },
+        {
+          "cell": "F15",
+          "formula": "=IF(COUNTA(B15:E15)>0,B15+(C15+E15)/3+10*D15,\"\")"
+        },
+        {
+          "cell": "F16",
+          "formula": "=IF(COUNTA(B16:E16)>0,B16+(C16+E16)/3+10*D16,\"\")"
+        },
+        {
+          "cell": "F17",
+          "formula": "=IF(COUNTA(B17:E17)>0,B17+(C17+E17)/3+10*D17,\"\")"
+        },
+        {
+          "cell": "F18",
+          "formula": "=IF(COUNTA(B18:E18)>0,B18+(C18+E18)/3+10*D18,\"\")"
+        },
+        {
+          "cell": "F19",
+          "formula": "=IF(COUNTA(B19:E19)>0,B19+(C19+E19)/3+10*D19,\"\")"
+        },
+        {
+          "cell": "F20",
+          "formula": "=IF(COUNTA(B20:E20)>0,B20+(C20+E20)/3+10*D20,\"\")"
+        },
+        {
+          "cell": "F21",
+          "formula": "=IF(COUNTA(B21:E21)>0,B21+(C21+E21)/3+10*D21,\"\")"
+        },
+        {
+          "cell": "F22",
+          "formula": "=IF(COUNTA(B22:E22)>0,B22+(C22+E22)/3+10*D22,\"\")"
+        },
+        {
+          "cell": "F23",
+          "formula": "=IF(COUNTA(B23:E23)>0,B23+(C23+E23)/3+10*D23,\"\")"
+        },
+        {
+          "cell": "F24",
+          "formula": "=IF(COUNTA(B24:E24)>0,B24+(C24+E24)/3+10*D24,\"\")"
+        },
+        {
+          "cell": "F25",
+          "formula": "=IF(COUNTA(B25:E25)>0,B25+(C25+E25)/3+10*D25,\"\")"
+        },
+        {
+          "cell": "F26",
+          "formula": "=IF(COUNTA(B26:E26)>0,B26+(C26+E26)/3+10*D26,\"\")"
+        },
+        {
+          "cell": "F27",
+          "formula": "=IF(COUNTA(B27:E27)>0,B27+(C27+E27)/3+10*D27,\"\")"
+        },
+        {
+          "cell": "F28",
+          "formula": "=IF(COUNTA(B28:E28)>0,B28+(C28+E28)/3+10*D28,\"\")"
+        },
+        {
+          "cell": "F29",
+          "formula": "=IF(COUNTA(B29:E29)>0,B29+(C29+E29)/3+10*D29,\"\")"
+        },
+        {
+          "cell": "F30",
+          "formula": "=IF(COUNTA(B30:E30)>0,B30+(C30+E30)/3+10*D30,\"\")"
+        },
+        {
+          "cell": "F31",
+          "formula": "=IF(COUNTA(B31:E31)>0,B31+(C31+E31)/3+10*D31,\"\")"
+        },
+        {
+          "cell": "F32",
+          "formula": "=IF(COUNTA(B32:E32)>0,B32+(C32+E32)/3+10*D32,\"\")"
+        },
+        {
+          "cell": "F33",
+          "formula": "=IF(COUNTA(B33:E33)>0,B33+(C33+E33)/3+10*D33,\"\")"
+        },
+        {
+          "cell": "F34",
+          "formula": "=IF(COUNTA(B34:E34)>0,B34+(C34+E34)/3+10*D34,\"\")"
+        },
+        {
+          "cell": "F35",
+          "formula": "=IF(COUNTA(B35:E35)>0,B35+(C35+E35)/3+10*D35,\"\")"
+        },
+        {
+          "cell": "F36",
+          "formula": "=IF(COUNTA(B36:E36)>0,B36+(C36+E36)/3+10*D36,\"\")"
+        },
+        {
+          "cell": "F37",
+          "formula": "=IF(COUNTA(B37:E37)>0,B37+(C37+E37)/3+10*D37,\"\")"
+        },
+        {
+          "cell": "F38",
+          "formula": "=IF(COUNTA(B38:E38)>0,B38+(C38+E38)/3+10*D38,\"\")"
+        },
+        {
+          "cell": "F39",
+          "formula": "=IF(COUNTA(B39:E39)>0,B39+(C39+E39)/3+10*D39,\"\")"
+        },
+        {
+          "cell": "F40",
+          "formula": "=IF(COUNTA(B40:E40)>0,B40+(C40+E40)/3+10*D40,\"\")"
+        },
+        {
+          "cell": "F41",
+          "formula": "=IF(COUNTA(B41:E41)>0,B41+(C41+E41)/3+10*D41,\"\")"
+        },
+        {
+          "cell": "F42",
+          "formula": "=IF(COUNTA(B42:E42)>0,B42+(C42+E42)/3+10*D42,\"\")"
+        },
+        {
+          "cell": "F43",
+          "formula": "=IF(COUNTA(B43:E43)>0,B43+(C43+E43)/3+10*D43,\"\")"
+        },
+        {
+          "cell": "F44",
+          "formula": "=IF(COUNTA(B44:E44)>0,B44+(C44+E44)/3+10*D44,\"\")"
+        },
+        {
+          "cell": "F45",
+          "formula": "=IF(COUNTA(B45:E45)>0,B45+(C45+E45)/3+10*D45,\"\")"
+        },
+        {
+          "cell": "F46",
+          "formula": "=IF(COUNTA(B46:E46)>0,B46+(C46+E46)/3+10*D46,\"\")"
+        },
+        {
+          "cell": "F47",
+          "formula": "=IF(COUNTA(B47:E47)>0,B47+(C47+E47)/3+10*D47,\"\")"
+        },
+        {
+          "cell": "F48",
+          "formula": "=IF(COUNTA(B48:E48)>0,B48+(C48+E48)/3+10*D48,\"\")"
+        },
+        {
+          "cell": "F49",
+          "formula": "=IF(COUNTA(B49:E49)>0,B49+(C49+E49)/3+10*D49,\"\")"
+        },
+        {
+          "cell": "F50",
+          "formula": "=IF(COUNTA(B50:E50)>0,B50+(C50+E50)/3+10*D50,\"\")"
+        },
+        {
+          "cell": "F51",
+          "formula": "=IF(COUNTA(B51:E51)>0,B51+(C51+E51)/3+10*D51,\"\")"
+        },
+        {
+          "cell": "F52",
+          "formula": "=IF(COUNTA(B52:E52)>0,B52+(C52+E52)/3+10*D52,\"\")"
+        },
+        {
+          "cell": "F53",
+          "formula": "=IF(COUNTA(B53:E53)>0,B53+(C53+E53)/3+10*D53,\"\")"
+        },
+        {
+          "cell": "F54",
+          "formula": "=IF(COUNTA(B54:E54)>0,B54+(C54+E54)/3+10*D54,\"\")"
+        },
+        {
+          "cell": "F55",
+          "formula": "=IF(COUNTA(B55:E55)>0,B55+(C55+E55)/3+10*D55,\"\")"
+        },
+        {
+          "cell": "F56",
+          "formula": "=IF(COUNTA(B56:E56)>0,B56+(C56+E56)/3+10*D56,\"\")"
+        },
+        {
+          "cell": "F57",
+          "formula": "=IF(COUNTA(B57:E57)>0,B57+(C57+E57)/3+10*D57,\"\")"
+        },
+        {
+          "cell": "F58",
+          "formula": "=IF(COUNTA(B58:E58)>0,B58+(C58+E58)/3+10*D58,\"\")"
+        },
+        {
+          "cell": "F59",
+          "formula": "=IF(COUNTA(B59:E59)>0,B59+(C59+E59)/3+10*D59,\"\")"
+        },
+        {
+          "cell": "F60",
+          "formula": "=IF(COUNTA(B60:E60)>0,B60+(C60+E60)/3+10*D60,\"\")"
+        },
+        {
+          "cell": "F61",
+          "formula": "=IF(COUNTA(B61:E61)>0,B61+(C61+E61)/3+10*D61,\"\")"
+        },
+        {
+          "cell": "F62",
+          "formula": "=IF(COUNTA(B62:E62)>0,B62+(C62+E62)/3+10*D62,\"\")"
+        },
+        {
+          "cell": "F63",
+          "formula": "=IF(COUNTA(B63:E63)>0,B63+(C63+E63)/3+10*D63,\"\")"
+        },
+        {
+          "cell": "F64",
+          "formula": "=IF(COUNTA(B64:E64)>0,B64+(C64+E64)/3+10*D64,\"\")"
+        },
+        {
+          "cell": "F65",
+          "formula": "=IF(COUNTA(B65:E65)>0,B65+(C65+E65)/3+10*D65,\"\")"
+        },
+        {
+          "cell": "F66",
+          "formula": "=IF(COUNTA(B66:E66)>0,B66+(C66+E66)/3+10*D66,\"\")"
+        },
+        {
+          "cell": "F67",
+          "formula": "=IF(COUNTA(B67:E67)>0,B67+(C67+E67)/3+10*D67,\"\")"
+        },
+        {
+          "cell": "F68",
+          "formula": "=IF(COUNTA(B68:E68)>0,B68+(C68+E68)/3+10*D68,\"\")"
+        },
+        {
+          "cell": "F69",
+          "formula": "=IF(COUNTA(B69:E69)>0,B69+(C69+E69)/3+10*D69,\"\")"
+        },
+        {
+          "cell": "F70",
+          "formula": "=IF(COUNTA(B70:E70)>0,B70+(C70+E70)/3+10*D70,\"\")"
+        },
+        {
+          "cell": "F71",
+          "formula": "=IF(COUNTA(B71:E71)>0,B71+(C71+E71)/3+10*D71,\"\")"
+        },
+        {
+          "cell": "F72",
+          "formula": "=IF(COUNTA(B72:E72)>0,B72+(C72+E72)/3+10*D72,\"\")"
+        }
+      ],
+      "source_like_strings": [
+        {
+          "cell": "M2",
+          "value": "Stand: "
+        },
+        {
+          "cell": "N9",
+          "value": "unverified availability: not listed in current Zen pricing table"
+        },
+        {
+          "cell": "N10",
+          "value": "unverified availability: not listed in current Zen pricing table"
+        },
+        {
+          "cell": "N11",
+          "value": "unverified availability: not listed in current Zen pricing table"
+        },
+        {
+          "cell": "N12",
+          "value": "unverified availability: not listed in current Zen pricing table"
+        },
+        {
+          "cell": "N13",
+          "value": "unverified availability: not listed in current Zen pricing table"
+        },
+        {
+          "cell": "N14",
+          "value": "unverified availability: not listed in current Zen pricing table"
+        },
+        {
+          "cell": "A74",
+          "value": "Quellenbewertung (aktualisiert 01.09.2026)"
+        },
+        {
+          "cell": "A75",
+          "value": "Primärquelle Preise/Verfügbarkeit: offizielle OpenCode-Zen-Dokumentation https://opencode.ai/docs/zen/; Modellliste zusätzlich https://opencode.ai/zen/v1/models. Prices are per 1M tokens; “-” bleibt als leerer Wert."
+        },
+        {
+          "cell": "A76",
+          "value": "Primärquelle Benchmarks: Artificial Analysis öffentliche Evaluationsseiten https://artificialanalysis.ai/evaluations/livecodebench, /scicode, /terminalbench-v2-1, /ifbench, /math-500. Nur exakte sichtbare Modell-/Effort-Treffer wurden übernommen."
+        },
+        {
+          "cell": "A77",
+          "value": "unverified bedeutet: am 01.09.2026 in der öffentlichen AA-Ansicht kein exakter vergleichbarer Wert verifiziert; kein Ersatz durch ähnliche Modellversion, Providerwert oder Schätzung."
+        },
+        {
+          "cell": "A88",
+          "value": "MiniMax M2.5/M2.7: Artificial Analysis und Unsloth bestätigen 200k und reine Text-Modalität artificialanalysis.ai; einzelne Provider behaupten für M2.7 abweichend 1M www.mindstudio.ai, was als Marketing-Aufschlag zu werten ist, da das zugrundeliegende Fenster 196.608 Tokens beträgt www.spheron.network."
+        },
+        {
+          "cell": "A90",
+          "value": "GLM 5.2: Das 1M-Fenster ist opt-in über die Modell-ID glm-5.2[1m]; Standard-Endpoints melden weiterhin ~200k forums.developer.nvidia.com."
+        },
+        {
+          "cell": "A92",
+          "value": "Nemotron 3 Ultra: Rein textbasiert vllm.ai; das 1M-Fenster ist bei vLLM standardmäßig auf 256k gesetzt und muss per Flag freigeschaltet werden huggingface.co."
+        }
+      ],
+      "nonempty_columns": {
+        "A": 102,
+        "M": 42,
+        "N": 26,
+        "B": 70,
+        "C": 58,
+        "D": 58,
+        "E": 21,
+        "F": 79,
+        "G": 13,
+        "H": 1,
+        "I": 1,
+        "J": 7,
+        "K": 3,
+        "L": 41,
+        "O": 3
+      }
+    },
+    "Vergleich Marktplätze": {
+      "max_row": 112,
+      "max_column": 16384,
+      "state": "visible",
+      "freeze_panes": "B5",
+      "merged_ranges": [
+        "E68:F68",
+        "E71:F71",
+        "G2:K2",
+        "E67:F67",
+        "B88:J88",
+        "H70:J70",
+        "C106:AA106",
+        "H69:J69",
+        "B82:J82",
+        "E73:F73",
+        "B87:J87",
+        "H72:J72",
+        "B2:F2",
+        "B84:J84",
+        "C102:AA102",
+        "E69:F69",
+        "B83:J83",
+        "C101:AA101",
+        "B92:J92",
+        "H71:J71",
+        "C108:AA108",
+        "B80:J80",
+        "B95:J95",
+        "A112:F112",
+        "A91:AA91",
+        "B89:J89",
+        "C107:AA107",
+        "B85:J85",
+        "C98:AA98",
+        "L60:P62",
+        "A78:J78",
+        "B94:J94",
+        "C104:AA104",
+        "B79:J79",
+        "C97:AA97",
+        "L2:N2",
+        "E70:F70",
+        "H67:J67",
+        "C100:AA100",
+        "C103:AA103",
+        "C109:AA109",
+        "B81:J81",
+        "Q2:U2",
+        "E72:F72",
+        "C99:AA99",
+        "B93:J93",
+        "C105:AA105",
+        "H68:J68",
+        "B86:J86"
+      ],
+      "autofilter": "A3:AC58",
+      "formula_count": 177,
+      "formulas": [
+        {
+          "cell": "F4",
+          "formula": "=IF(ISNUMBER(B4),B4+(C4+E4)/3+10*D4,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K4",
+          "formula": "=IF(ISNUMBER(G4),G4+(H4+J4)/3+10*I4,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "P4",
+          "formula": "=IF(ISNUMBER(L4),L4+(M4+O4)/3+10*N4,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F5",
+          "formula": "=IF(ISNUMBER(B5),B5+(C5+E5)/3+10*D5,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K5",
+          "formula": "=IF(ISNUMBER(G5),G5+(H5+J5)/3+10*I5,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "P5",
+          "formula": "=IF(ISNUMBER(L5),L5+(M5+O5)/3+10*N5,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F6",
+          "formula": "=IF(ISNUMBER(B6),B6+(C6+E6)/3+10*D6,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K6",
+          "formula": "=IF(ISNUMBER(G6),G6+(H6+J6)/3+10*I6,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "P6",
+          "formula": "=IF(ISNUMBER(L6),L6+(M6+O6)/3+10*N6,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F7",
+          "formula": "=IF(ISNUMBER(B7),B7+(C7+E7)/3+10*D7,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K7",
+          "formula": "=IF(ISNUMBER(G7),G7+(H7+J7)/3+10*I7,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "P7",
+          "formula": "=IF(ISNUMBER(L7),L7+(M7+O7)/3+10*N7,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F8",
+          "formula": "=IF(ISNUMBER(B8),B8+(C8+E8)/3+10*D8,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K8",
+          "formula": "=IF(ISNUMBER(G8),G8+(H8+J8)/3+10*I8,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "P8",
+          "formula": "=IF(ISNUMBER(L8),L8+(M8+O8)/3+10*N8,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F9",
+          "formula": "=IF(ISNUMBER(B9),B9+(C9+E9)/3+10*D9,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K9",
+          "formula": "=IF(ISNUMBER(G9),G9+(H9+J9)/3+10*I9,\"\")",
+          "cached": 0.0936666666666667
+        },
+        {
+          "cell": "P9",
+          "formula": "=IF(ISNUMBER(L9),L9+(M9+O9)/3+10*N9,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F10",
+          "formula": "=IF(ISNUMBER(B10),B10+(C10+E10)/3+10*D10,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K10",
+          "formula": "=IF(ISNUMBER(G10),G10+(H10+J10)/3+10*I10,\"\")",
+          "cached": 0.22
+        },
+        {
+          "cell": "P10",
+          "formula": "=IF(ISNUMBER(L10),L10+(M10+O10)/3+10*N10,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F11",
+          "formula": "=IF(ISNUMBER(B11),B11+(C11+E11)/3+10*D11,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "K11",
+          "formula": "=IF(ISNUMBER(G11),G11+(H11+J11)/3+10*I11,\"\")",
+          "cached": 0.261333333333333
+        },
+        {
+          "cell": "P11",
+          "formula": "=IF(ISNUMBER(L11),L11+(M11+O11)/3+10*N11,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F12",
+          "formula": "=IF(ISNUMBER(B12),B12+(C12+E12)/3+10*D12,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K12",
+          "formula": "=IF(ISNUMBER(G12),G12+(H12+J12)/3+10*I12,\"\")",
+          "cached": 0.291573333333333
+        },
+        {
+          "cell": "P12",
+          "formula": "=IF(ISNUMBER(L12),L12+(M12+O12)/3+10*N12,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F13",
+          "formula": "=IF(ISNUMBER(B13),B13+(C13+E13)/3+10*D13,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K13",
+          "formula": "=IF(ISNUMBER(G13),G13+(H13+J13)/3+10*I13,\"\")",
+          "cached": 0.308333333333333
+        },
+        {
+          "cell": "P13",
+          "formula": "=IF(ISNUMBER(L13),L13+(M13+O13)/3+10*N13,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F14",
+          "formula": "=IF(ISNUMBER(B14),B14+(C14+E14)/3+10*D14,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K14",
+          "formula": "=IF(ISNUMBER(G14),G14+(H14+J14)/3+10*I14,\"\")",
+          "cached": 0.761
+        },
+        {
+          "cell": "P14",
+          "formula": "=IF(ISNUMBER(L14),L14+(M14+O14)/3+10*N14,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F15",
+          "formula": "=IF(ISNUMBER(B15),B15+(C15+E15)/3+10*D15,\"\")",
+          "cached": 0.816666666666667
+        },
+        {
+          "cell": "K15",
+          "formula": "=IF(ISNUMBER(G15),G15+(H15+J15)/3+10*I15,\"\")",
+          "cached": 0.816666666666667
+        },
+        {
+          "cell": "P15",
+          "formula": "=IF(ISNUMBER(L15),L15+(M15+O15)/3+10*N15,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F16",
+          "formula": "=IF(ISNUMBER(B16),B16+(C16+E16)/3+10*D16,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K16",
+          "formula": "=IF(ISNUMBER(G16),G16+(H16+J16)/3+10*I16,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P16",
+          "formula": "=IF(ISNUMBER(L16),L16+(M16+O16)/3+10*N16,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F17",
+          "formula": "=IF(ISNUMBER(B17),B17+(C17+E17)/3+10*D17,\"\")",
+          "cached": 0.883333333333333
+        },
+        {
+          "cell": "K17",
+          "formula": "=IF(ISNUMBER(G17),G17+(H17+J17)/3+10*I17,\"\")",
+          "cached": 0.883333333333333
+        },
+        {
+          "cell": "P17",
+          "formula": "=IF(ISNUMBER(L17),L17+(M17+O17)/3+10*N17,\"\")",
+          "cached": 0.883333333333333
+        },
+        {
+          "cell": "F18",
+          "formula": "=IF(ISNUMBER(B18),B18+(C18+E18)/3+10*D18,\"\")",
+          "cached": 1.3
+        },
+        {
+          "cell": "K18",
+          "formula": "=IF(ISNUMBER(G18),G18+(H18+J18)/3+10*I18,\"\")",
+          "cached": 0.9
+        },
+        {
+          "cell": "P18",
+          "formula": "=IF(ISNUMBER(L18),L18+(M18+O18)/3+10*N18,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F19",
+          "formula": "=IF(ISNUMBER(B19),B19+(C19+E19)/3+10*D19,\"\")",
+          "cached": 2.20833333333333
+        },
+        {
+          "cell": "K19",
+          "formula": "=IF(ISNUMBER(G19),G19+(H19+J19)/3+10*I19,\"\")",
+          "cached": 1.11041666666667
+        },
+        {
+          "cell": "P19",
+          "formula": "=IF(ISNUMBER(L19),L19+(M19+O19)/3+10*N19,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F20",
+          "formula": "=IF(ISNUMBER(B20),B20+(C20+E20)/3+10*D20,\"\")",
+          "cached": 1.3
+        },
+        {
+          "cell": "K20",
+          "formula": "=IF(ISNUMBER(G20),G20+(H20+J20)/3+10*I20,\"\")",
+          "cached": 1.3
+        },
+        {
+          "cell": "P20",
+          "formula": "=IF(ISNUMBER(L20),L20+(M20+O20)/3+10*N20,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F21",
+          "formula": "=IF(ISNUMBER(B21),B21+(C21+E21)/3+10*D21,\"\")",
+          "cached": 1.3
+        },
+        {
+          "cell": "K21",
+          "formula": "=IF(ISNUMBER(G21),G21+(H21+J21)/3+10*I21,\"\")",
+          "cached": 1.3
+        },
+        {
+          "cell": "P21",
+          "formula": "=IF(ISNUMBER(L21),L21+(M21+O21)/3+10*N21,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F22",
+          "formula": "=IF(ISNUMBER(B22),B22+(C22+E22)/3+10*D22,\"\")",
+          "cached": 1.5
+        },
+        {
+          "cell": "K22",
+          "formula": "=IF(ISNUMBER(G22),G22+(H22+J22)/3+10*I22,\"\")",
+          "cached": 1.52
+        },
+        {
+          "cell": "P22",
+          "formula": "=IF(ISNUMBER(L22),L22+(M22+O22)/3+10*N22,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F23",
+          "formula": "=IF(ISNUMBER(B23),B23+(C23+E23)/3+10*D23,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K23",
+          "formula": "=IF(ISNUMBER(G23),G23+(H23+J23)/3+10*I23,\"\")",
+          "cached": 1.55666666666667
+        },
+        {
+          "cell": "P23",
+          "formula": "=IF(ISNUMBER(L23),L23+(M23+O23)/3+10*N23,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F24",
+          "formula": "=IF(ISNUMBER(B24),B24+(C24+E24)/3+10*D24,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K24",
+          "formula": "=IF(ISNUMBER(G24),G24+(H24+J24)/3+10*I24,\"\")",
+          "cached": 2.175
+        },
+        {
+          "cell": "P24",
+          "formula": "=IF(ISNUMBER(L24),L24+(M24+O24)/3+10*N24,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F25",
+          "formula": "=IF(ISNUMBER(B25),B25+(C25+E25)/3+10*D25,\"\")",
+          "cached": 5.5
+        },
+        {
+          "cell": "K25",
+          "formula": "=IF(ISNUMBER(G25),G25+(H25+J25)/3+10*I25,\"\")",
+          "cached": 2.75
+        },
+        {
+          "cell": "P25",
+          "formula": "=IF(ISNUMBER(L25),L25+(M25+O25)/3+10*N25,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F26",
+          "formula": "=IF(ISNUMBER(B26),B26+(C26+E26)/3+10*D26,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K26",
+          "formula": "=IF(ISNUMBER(G26),G26+(H26+J26)/3+10*I26,\"\")",
+          "cached": 3.32666666666667
+        },
+        {
+          "cell": "P26",
+          "formula": "=IF(ISNUMBER(L26),L26+(M26+O26)/3+10*N26,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F27",
+          "formula": "=IF(ISNUMBER(B27),B27+(C27+E27)/3+10*D27,\"\")",
+          "cached": 4.18333333333333
+        },
+        {
+          "cell": "K27",
+          "formula": "=IF(ISNUMBER(G27),G27+(H27+J27)/3+10*I27,\"\")",
+          "cached": 3.59333333333333
+        },
+        {
+          "cell": "P27",
+          "formula": "=IF(ISNUMBER(L27),L27+(M27+O27)/3+10*N27,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F28",
+          "formula": "=IF(ISNUMBER(B28),B28+(C28+E28)/3+10*D28,\"\")",
+          "cached": 3.88333333333333
+        },
+        {
+          "cell": "K28",
+          "formula": "=IF(ISNUMBER(G28),G28+(H28+J28)/3+10*I28,\"\")",
+          "cached": 3.88333333333333
+        },
+        {
+          "cell": "P28",
+          "formula": "=IF(ISNUMBER(L28),L28+(M28+O28)/3+10*N28,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F29",
+          "formula": "=IF(ISNUMBER(B29),B29+(C29+E29)/3+10*D29,\"\")",
+          "cached": 5.46666666666667
+        },
+        {
+          "cell": "K29",
+          "formula": "=IF(ISNUMBER(G29),G29+(H29+J29)/3+10*I29,\"\")",
+          "cached": 4.64666666666667
+        },
+        {
+          "cell": "P29",
+          "formula": "=IF(ISNUMBER(L29),L29+(M29+O29)/3+10*N29,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F30",
+          "formula": "=IF(ISNUMBER(B30),B30+(C30+E30)/3+10*D30,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K30",
+          "formula": "=IF(ISNUMBER(G30),G30+(H30+J30)/3+10*I30,\"\")",
+          "cached": 4.71666666666667
+        },
+        {
+          "cell": "P30",
+          "formula": "=IF(ISNUMBER(L30),L30+(M30+O30)/3+10*N30,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F31",
+          "formula": "=IF(ISNUMBER(B31),B31+(C31+E31)/3+10*D31,\"\")",
+          "cached": 5.46666666666667
+        },
+        {
+          "cell": "K31",
+          "formula": "=IF(ISNUMBER(G31),G31+(H31+J31)/3+10*I31,\"\")",
+          "cached": 4.92
+        },
+        {
+          "cell": "P31",
+          "formula": "=IF(ISNUMBER(L31),L31+(M31+O31)/3+10*N31,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F32",
+          "formula": "=IF(ISNUMBER(B32),B32+(C32+E32)/3+10*D32,\"\")",
+          "cached": 11.0416666666667
+        },
+        {
+          "cell": "K32",
+          "formula": "=IF(ISNUMBER(G32),G32+(H32+J32)/3+10*I32,\"\")",
+          "cached": 6.51458333333333
+        },
+        {
+          "cell": "P32",
+          "formula": "=IF(ISNUMBER(L32),L32+(M32+O32)/3+10*N32,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F33",
+          "formula": "=IF(ISNUMBER(B33),B33+(C33+E33)/3+10*D33,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K33",
+          "formula": "=IF(ISNUMBER(G33),G33+(H33+J33)/3+10*I33,\"\")",
+          "cached": 7.33333333333333
+        },
+        {
+          "cell": "P33",
+          "formula": "=IF(ISNUMBER(L33),L33+(M33+O33)/3+10*N33,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F34",
+          "formula": "=IF(ISNUMBER(B34),B34+(C34+E34)/3+10*D34,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K34",
+          "formula": "=IF(ISNUMBER(G34),G34+(H34+J34)/3+10*I34,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P34",
+          "formula": "=IF(ISNUMBER(L34),L34+(M34+O34)/3+10*N34,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F35",
+          "formula": "=IF(ISNUMBER(B35),B35+(C35+E35)/3+10*D35,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K35",
+          "formula": "=IF(ISNUMBER(G35),G35+(H35+J35)/3+10*I35,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P35",
+          "formula": "=IF(ISNUMBER(L35),L35+(M35+O35)/3+10*N35,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F36",
+          "formula": "=IF(ISNUMBER(B36),B36+(C36+E36)/3+10*D36,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "K36",
+          "formula": "=IF(ISNUMBER(G36),G36+(H36+J36)/3+10*I36,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "P36",
+          "formula": "=IF(ISNUMBER(L36),L36+(M36+O36)/3+10*N36,\"\")",
+          "cached": 16.3333333333333
+        },
+        {
+          "cell": "F37",
+          "formula": "=IF(ISNUMBER(B37),B37+(C37+E37)/3+10*D37,\"\")",
+          "cached": 8.83333333333333
+        },
+        {
+          "cell": "K37",
+          "formula": "=IF(ISNUMBER(G37),G37+(H37+J37)/3+10*I37,\"\")",
+          "cached": 8.83333333333333
+        },
+        {
+          "cell": "P37",
+          "formula": "=IF(ISNUMBER(L37),L37+(M37+O37)/3+10*N37,\"\")",
+          "cached": 8.83333333333333
+        },
+        {
+          "cell": "F38",
+          "formula": "=IF(ISNUMBER(B38),B38+(C38+E38)/3+10*D38,\"\")",
+          "cached": 11
+        },
+        {
+          "cell": "K38",
+          "formula": "=IF(ISNUMBER(G38),G38+(H38+J38)/3+10*I38,\"\")",
+          "cached": 11
+        },
+        {
+          "cell": "P38",
+          "formula": "=IF(ISNUMBER(L38),L38+(M38+O38)/3+10*N38,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F39",
+          "formula": "=IF(ISNUMBER(B39),B39+(C39+E39)/3+10*D39,\"\")",
+          "cached": 0.233333333333333
+        },
+        {
+          "cell": "K39",
+          "formula": "=IF(ISNUMBER(G39),G39+(H39+J39)/3+10*I39,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P39",
+          "formula": "=IF(ISNUMBER(L39),L39+(M39+O39)/3+10*N39,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F40",
+          "formula": "=IF(ISNUMBER(B40),B40+(C40+E40)/3+10*D40,\"\")",
+          "cached": 0.8
+        },
+        {
+          "cell": "K40",
+          "formula": "=IF(ISNUMBER(G40),G40+(H40+J40)/3+10*I40,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P40",
+          "formula": "=IF(ISNUMBER(L40),L40+(M40+O40)/3+10*N40,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F41",
+          "formula": "=IF(ISNUMBER(B41),B41+(C41+E41)/3+10*D41,\"\")",
+          "cached": 1.16666666666667
+        },
+        {
+          "cell": "K41",
+          "formula": "=IF(ISNUMBER(G41),G41+(H41+J41)/3+10*I41,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P41",
+          "formula": "=IF(ISNUMBER(L41),L41+(M41+O41)/3+10*N41,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F42",
+          "formula": "=IF(ISNUMBER(B42),B42+(C42+E42)/3+10*D42,\"\")",
+          "cached": 1.43333333333333
+        },
+        {
+          "cell": "K42",
+          "formula": "=IF(ISNUMBER(G42),G42+(H42+J42)/3+10*I42,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P42",
+          "formula": "=IF(ISNUMBER(L42),L42+(M42+O42)/3+10*N42,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "B43",
+          "formula": "=2*B44",
+          "cached": 2.14
+        },
+        {
+          "cell": "C43",
+          "formula": "=1.5*C44",
+          "cached": 12.75
+        },
+        {
+          "cell": "D43",
+          "formula": "=2*D44",
+          "cached": 0.214
+        },
+        {
+          "cell": "E43",
+          "formula": "=2*E44",
+          "cached": 0
+        },
+        {
+          "cell": "F43",
+          "formula": "=IF(ISNUMBER(B43),B43+(C43+E43)/3+10*D43,\"\")",
+          "cached": 8.53
+        },
+        {
+          "cell": "K43",
+          "formula": "=IF(ISNUMBER(G43),G43+(H43+J43)/3+10*I43,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P43",
+          "formula": "=IF(ISNUMBER(L43),L43+(M43+O43)/3+10*N43,\"\")",
+          "cached": 1.56666666666667
+        },
+        {
+          "cell": "F44",
+          "formula": "=IF(ISNUMBER(B44),B44+(C44+E44)/3+10*D44,\"\")",
+          "cached": 4.97333333333333
+        },
+        {
+          "cell": "K44",
+          "formula": "=IF(ISNUMBER(G44),G44+(H44+J44)/3+10*I44,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P44",
+          "formula": "=IF(ISNUMBER(L44),L44+(M44+O44)/3+10*N44,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F45",
+          "formula": "=IF(ISNUMBER(B45),B45+(C45+E45)/3+10*D45,\"\")",
+          "cached": 5.83333333333333
+        },
+        {
+          "cell": "K45",
+          "formula": "=IF(ISNUMBER(G45),G45+(H45+J45)/3+10*I45,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P45",
+          "formula": "=IF(ISNUMBER(L45),L45+(M45+O45)/3+10*N45,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F46",
+          "formula": "=IF(ISNUMBER(B46),B46+(C46+E46)/3+10*D46,\"\")",
+          "cached": 4.16666666666667
+        },
+        {
+          "cell": "K46",
+          "formula": "=IF(ISNUMBER(G46),G46+(H46+J46)/3+10*I46,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P46",
+          "formula": "=IF(ISNUMBER(L46),L46+(M46+O46)/3+10*N46,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F47",
+          "formula": "=IF(ISNUMBER(B47),B47+(C47+E47)/3+10*D47,\"\")",
+          "cached": 5.5
+        },
+        {
+          "cell": "K47",
+          "formula": "=IF(ISNUMBER(G47),G47+(H47+J47)/3+10*I47,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P47",
+          "formula": "=IF(ISNUMBER(L47),L47+(M47+O47)/3+10*N47,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F48",
+          "formula": "=IF(ISNUMBER(B48),B48+(C48+E48)/3+10*D48,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "K48",
+          "formula": "=IF(ISNUMBER(G48),G48+(H48+J48)/3+10*I48,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P48",
+          "formula": "=IF(ISNUMBER(L48),L48+(M48+O48)/3+10*N48,\"\")",
+          "cached": 8.16666666666667
+        },
+        {
+          "cell": "B49",
+          "formula": "=2*B50",
+          "cached": 0
+        },
+        {
+          "cell": "C49",
+          "formula": "=1.5*C50",
+          "cached": 0
+        },
+        {
+          "cell": "D49",
+          "formula": "=2*D50",
+          "cached": 0
+        },
+        {
+          "cell": "E49",
+          "formula": "=2*E50",
+          "cached": 0
+        },
+        {
+          "cell": "F49",
+          "formula": "=IF(ISNUMBER(B49),B49+(C49+E49)/3+10*D49,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "K49",
+          "formula": "=IF(ISNUMBER(G49),G49+(H49+J49)/3+10*I49,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P49",
+          "formula": "=IF(ISNUMBER(L49),L49+(M49+O49)/3+10*N49,\"\")",
+          "cached": 29.3333333333333
+        },
+        {
+          "cell": "B50",
+          "formula": "=2*B51",
+          "cached": 0
+        },
+        {
+          "cell": "C50",
+          "formula": "=1.5*C51",
+          "cached": 0
+        },
+        {
+          "cell": "D50",
+          "formula": "=2*D51",
+          "cached": 0
+        },
+        {
+          "cell": "E50",
+          "formula": "=2*E51",
+          "cached": 0
+        },
+        {
+          "cell": "F50",
+          "formula": "=IF(ISNUMBER(B50),B50+(C50+E50)/3+10*D50,\"\")",
+          "cached": 0
+        },
+        {
+          "cell": "K50",
+          "formula": "=IF(ISNUMBER(G50),G50+(H50+J50)/3+10*I50,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P50",
+          "formula": "=IF(ISNUMBER(L50),L50+(M50+O50)/3+10*N50,\"\")",
+          "cached": 15.6666666666667
+        },
+        {
+          "cell": "F51",
+          "formula": "=IF(ISNUMBER(B51),B51+(C51+E51)/3+10*D51,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K51",
+          "formula": "=IF(ISNUMBER(G51),G51+(H51+J51)/3+10*I51,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P51",
+          "formula": "=IF(ISNUMBER(L51),L51+(M51+O51)/3+10*N51,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F52",
+          "formula": "=IF(ISNUMBER(B52),B52+(C52+E52)/3+10*D52,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K52",
+          "formula": "=IF(ISNUMBER(G52),G52+(H52+J52)/3+10*I52,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P52",
+          "formula": "=IF(ISNUMBER(L52),L52+(M52+O52)/3+10*N52,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F53",
+          "formula": "=IF(ISNUMBER(B53),B53+(C53+E53)/3+10*D53,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K53",
+          "formula": "=IF(ISNUMBER(G53),G53+(H53+J53)/3+10*I53,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P53",
+          "formula": "=IF(ISNUMBER(L53),L53+(M53+O53)/3+10*N53,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F54",
+          "formula": "=IF(ISNUMBER(B54),B54+(C54+E54)/3+10*D54,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K54",
+          "formula": "=IF(ISNUMBER(G54),G54+(H54+J54)/3+10*I54,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P54",
+          "formula": "=IF(ISNUMBER(L54),L54+(M54+O54)/3+10*N54,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F55",
+          "formula": "=IF(ISNUMBER(B55),B55+(C55+E55)/3+10*D55,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K55",
+          "formula": "=IF(ISNUMBER(G55),G55+(H55+J55)/3+10*I55,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P55",
+          "formula": "=IF(ISNUMBER(L55),L55+(M55+O55)/3+10*N55,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F56",
+          "formula": "=IF(ISNUMBER(B56),B56+(C56+E56)/3+10*D56,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K56",
+          "formula": "=IF(ISNUMBER(G56),G56+(H56+J56)/3+10*I56,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P56",
+          "formula": "=IF(ISNUMBER(L56),L56+(M56+O56)/3+10*N56,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F57",
+          "formula": "=IF(ISNUMBER(B57),B57+(C57+E57)/3+10*D57,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K57",
+          "formula": "=IF(ISNUMBER(G57),G57+(H57+J57)/3+10*I57,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P57",
+          "formula": "=IF(ISNUMBER(L57),L57+(M57+O57)/3+10*N57,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "F58",
+          "formula": "=IF(ISNUMBER(B58),B58+(C58+E58)/3+10*D58,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "K58",
+          "formula": "=IF(ISNUMBER(G58),G58+(H58+J58)/3+10*I58,\"\")",
+          "cached": null
+        },
+        {
+          "cell": "P58",
+          "formula": "=IF(ISNUMBER(L58),L58+(M58+O58)/3+10*N58,\"\")",
+          "cached": null
+        }
+      ],
+      "formula_error_tokens": [],
+      "magic_formula_hits": [
+        {
+          "cell": "F4",
+          "formula": "=IF(ISNUMBER(B4),B4+(C4+E4)/3+10*D4,\"\")"
+        },
+        {
+          "cell": "K4",
+          "formula": "=IF(ISNUMBER(G4),G4+(H4+J4)/3+10*I4,\"\")"
+        },
+        {
+          "cell": "P4",
+          "formula": "=IF(ISNUMBER(L4),L4+(M4+O4)/3+10*N4,\"\")"
+        },
+        {
+          "cell": "F5",
+          "formula": "=IF(ISNUMBER(B5),B5+(C5+E5)/3+10*D5,\"\")"
+        },
+        {
+          "cell": "K5",
+          "formula": "=IF(ISNUMBER(G5),G5+(H5+J5)/3+10*I5,\"\")"
+        },
+        {
+          "cell": "P5",
+          "formula": "=IF(ISNUMBER(L5),L5+(M5+O5)/3+10*N5,\"\")"
+        },
+        {
+          "cell": "F6",
+          "formula": "=IF(ISNUMBER(B6),B6+(C6+E6)/3+10*D6,\"\")"
+        },
+        {
+          "cell": "K6",
+          "formula": "=IF(ISNUMBER(G6),G6+(H6+J6)/3+10*I6,\"\")"
+        },
+        {
+          "cell": "P6",
+          "formula": "=IF(ISNUMBER(L6),L6+(M6+O6)/3+10*N6,\"\")"
+        },
+        {
+          "cell": "F7",
+          "formula": "=IF(ISNUMBER(B7),B7+(C7+E7)/3+10*D7,\"\")"
+        },
+        {
+          "cell": "K7",
+          "formula": "=IF(ISNUMBER(G7),G7+(H7+J7)/3+10*I7,\"\")"
+        },
+        {
+          "cell": "P7",
+          "formula": "=IF(ISNUMBER(L7),L7+(M7+O7)/3+10*N7,\"\")"
+        },
+        {
+          "cell": "F8",
+          "formula": "=IF(ISNUMBER(B8),B8+(C8+E8)/3+10*D8,\"\")"
+        },
+        {
+          "cell": "K8",
+          "formula": "=IF(ISNUMBER(G8),G8+(H8+J8)/3+10*I8,\"\")"
+        },
+        {
+          "cell": "P8",
+          "formula": "=IF(ISNUMBER(L8),L8+(M8+O8)/3+10*N8,\"\")"
+        },
+        {
+          "cell": "F9",
+          "formula": "=IF(ISNUMBER(B9),B9+(C9+E9)/3+10*D9,\"\")"
+        },
+        {
+          "cell": "K9",
+          "formula": "=IF(ISNUMBER(G9),G9+(H9+J9)/3+10*I9,\"\")"
+        },
+        {
+          "cell": "P9",
+          "formula": "=IF(ISNUMBER(L9),L9+(M9+O9)/3+10*N9,\"\")"
+        },
+        {
+          "cell": "F10",
+          "formula": "=IF(ISNUMBER(B10),B10+(C10+E10)/3+10*D10,\"\")"
+        },
+        {
+          "cell": "K10",
+          "formula": "=IF(ISNUMBER(G10),G10+(H10+J10)/3+10*I10,\"\")"
+        },
+        {
+          "cell": "P10",
+          "formula": "=IF(ISNUMBER(L10),L10+(M10+O10)/3+10*N10,\"\")"
+        },
+        {
+          "cell": "F11",
+          "formula": "=IF(ISNUMBER(B11),B11+(C11+E11)/3+10*D11,\"\")"
+        },
+        {
+          "cell": "K11",
+          "formula": "=IF(ISNUMBER(G11),G11+(H11+J11)/3+10*I11,\"\")"
+        },
+        {
+          "cell": "P11",
+          "formula": "=IF(ISNUMBER(L11),L11+(M11+O11)/3+10*N11,\"\")"
+        },
+        {
+          "cell": "F12",
+          "formula": "=IF(ISNUMBER(B12),B12+(C12+E12)/3+10*D12,\"\")"
+        },
+        {
+          "cell": "K12",
+          "formula": "=IF(ISNUMBER(G12),G12+(H12+J12)/3+10*I12,\"\")"
+        },
+        {
+          "cell": "P12",
+          "formula": "=IF(ISNUMBER(L12),L12+(M12+O12)/3+10*N12,\"\")"
+        },
+        {
+          "cell": "F13",
+          "formula": "=IF(ISNUMBER(B13),B13+(C13+E13)/3+10*D13,\"\")"
+        },
+        {
+          "cell": "K13",
+          "formula": "=IF(ISNUMBER(G13),G13+(H13+J13)/3+10*I13,\"\")"
+        },
+        {
+          "cell": "P13",
+          "formula": "=IF(ISNUMBER(L13),L13+(M13+O13)/3+10*N13,\"\")"
+        },
+        {
+          "cell": "F14",
+          "formula": "=IF(ISNUMBER(B14),B14+(C14+E14)/3+10*D14,\"\")"
+        },
+        {
+          "cell": "K14",
+          "formula": "=IF(ISNUMBER(G14),G14+(H14+J14)/3+10*I14,\"\")"
+        },
+        {
+          "cell": "P14",
+          "formula": "=IF(ISNUMBER(L14),L14+(M14+O14)/3+10*N14,\"\")"
+        },
+        {
+          "cell": "F15",
+          "formula": "=IF(ISNUMBER(B15),B15+(C15+E15)/3+10*D15,\"\")"
+        },
+        {
+          "cell": "K15",
+          "formula": "=IF(ISNUMBER(G15),G15+(H15+J15)/3+10*I15,\"\")"
+        },
+        {
+          "cell": "P15",
+          "formula": "=IF(ISNUMBER(L15),L15+(M15+O15)/3+10*N15,\"\")"
+        },
+        {
+          "cell": "F16",
+          "formula": "=IF(ISNUMBER(B16),B16+(C16+E16)/3+10*D16,\"\")"
+        },
+        {
+          "cell": "K16",
+          "formula": "=IF(ISNUMBER(G16),G16+(H16+J16)/3+10*I16,\"\")"
+        },
+        {
+          "cell": "P16",
+          "formula": "=IF(ISNUMBER(L16),L16+(M16+O16)/3+10*N16,\"\")"
+        },
+        {
+          "cell": "F17",
+          "formula": "=IF(ISNUMBER(B17),B17+(C17+E17)/3+10*D17,\"\")"
+        },
+        {
+          "cell": "K17",
+          "formula": "=IF(ISNUMBER(G17),G17+(H17+J17)/3+10*I17,\"\")"
+        },
+        {
+          "cell": "P17",
+          "formula": "=IF(ISNUMBER(L17),L17+(M17+O17)/3+10*N17,\"\")"
+        },
+        {
+          "cell": "F18",
+          "formula": "=IF(ISNUMBER(B18),B18+(C18+E18)/3+10*D18,\"\")"
+        },
+        {
+          "cell": "K18",
+          "formula": "=IF(ISNUMBER(G18),G18+(H18+J18)/3+10*I18,\"\")"
+        },
+        {
+          "cell": "P18",
+          "formula": "=IF(ISNUMBER(L18),L18+(M18+O18)/3+10*N18,\"\")"
+        },
+        {
+          "cell": "F19",
+          "formula": "=IF(ISNUMBER(B19),B19+(C19+E19)/3+10*D19,\"\")"
+        },
+        {
+          "cell": "K19",
+          "formula": "=IF(ISNUMBER(G19),G19+(H19+J19)/3+10*I19,\"\")"
+        },
+        {
+          "cell": "P19",
+          "formula": "=IF(ISNUMBER(L19),L19+(M19+O19)/3+10*N19,\"\")"
+        },
+        {
+          "cell": "F20",
+          "formula": "=IF(ISNUMBER(B20),B20+(C20+E20)/3+10*D20,\"\")"
+        },
+        {
+          "cell": "K20",
+          "formula": "=IF(ISNUMBER(G20),G20+(H20+J20)/3+10*I20,\"\")"
+        },
+        {
+          "cell": "P20",
+          "formula": "=IF(ISNUMBER(L20),L20+(M20+O20)/3+10*N20,\"\")"
+        },
+        {
+          "cell": "F21",
+          "formula": "=IF(ISNUMBER(B21),B21+(C21+E21)/3+10*D21,\"\")"
+        },
+        {
+          "cell": "K21",
+          "formula": "=IF(ISNUMBER(G21),G21+(H21+J21)/3+10*I21,\"\")"
+        },
+        {
+          "cell": "P21",
+          "formula": "=IF(ISNUMBER(L21),L21+(M21+O21)/3+10*N21,\"\")"
+        },
+        {
+          "cell": "F22",
+          "formula": "=IF(ISNUMBER(B22),B22+(C22+E22)/3+10*D22,\"\")"
+        },
+        {
+          "cell": "K22",
+          "formula": "=IF(ISNUMBER(G22),G22+(H22+J22)/3+10*I22,\"\")"
+        },
+        {
+          "cell": "P22",
+          "formula": "=IF(ISNUMBER(L22),L22+(M22+O22)/3+10*N22,\"\")"
+        },
+        {
+          "cell": "F23",
+          "formula": "=IF(ISNUMBER(B23),B23+(C23+E23)/3+10*D23,\"\")"
+        },
+        {
+          "cell": "K23",
+          "formula": "=IF(ISNUMBER(G23),G23+(H23+J23)/3+10*I23,\"\")"
+        },
+        {
+          "cell": "P23",
+          "formula": "=IF(ISNUMBER(L23),L23+(M23+O23)/3+10*N23,\"\")"
+        },
+        {
+          "cell": "F24",
+          "formula": "=IF(ISNUMBER(B24),B24+(C24+E24)/3+10*D24,\"\")"
+        },
+        {
+          "cell": "K24",
+          "formula": "=IF(ISNUMBER(G24),G24+(H24+J24)/3+10*I24,\"\")"
+        },
+        {
+          "cell": "P24",
+          "formula": "=IF(ISNUMBER(L24),L24+(M24+O24)/3+10*N24,\"\")"
+        },
+        {
+          "cell": "F25",
+          "formula": "=IF(ISNUMBER(B25),B25+(C25+E25)/3+10*D25,\"\")"
+        },
+        {
+          "cell": "K25",
+          "formula": "=IF(ISNUMBER(G25),G25+(H25+J25)/3+10*I25,\"\")"
+        },
+        {
+          "cell": "P25",
+          "formula": "=IF(ISNUMBER(L25),L25+(M25+O25)/3+10*N25,\"\")"
+        },
+        {
+          "cell": "F26",
+          "formula": "=IF(ISNUMBER(B26),B26+(C26+E26)/3+10*D26,\"\")"
+        },
+        {
+          "cell": "K26",
+          "formula": "=IF(ISNUMBER(G26),G26+(H26+J26)/3+10*I26,\"\")"
+        },
+        {
+          "cell": "P26",
+          "formula": "=IF(ISNUMBER(L26),L26+(M26+O26)/3+10*N26,\"\")"
+        },
+        {
+          "cell": "F27",
+          "formula": "=IF(ISNUMBER(B27),B27+(C27+E27)/3+10*D27,\"\")"
+        },
+        {
+          "cell": "K27",
+          "formula": "=IF(ISNUMBER(G27),G27+(H27+J27)/3+10*I27,\"\")"
+        },
+        {
+          "cell": "P27",
+          "formula": "=IF(ISNUMBER(L27),L27+(M27+O27)/3+10*N27,\"\")"
+        },
+        {
+          "cell": "F28",
+          "formula": "=IF(ISNUMBER(B28),B28+(C28+E28)/3+10*D28,\"\")"
+        },
+        {
+          "cell": "K28",
+          "formula": "=IF(ISNUMBER(G28),G28+(H28+J28)/3+10*I28,\"\")"
+        },
+        {
+          "cell": "P28",
+          "formula": "=IF(ISNUMBER(L28),L28+(M28+O28)/3+10*N28,\"\")"
+        },
+        {
+          "cell": "F29",
+          "formula": "=IF(ISNUMBER(B29),B29+(C29+E29)/3+10*D29,\"\")"
+        },
+        {
+          "cell": "K29",
+          "formula": "=IF(ISNUMBER(G29),G29+(H29+J29)/3+10*I29,\"\")"
+        },
+        {
+          "cell": "P29",
+          "formula": "=IF(ISNUMBER(L29),L29+(M29+O29)/3+10*N29,\"\")"
+        },
+        {
+          "cell": "F30",
+          "formula": "=IF(ISNUMBER(B30),B30+(C30+E30)/3+10*D30,\"\")"
+        },
+        {
+          "cell": "K30",
+          "formula": "=IF(ISNUMBER(G30),G30+(H30+J30)/3+10*I30,\"\")"
+        },
+        {
+          "cell": "P30",
+          "formula": "=IF(ISNUMBER(L30),L30+(M30+O30)/3+10*N30,\"\")"
+        },
+        {
+          "cell": "F31",
+          "formula": "=IF(ISNUMBER(B31),B31+(C31+E31)/3+10*D31,\"\")"
+        },
+        {
+          "cell": "K31",
+          "formula": "=IF(ISNUMBER(G31),G31+(H31+J31)/3+10*I31,\"\")"
+        },
+        {
+          "cell": "P31",
+          "formula": "=IF(ISNUMBER(L31),L31+(M31+O31)/3+10*N31,\"\")"
+        },
+        {
+          "cell": "F32",
+          "formula": "=IF(ISNUMBER(B32),B32+(C32+E32)/3+10*D32,\"\")"
+        },
+        {
+          "cell": "K32",
+          "formula": "=IF(ISNUMBER(G32),G32+(H32+J32)/3+10*I32,\"\")"
+        },
+        {
+          "cell": "P32",
+          "formula": "=IF(ISNUMBER(L32),L32+(M32+O32)/3+10*N32,\"\")"
+        },
+        {
+          "cell": "F33",
+          "formula": "=IF(ISNUMBER(B33),B33+(C33+E33)/3+10*D33,\"\")"
+        },
+        {
+          "cell": "K33",
+          "formula": "=IF(ISNUMBER(G33),G33+(H33+J33)/3+10*I33,\"\")"
+        },
+        {
+          "cell": "P33",
+          "formula": "=IF(ISNUMBER(L33),L33+(M33+O33)/3+10*N33,\"\")"
+        },
+        {
+          "cell": "F34",
+          "formula": "=IF(ISNUMBER(B34),B34+(C34+E34)/3+10*D34,\"\")"
+        },
+        {
+          "cell": "K34",
+          "formula": "=IF(ISNUMBER(G34),G34+(H34+J34)/3+10*I34,\"\")"
+        },
+        {
+          "cell": "P34",
+          "formula": "=IF(ISNUMBER(L34),L34+(M34+O34)/3+10*N34,\"\")"
+        },
+        {
+          "cell": "F35",
+          "formula": "=IF(ISNUMBER(B35),B35+(C35+E35)/3+10*D35,\"\")"
+        },
+        {
+          "cell": "K35",
+          "formula": "=IF(ISNUMBER(G35),G35+(H35+J35)/3+10*I35,\"\")"
+        },
+        {
+          "cell": "P35",
+          "formula": "=IF(ISNUMBER(L35),L35+(M35+O35)/3+10*N35,\"\")"
+        },
+        {
+          "cell": "F36",
+          "formula": "=IF(ISNUMBER(B36),B36+(C36+E36)/3+10*D36,\"\")"
+        },
+        {
+          "cell": "K36",
+          "formula": "=IF(ISNUMBER(G36),G36+(H36+J36)/3+10*I36,\"\")"
+        },
+        {
+          "cell": "P36",
+          "formula": "=IF(ISNUMBER(L36),L36+(M36+O36)/3+10*N36,\"\")"
+        },
+        {
+          "cell": "F37",
+          "formula": "=IF(ISNUMBER(B37),B37+(C37+E37)/3+10*D37,\"\")"
+        },
+        {
+          "cell": "K37",
+          "formula": "=IF(ISNUMBER(G37),G37+(H37+J37)/3+10*I37,\"\")"
+        },
+        {
+          "cell": "P37",
+          "formula": "=IF(ISNUMBER(L37),L37+(M37+O37)/3+10*N37,\"\")"
+        },
+        {
+          "cell": "F38",
+          "formula": "=IF(ISNUMBER(B38),B38+(C38+E38)/3+10*D38,\"\")"
+        },
+        {
+          "cell": "K38",
+          "formula": "=IF(ISNUMBER(G38),G38+(H38+J38)/3+10*I38,\"\")"
+        },
+        {
+          "cell": "P38",
+          "formula": "=IF(ISNUMBER(L38),L38+(M38+O38)/3+10*N38,\"\")"
+        },
+        {
+          "cell": "F39",
+          "formula": "=IF(ISNUMBER(B39),B39+(C39+E39)/3+10*D39,\"\")"
+        },
+        {
+          "cell": "K39",
+          "formula": "=IF(ISNUMBER(G39),G39+(H39+J39)/3+10*I39,\"\")"
+        },
+        {
+          "cell": "P39",
+          "formula": "=IF(ISNUMBER(L39),L39+(M39+O39)/3+10*N39,\"\")"
+        },
+        {
+          "cell": "F40",
+          "formula": "=IF(ISNUMBER(B40),B40+(C40+E40)/3+10*D40,\"\")"
+        },
+        {
+          "cell": "K40",
+          "formula": "=IF(ISNUMBER(G40),G40+(H40+J40)/3+10*I40,\"\")"
+        },
+        {
+          "cell": "P40",
+          "formula": "=IF(ISNUMBER(L40),L40+(M40+O40)/3+10*N40,\"\")"
+        },
+        {
+          "cell": "F41",
+          "formula": "=IF(ISNUMBER(B41),B41+(C41+E41)/3+10*D41,\"\")"
+        },
+        {
+          "cell": "K41",
+          "formula": "=IF(ISNUMBER(G41),G41+(H41+J41)/3+10*I41,\"\")"
+        },
+        {
+          "cell": "P41",
+          "formula": "=IF(ISNUMBER(L41),L41+(M41+O41)/3+10*N41,\"\")"
+        },
+        {
+          "cell": "F42",
+          "formula": "=IF(ISNUMBER(B42),B42+(C42+E42)/3+10*D42,\"\")"
+        },
+        {
+          "cell": "K42",
+          "formula": "=IF(ISNUMBER(G42),G42+(H42+J42)/3+10*I42,\"\")"
+        },
+        {
+          "cell": "P42",
+          "formula": "=IF(ISNUMBER(L42),L42+(M42+O42)/3+10*N42,\"\")"
+        },
+        {
+          "cell": "F43",
+          "formula": "=IF(ISNUMBER(B43),B43+(C43+E43)/3+10*D43,\"\")"
+        },
+        {
+          "cell": "K43",
+          "formula": "=IF(ISNUMBER(G43),G43+(H43+J43)/3+10*I43,\"\")"
+        },
+        {
+          "cell": "P43",
+          "formula": "=IF(ISNUMBER(L43),L43+(M43+O43)/3+10*N43,\"\")"
+        },
+        {
+          "cell": "F44",
+          "formula": "=IF(ISNUMBER(B44),B44+(C44+E44)/3+10*D44,\"\")"
+        },
+        {
+          "cell": "K44",
+          "formula": "=IF(ISNUMBER(G44),G44+(H44+J44)/3+10*I44,\"\")"
+        },
+        {
+          "cell": "P44",
+          "formula": "=IF(ISNUMBER(L44),L44+(M44+O44)/3+10*N44,\"\")"
+        },
+        {
+          "cell": "F45",
+          "formula": "=IF(ISNUMBER(B45),B45+(C45+E45)/3+10*D45,\"\")"
+        },
+        {
+          "cell": "K45",
+          "formula": "=IF(ISNUMBER(G45),G45+(H45+J45)/3+10*I45,\"\")"
+        },
+        {
+          "cell": "P45",
+          "formula": "=IF(ISNUMBER(L45),L45+(M45+O45)/3+10*N45,\"\")"
+        },
+        {
+          "cell": "F46",
+          "formula": "=IF(ISNUMBER(B46),B46+(C46+E46)/3+10*D46,\"\")"
+        },
+        {
+          "cell": "K46",
+          "formula": "=IF(ISNUMBER(G46),G46+(H46+J46)/3+10*I46,\"\")"
+        },
+        {
+          "cell": "P46",
+          "formula": "=IF(ISNUMBER(L46),L46+(M46+O46)/3+10*N46,\"\")"
+        },
+        {
+          "cell": "F47",
+          "formula": "=IF(ISNUMBER(B47),B47+(C47+E47)/3+10*D47,\"\")"
+        },
+        {
+          "cell": "K47",
+          "formula": "=IF(ISNUMBER(G47),G47+(H47+J47)/3+10*I47,\"\")"
+        },
+        {
+          "cell": "P47",
+          "formula": "=IF(ISNUMBER(L47),L47+(M47+O47)/3+10*N47,\"\")"
+        },
+        {
+          "cell": "F48",
+          "formula": "=IF(ISNUMBER(B48),B48+(C48+E48)/3+10*D48,\"\")"
+        },
+        {
+          "cell": "K48",
+          "formula": "=IF(ISNUMBER(G48),G48+(H48+J48)/3+10*I48,\"\")"
+        },
+        {
+          "cell": "P48",
+          "formula": "=IF(ISNUMBER(L48),L48+(M48+O48)/3+10*N48,\"\")"
+        },
+        {
+          "cell": "F49",
+          "formula": "=IF(ISNUMBER(B49),B49+(C49+E49)/3+10*D49,\"\")"
+        },
+        {
+          "cell": "K49",
+          "formula": "=IF(ISNUMBER(G49),G49+(H49+J49)/3+10*I49,\"\")"
+        },
+        {
+          "cell": "P49",
+          "formula": "=IF(ISNUMBER(L49),L49+(M49+O49)/3+10*N49,\"\")"
+        },
+        {
+          "cell": "F50",
+          "formula": "=IF(ISNUMBER(B50),B50+(C50+E50)/3+10*D50,\"\")"
+        },
+        {
+          "cell": "K50",
+          "formula": "=IF(ISNUMBER(G50),G50+(H50+J50)/3+10*I50,\"\")"
+        },
+        {
+          "cell": "P50",
+          "formula": "=IF(ISNUMBER(L50),L50+(M50+O50)/3+10*N50,\"\")"
+        },
+        {
+          "cell": "F51",
+          "formula": "=IF(ISNUMBER(B51),B51+(C51+E51)/3+10*D51,\"\")"
+        },
+        {
+          "cell": "K51",
+          "formula": "=IF(ISNUMBER(G51),G51+(H51+J51)/3+10*I51,\"\")"
+        },
+        {
+          "cell": "P51",
+          "formula": "=IF(ISNUMBER(L51),L51+(M51+O51)/3+10*N51,\"\")"
+        },
+        {
+          "cell": "F52",
+          "formula": "=IF(ISNUMBER(B52),B52+(C52+E52)/3+10*D52,\"\")"
+        },
+        {
+          "cell": "K52",
+          "formula": "=IF(ISNUMBER(G52),G52+(H52+J52)/3+10*I52,\"\")"
+        },
+        {
+          "cell": "P52",
+          "formula": "=IF(ISNUMBER(L52),L52+(M52+O52)/3+10*N52,\"\")"
+        },
+        {
+          "cell": "F53",
+          "formula": "=IF(ISNUMBER(B53),B53+(C53+E53)/3+10*D53,\"\")"
+        },
+        {
+          "cell": "K53",
+          "formula": "=IF(ISNUMBER(G53),G53+(H53+J53)/3+10*I53,\"\")"
+        },
+        {
+          "cell": "P53",
+          "formula": "=IF(ISNUMBER(L53),L53+(M53+O53)/3+10*N53,\"\")"
+        },
+        {
+          "cell": "F54",
+          "formula": "=IF(ISNUMBER(B54),B54+(C54+E54)/3+10*D54,\"\")"
+        },
+        {
+          "cell": "K54",
+          "formula": "=IF(ISNUMBER(G54),G54+(H54+J54)/3+10*I54,\"\")"
+        },
+        {
+          "cell": "P54",
+          "formula": "=IF(ISNUMBER(L54),L54+(M54+O54)/3+10*N54,\"\")"
+        },
+        {
+          "cell": "F55",
+          "formula": "=IF(ISNUMBER(B55),B55+(C55+E55)/3+10*D55,\"\")"
+        },
+        {
+          "cell": "K55",
+          "formula": "=IF(ISNUMBER(G55),G55+(H55+J55)/3+10*I55,\"\")"
+        },
+        {
+          "cell": "P55",
+          "formula": "=IF(ISNUMBER(L55),L55+(M55+O55)/3+10*N55,\"\")"
+        },
+        {
+          "cell": "F56",
+          "formula": "=IF(ISNUMBER(B56),B56+(C56+E56)/3+10*D56,\"\")"
+        },
+        {
+          "cell": "K56",
+          "formula": "=IF(ISNUMBER(G56),G56+(H56+J56)/3+10*I56,\"\")"
+        },
+        {
+          "cell": "P56",
+          "formula": "=IF(ISNUMBER(L56),L56+(M56+O56)/3+10*N56,\"\")"
+        },
+        {
+          "cell": "F57",
+          "formula": "=IF(ISNUMBER(B57),B57+(C57+E57)/3+10*D57,\"\")"
+        },
+        {
+          "cell": "K57",
+          "formula": "=IF(ISNUMBER(G57),G57+(H57+J57)/3+10*I57,\"\")"
+        },
+        {
+          "cell": "P57",
+          "formula": "=IF(ISNUMBER(L57),L57+(M57+O57)/3+10*N57,\"\")"
+        },
+        {
+          "cell": "F58",
+          "formula": "=IF(ISNUMBER(B58),B58+(C58+E58)/3+10*D58,\"\")"
+        },
+        {
+          "cell": "K58",
+          "formula": "=IF(ISNUMBER(G58),G58+(H58+J58)/3+10*I58,\"\")"
+        },
+        {
+          "cell": "P58",
+          "formula": "=IF(ISNUMBER(L58),L58+(M58+O58)/3+10*N58,\"\")"
+        }
+      ],
+      "source_like_strings": [
+        {
+          "cell": "A1",
+          "value": "Stand: 01.09.2026 (OpenCode Go/Zen und AA-Benchmarkspalten aktualisiert)"
+        },
+        {
+          "cell": "G2",
+          "value": "Marktplatz „OpenRouter.ai“"
+        },
+        {
+          "cell": "U3",
+          "value": "Match / source"
+        },
+        {
+          "cell": "U4",
+          "value": "OpenRouter/Artificial Analysis: GLM-5.2 (max)"
+        },
+        {
+          "cell": "U7",
+          "value": "OpenRouter/Artificial Analysis: MiniMax-M2.7"
+        },
+        {
+          "cell": "U8",
+          "value": "OpenRouter/Artificial Analysis: MiniMax-M3"
+        },
+        {
+          "cell": "U9",
+          "value": "OpenRouter/Artificial Analysis: gpt-oss-120b (high)"
+        },
+        {
+          "cell": "U10",
+          "value": "OpenRouter/Artificial Analysis: DeepSeek V4 Flash 0731 (Reasoning, Max Effort)"
+        },
+        {
+          "cell": "U11",
+          "value": "OpenRouter/Artificial Analysis: MiMo-V2.5"
+        },
+        {
+          "cell": "U12",
+          "value": "OpenRouter/Artificial Analysis: DeepSeek V4 Flash (Reasoning, Max Effort)"
+        },
+        {
+          "cell": "U14",
+          "value": "OpenRouter/Artificial Analysis: MiMo-V2.5-Pro"
+        },
+        {
+          "cell": "U15",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.4 nano (xhigh)"
+        },
+        {
+          "cell": "U16",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Luna (max)"
+        },
+        {
+          "cell": "U17",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Luna (max)"
+        },
+        {
+          "cell": "U18",
+          "value": "Artificial Analysis API; kein OR-Composite-Agenticwert"
+        },
+        {
+          "cell": "U19",
+          "value": "OpenRouter/Artificial Analysis: Qwen3.6 Plus"
+        },
+        {
+          "cell": "U20",
+          "value": "OpenRouter/Artificial Analysis: MiniMax-M2.7"
+        },
+        {
+          "cell": "U21",
+          "value": "OpenRouter/Artificial Analysis: MiniMax-M3"
+        },
+        {
+          "cell": "U22",
+          "value": "OpenRouter/Artificial Analysis: Qwen3.7 Plus"
+        },
+        {
+          "cell": "U24",
+          "value": "OpenRouter/Artificial Analysis: DeepSeek V4 Pro (Reasoning, Max Effort)"
+        },
+        {
+          "cell": "U26",
+          "value": "OpenRouter/Artificial Analysis: DeepSeek V4 Pro 0813 (Reasoning, Max Effort)"
+        },
+        {
+          "cell": "U27",
+          "value": "OpenRouter/Artificial Analysis: Kimi K2.7 Code"
+        },
+        {
+          "cell": "U28",
+          "value": "OpenRouter/Artificial Analysis: Kimi K2.6"
+        },
+        {
+          "cell": "U29",
+          "value": "OpenRouter/Artificial Analysis: GLM-5.2 (max)"
+        },
+        {
+          "cell": "U30",
+          "value": "Artificial Analysis API; kein OR-Composite-Agenticwert"
+        },
+        {
+          "cell": "U31",
+          "value": "OpenRouter/Artificial Analysis: GLM-5.1 (Reasoning)"
+        },
+        {
+          "cell": "U32",
+          "value": "OpenRouter/Artificial Analysis: Qwen3.7 Max"
+        },
+        {
+          "cell": "U33",
+          "value": "OpenRouter/Artificial Analysis: Qwen3.8 Max"
+        },
+        {
+          "cell": "U34",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Sol (max)"
+        },
+        {
+          "cell": "U35",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Terra (max)"
+        },
+        {
+          "cell": "U36",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Sol (max)"
+        },
+        {
+          "cell": "U37",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Terra (max)"
+        },
+        {
+          "cell": "U38",
+          "value": "OpenRouter/Artificial Analysis: Kimi K3 (max)"
+        },
+        {
+          "cell": "U39",
+          "value": "Artificial Analysis API; kein OR-Composite-Agenticwert"
+        },
+        {
+          "cell": "U41",
+          "value": "Artificial Analysis API; kein OR-Composite-Agenticwert"
+        },
+        {
+          "cell": "U43",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Luna (max)"
+        },
+        {
+          "cell": "U44",
+          "value": "Artificial Analysis API; kein OR-Composite-Agenticwert"
+        },
+        {
+          "cell": "U48",
+          "value": "Artificial Analysis API; kein OR-Composite-Agenticwert"
+        },
+        {
+          "cell": "U49",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Sol (max)"
+        },
+        {
+          "cell": "U50",
+          "value": "OpenRouter/Artificial Analysis: GPT-5.6 Terra (max)"
+        },
+        {
+          "cell": "A60",
+          "value": "Quellen:"
+        },
+        {
+          "cell": "A62",
+          "value": "https://openrouter.ai/discover?lane=value"
+        },
+        {
+          "cell": "A68",
+          "value": "**OpenRouter**"
+        },
+        {
+          "cell": "H68",
+          "value": "https://artificialanalysis.ai"
+        },
+        {
+          "cell": "B69",
+          "value": "Open Source"
+        },
+        {
+          "cell": "H71",
+          "value": "https://openrouter.ai/models"
+        },
+        {
+          "cell": "A75",
+          "value": "Aktualisiert: 01.09.2026. OpenCode-Preise und AA-Benchmarks wurden heute primär verifiziert; übrige Marktplatzwerte behalten ihren letzten dokumentierten Stand und sind nicht automatisch als aktuell bestätigt."
+        },
+        {
+          "cell": "A76",
+          "value": "Benchmarks: Artificial Analysis öffentliche Evaluationsseiten; nur exakte aktuelle Modell-/Effort-Treffer übernommen. Nicht erneut verifizierbare Werte in Go/Zen = unverified."
+        },
+        {
+          "cell": "A79",
+          "value": "Quellen: Vergleichbare AI-/Coding-/Agentic-Werte stammen primär aus OpenRouter Benchmarks API mit source=artificial-analysis und ohne max_results-Begrenzung; die API lieferte am 27.08.2026 141 Einträge. Artificial Analysis API dient als Fallback für AI/Coding."
+        },
+        {
+          "cell": "B79",
+          "value": "Primärquelle für Qualitätsbenchmarks: Artificial Analysis Evaluations (https://artificialanalysis.ai). Geprüfte ergänzende Quellen: LMArena/LMSYS (https://lmsys.org bzw. https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset), OpenRouter Models (https://openrouter.ai/models) und vLLM Benchmarks (https://vllm.ai). OpenRouter wurde für Preis-/Modellmetadaten genutzt, nicht als Qualitätsbenchmark. vLLM ist eher Inferenz-/Serving-Performance und wurde deshalb nicht in die Qualitäts-Scores gemischt."
+        },
+        {
+          "cell": "B80",
+          "value": "Scores wurden nur übernommen, wenn ein Modell mit der Tabellenzeile belastbar auf eine Artificial-Analysis-Modellseite gemappt werden konnte, z. B. /models/kimi-k3 oder /models/glm-5-2. Bei unklaren Versionsnamen wurde keine automatische Übertragung vorgenommen."
+        },
+        {
+          "cell": "A81",
+          "value": "Coding: Der OpenRouter Coding Index wird direkt übernommen; wenn kein OpenRouter-Composite existiert, wird nur der exakte Artificial-Analysis-Coding-Index als Fallback verwendet. Der frühere Mittelwert aus Einzeltests wird nicht mehr in diese Hauptspalte gemischt."
+        },
+        {
+          "cell": "A83",
+          "value": "Math: Die alte Math-Komposit-Sektion ab Zeile 65 bleibt als historische Zusatzinformation sichtbar, ist aber nicht Bestandteil der neuen AI-/Coding-/Agentic-Spalten."
+        },
+        {
+          "cell": "A84",
+          "value": "Agentic: Es wird nur der direkte OpenRouter Agentic Index verwendet. Artificial Analysis API liefert hierfür in diesem Abruf keinen gleichnamigen Compositewert; deshalb wird kein nicht vergleichbarer Proxy eingesetzt."
+        },
+        {
+          "cell": "A85",
+          "value": "AI Index: Direkter OpenRouter Artificial-Analysis-Index, ersatzweise exakter Artificial-Analysis-API-Index. Die Zahlen sind Scores auf 0-100-Skala und keine Prozentangaben zu einer einzelnen Aufgabe."
+        },
+        {
+          "cell": "B89",
+          "value": "https://artificialanalysis.ai/evaluations/math-500 | https://artificialanalysis.ai/evaluations/livecodebench | https://artificialanalysis.ai/evaluations/scicode | https://artificialanalysis.ai/evaluations/mmlu-pro | https://artificialanalysis.ai/evaluations/gpqa-diamond | https://artificialanalysis.ai/evaluations/omniscience | https://artificialanalysis.ai/evaluations/terminalbench-v2-1 | https://artificialanalysis.ai/evaluations/ifbench"
+        },
+        {
+          "cell": "B93",
+          "value": "Exakte Modellversionen wurden bevorzugt. Wo nur eine eng passende Modellfamilie verfügbar war (z. B. DeepSeek V4 Flash), wurde dies in der Quellenbeschreibung notiert. Ohne belastbaren Treffer blieb die Math-Zelle leer."
+        },
+        {
+          "cell": "A94",
+          "value": "Quellen"
+        },
+        {
+          "cell": "B94",
+          "value": "MATH-500/AIME: Easy Benchmarks und Artificial-Analysis-Snapshot; AIME 2026: BenchLM, LLM Stats, evals.report; HMMT 2026: MadeByAgents; GSM8K: CodeSOTA."
+        },
+        {
+          "cell": "C97",
+          "value": "Komponenten / Quellen"
+        },
+        {
+          "cell": "C101",
+          "value": "AIME 2026: DeepSeek V4 Flash 95.83 (evals.report; same Artificial Analysis model family)"
+        },
+        {
+          "cell": "A112",
+          "value": "Genutzte Quellen u. a.: Easy Benchmarks MATH-500, Easy Benchmarks AIME, BenchLM AIME 2026, LLM Stats AIME 2026, MadeByAgents HMMT 2026, CodeSOTA GSM8K. "
+        }
+      ],
+      "nonempty_columns": {
+        "A": 104,
+        "B": 66,
+        "G": 34,
+        "L": 10,
+        "Q": 45,
+        "C": 50,
+        "D": 37,
+        "E": 19,
+        "F": 56,
+        "H": 39,
+        "I": 31,
+        "J": 14,
+        "K": 56,
+        "M": 8,
+        "N": 8,
+        "O": 7,
+        "P": 56,
+        "R": 32,
+        "S": 31,
+        "T": 1,
+        "U": 39,
+        "V": 9,
+        "W": 9,
+        "X": 10,
+        "Y": 16,
+        "Z": 10,
+        "AA": 10,
+        "AB": 9,
+        "AC": 11
+      }
+    },
+    "OpenRouter Free": {
+      "max_row": 32,
+      "max_column": 13,
+      "state": "visible",
+      "freeze_panes": "None",
+      "merged_ranges": [
+        "A32:L32"
+      ],
+      "autofilter": "None",
+      "formula_count": 0,
+      "formulas": [],
+      "formula_error_tokens": [],
+      "magic_formula_hits": [],
+      "source_like_strings": [
+        {
+          "cell": "A1",
+          "value": "OpenRouter.ai – Free models"
+        },
+        {
+          "cell": "L1",
+          "value": "Stand 27.08.2026"
+        },
+        {
+          "cell": "A2",
+          "value": "https://openrouter.ai/discover?lane=free"
+        },
+        {
+          "cell": "K4",
+          "value": "OpenRouter model ID"
+        },
+        {
+          "cell": "L4",
+          "value": "Match / source"
+        },
+        {
+          "cell": "L5",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L6",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L7",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L8",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L9",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L10",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L11",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L12",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L13",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L14",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L15",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "L16",
+          "value": "OpenRouter/Artificial Analysis exact variant"
+        },
+        {
+          "cell": "A31",
+          "value": "https://openrouter.ai/benchmarks"
+        },
+        {
+          "cell": "A32",
+          "value": "Aktualisiert 27.08.2026. Preise der :free-Endpunkte sind 0. Benchmarks stammen aus OpenRouter/Artificial Analysis; Embedding-, Rerank-, Safety- und Audio-Modelle erhalten keine erfundenen generativen LLM-Scores."
+        }
+      ],
+      "nonempty_columns": {
+        "A": 24,
+        "L": 19,
+        "B": 18,
+        "C": 18,
+        "D": 18,
+        "E": 18,
+        "F": 18,
+        "G": 18,
+        "H": 13,
+        "I": 13,
+        "J": 12,
+        "K": 18
+      }
+    },
+    "whichllm - local Bench": {
+      "max_row": 1026,
+      "max_column": 257,
+      "state": "visible",
+      "freeze_panes": "None",
+      "merged_ranges": [
+        "A9:H9",
+        "A4:H4",
+        "A3:H3",
+        "A7:H7",
+        "A11:H11",
+        "A5:H5",
+        "A8:H8",
+        "A6:H6"
+      ],
+      "autofilter": "None",
+      "formula_count": 0,
+      "formulas": [],
+      "formula_error_tokens": [],
+      "magic_formula_hits": [],
+      "source_like_strings": [],
+      "nonempty_columns": {
+        "A": 23,
+        "B": 11,
+        "C": 11,
+        "D": 11,
+        "E": 11,
+        "F": 11,
+        "G": 11,
+        "H": 11
+      }
+    },
+    "Benchmarks": {
+      "max_row": 43,
+      "max_column": 257,
+      "state": "visible",
+      "freeze_panes": "None",
+      "merged_ranges": [
+        "A16:F16",
+        "A11:F11",
+        "A10:F10",
+        "A20:E20",
+        "A13:F13",
+        "A14:F14",
+        "A19:F19",
+        "A5:F5",
+        "A9:F9",
+        "A8:F8",
+        "A6:F6",
+        "A17:F17",
+        "A12:F12",
+        "A4:F4",
+        "A18:F18",
+        "A3:F3",
+        "A15:F15"
+      ],
+      "autofilter": "None",
+      "formula_count": 0,
+      "formulas": [],
+      "formula_error_tokens": [],
+      "magic_formula_hits": [],
+      "source_like_strings": [
+        {
+          "cell": "A3",
+          "value": "Quellen, ausgewählte Benchmarks, Hinweise"
+        },
+        {
+          "cell": "A5",
+          "value": "LMSYS Chatbot Arena Leaderboard (Stand Juli 2026) Quelle: https://lmsys.org/leaderboard Enthält ELO-Bewertungen und Benchmark-Ergebnisse für eine breite Palette von LLMs in verschiedenen Kategorien, inklusive Coding und Math/Science."
+        },
+        {
+          "cell": "A6",
+          "value": "Hugging Face Open LLM Leaderboard Quelle: https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard Bietet standardisierte Benchmark-Ergebnisse für Open-Source-Modelle, inklusive Metriken wie HumanEval, MBPP, GSM8K, und MATH."
+        },
+        {
+          "cell": "A17",
+          "value": "Papers with Code Quelle: https://paperswithcode.com/ Aggregiert Benchmark-Ergebnisse aus wissenschaftlichen Publikationen."
+        },
+        {
+          "cell": "A20",
+          "value": "Die Benchmark-Werte auf den Tabellenblätern OpenCode Go & Zen basieren auf einer gewichteten Aggregation der folgenden standardisierten Tests. Die Gewichtung orientiert sich an der Relevanz für die Anwendungsgebiete Coding und Math/Science."
+        },
+        {
+          "cell": "A39",
+          "value": "**Artificial Analysis**"
+        },
+        {
+          "cell": "C39",
+          "value": "https://artificialanalysis.ai"
+        },
+        {
+          "cell": "B41",
+          "value": "Open-Source-Benchmarks"
+        },
+        {
+          "cell": "A42",
+          "value": "**OpenRouter Model Compare**"
+        },
+        {
+          "cell": "C42",
+          "value": "https://openrouter.ai/models"
+        }
+      ],
+      "nonempty_columns": {
+        "A": 37,
+        "B": 19,
+        "C": 19,
+        "D": 13,
+        "E": 9
+      }
+    }
+  }
+}

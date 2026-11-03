@@ -1,0 +1,61 @@
+# Automatisierter Benchmark-Abgleich
+
+Kanonischer Projektordner des monatlichen Preis- und Benchmark-Abgleichs. Eigenstaendiges
+Git-Repository mit einem einzigen Workspace-Root; die Automationslaeufe schreiben
+ausschliesslich hier.
+
+## Zweck
+
+Einmal pro Monat wird der Preis- und Benchmark-Vergleich zwischen OpenCode Zen, OpenRouter
+und dem lokalen LM-Studio-Bestand aktualisiert. Ergebnisse, Arbeitskopien, Snapshots und
+Pruefnachweise liegen hier; die Veröffentlichung nach aussen ist ein gesonderter,
+ausdrücklich freizugebender Schritt.
+
+## Struktur
+
+| Pfad | Inhalt |
+|---|---|
+| `automation/` | Automationsauftrag (`automation.toml`), Policy (`memory.md`), Betriebshilfen und das Archiv der Einmal-Artefakte vom 13.10.2026 |
+| `analysis/` | reproduzierbare Auswertung des OpenRouter-Activity-Logs (`openrouter_token_profile.py`) |
+| `data/` | nicht geheime Snapshots (Artificial Analysis), OpenRouter-Exporte, Verknuepfungen auf das lokale Modellinventar |
+| `docs/` | Pflichtenheft, LM-Studio-Anleitung, Abrechnungsreferenz |
+| `review/` | Pruef- und QA-Berichte sowie die zugehoerigen Renderbelege |
+| `workbook/` | Arbeitskopien, Backups und datierte Fassungen der Arbeitsmappe |
+| `backups/` | Sicherungen vor Aenderungen an der Arbeitsmappe |
+| `PROJECT_MANIFEST.md` | Zweck, Struktur, SHA-256-Pruefnachweis, Projektstatus |
+| `CHANGELOG.md` | Datei- und Änderungsnachweis (Keep a Changelog) |
+| `COMPACTIONS.md` | Zustands- und Entscheidungsprotokoll der Arbeitssitzungen |
+
+## Versionierung
+
+Eingebunden sind Konfiguration, Skripte, Policy und Memory, Daten-Snapshots, Arbeitsmappen,
+Backups sowie Review-Berichte. Nicht eingebunden sind regenerierbare QA-Render-, Profil- und
+Cache-Artefakte (siehe `.gitignore`); ihre Pruefnachweise stehen in `review\*.md` und in der
+SHA-256-Tabelle des `PROJECT_MANIFEST.md`.
+
+Werkzeuge:
+
+```powershell
+python -m ruff check .                                   # Lint (Konfiguration in pyproject.toml)
+python tools\check_manifest_hashes.py                    # Prueft die SHA-256-Tabelle des Manifests
+git log --oneline                                        # Aenderungsverlauf
+```
+
+## Abhaengigkeit zum Projekt Benchmarks
+
+`$HOME\Python-Projekte\Benchmarks` ist ein eigenstaendiges Projekt mit eigener
+Versionierung. Der Monatslauf **liest** daraus die gemeinsame Identitaets- und Inventarlogik
+(`src\benchmark_config.py`, `src\model_identity.py`) und das Pflichtenheft (`Doku-intern\`);
+er **schreibt** dort nichts. Die Abhaengigkeit ist bewusst eine reine Leseabhaengigkeit und
+bewusst kein Git-Submodul.
+
+## Automationskonfiguration
+
+| Ort | Inhalt |
+|---|---|
+| `~/.codex/automations/monatlicher-preis-und-benchmark-abgleich/` | aktive Automation (Cron am 1. des Monats, 14:00) und deren Memory |
+| `~/.codex/automations/monatlicher-preis-und-benchmark-abgleich-watchdog/` | Wächter (Cron am 2. des Monats, 14:00), prüft den Monatslauf und holt ihn nach |
+| `~/.agents/skills/monthly-price-benchmark-workbook/` | verbindlicher Skill und `references\policy.md` |
+
+Beide Automationen laufen im Codex-Projekt dieses Ordners (`project_id` 01a135c2-…); die
+`cwds` zeigen auf diesen Ordner, damit fremde Projektordner nur gelesen werden.
