@@ -62,6 +62,7 @@
 ## Work State
 - **Naechster Termin:** 01.12.2026 14:00 (Monatslauf), 02.12.2026 14:00 (Waechter) - beide Termine am 03.11.2026 auf Nutzerwunsch in den Nachmittag verlegt.
 - **Entschieden 03.11.2026:** Datierte Dateinamen bleiben; jede freigegebene Synchronisierung erzeugt eine neue datierte Datei im selben Publikationsordner, bestehende werden nie ueberschrieben, aeltere bleiben bis zur ausdruecklichen Loeschungsanweisung liegen. Die Konfiguration nutzt dafuer Ordner und Namensmuster statt eines festen Dateinamens. Neustart der Codex-App noetig, damit die App die neuen Automationsdateien und die Task-Konfiguration einliest.
+- **Versioniert (03.11.2026):** Der kanonische Projektordner ist ein eigenes Git-Repository (Branch `main`, Hooks über `core.hooksPath=.githooks`, Commit `f28d36c` mit 166 Dateien). Die Automationslaeufe schreiben nur noch in diesen Ordner (`cwds`); das Benchmarks-Projekt wird gelesen, nicht geschrieben. Jeder Monatslauf committet seine Artefakte.
 - **Archiviert (03.11.2026):** Die Einmal-Artefakte des Workbook-Refreshs vom 13.10.2026 (`refresh_workbook_20261013.py` und drei Vorstaende) liegen jetzt unter `automation/archive/` mit README. Der Monatslauf verweist nicht darauf; `automation/apply_calc_xy_labels.py` bleibt im aktiven Ordner.
 - **Hinweis:** Artificial Analysis schaltet die geerbten `/api/v2/data/*`-Endpunkte am 04.11.2026 ab (danach HTTP 410). Das Projekt nutzt bereits den unterstuetzten Ersatzendpunkt `/api/v2/language/models/free`.
 
