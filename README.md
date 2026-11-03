@@ -43,11 +43,21 @@ git log --oneline                                        # Aenderungsverlauf
 
 ## Abhaengigkeit zum Projekt Benchmarks
 
-`$HOME\Python-Projekte\Benchmarks` ist ein eigenstaendiges Projekt mit eigener
-Versionierung. Der Monatslauf **liest** daraus die gemeinsame Identitaets- und Inventarlogik
-(`src\benchmark_config.py`, `src\model_identity.py`) und das Pflichtenheft (`Doku-intern\`);
-er **schreibt** dort nichts. Die Abhaengigkeit ist bewusst eine reine Leseabhaengigkeit und
-bewusst kein Git-Submodul.
+Die gemeinsame Identitaets- und Inventarlogik kommt als **Gitsubmodul** aus dem
+Benchmarks-Projekt (`external/benchmarks`, Quelle `../Benchmarks`, gepinnter Commit, flacher
+Klon). Damit gibt es genau eine Implementierung - eine eigene zweite Logik im Projekt waere
+die eigentliche Driftquelle.
+
+Die **Bring-Schuld** liegt beim Benchmarks-Projekt: dessen `post-commit`-Hook hebt den
+Submodul-Pointer nach jedem Commit auf `main` automatisch an und committet ihn hier. Dieses
+Projekt muss nichts selbst nachziehen; der Monatslauf aktualisiert den Pointer vor dem
+Laufbeginn mit `git -c protocol.file.allow=always submodule update --remote external/benchmarks`.
+
+Nicht im Submodul ist `data/model_registry.yaml`: die Datei enthaelt konkrete Nutzerpfade und
+darf vom Privacy-Gate des Benchmarks-Projekts nicht versioniert werden. Sie wird zur Laufzeit
+optional von dort gelesen, sonst greift der Quantisierungs-Fallback.
+
+Das Benchmarks-Projekt selbst wird **nicht geschrieben**.
 
 ## Automationskonfiguration
 
