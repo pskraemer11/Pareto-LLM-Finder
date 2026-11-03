@@ -61,32 +61,63 @@ function Get-EnvironmentValue([string]$Name) {
     return $value
 }
 
+function Test-GuiRunning {
+    return (@(Get-Process -Name 'LM Studio' -ErrorAction SilentlyContinue).Count -gt 0)
+}
+
 function Get-Quantization([string]$FileName) {
     $m = [regex]::Match($FileName, '(?i)(MXFP4|NVFP4|TQ\d+_\d+|IQ\d+_[A-Z0-9]+|Q\d+_[A-Z0-9_]+|BF16|FP16|F16|F32)')
     if ($m.Success) { return $m.Groups[1].Value.ToUpperInvariant() }
     return $null
 }
 
-function Get-LmsExecutable {
-    # Kompatibilitaet (Stand 03.11.2026, geprueft):
-    #  - ~\.lmstudio\bin\lms.exe (29.10.2026, CLI der installierten App) spricht mit dem llmster-Daemon 0.0.25 -> funktioniert.
-    #  - ~\.lmstudio\llmster\0.0.25-1\.bundle\lms.exe (06.10.2026, der PATH-Eintrag) haengt gegen jeden Daemon -> nicht verwenden.
-    #  - die lms.exe aus Bionic gehoert zu einer anderen Anwendung -> nicht verwenden.
-    # Voraussetzung fuer den CLI-Aufruf ist der laufende llmster-Daemon (Aufgabe "LLMStudio Daemon (llmster)").
-    $candidates = @(
-        (Join-Path $HOME '.lmstudio\bin\lms.exe'),
-        (Join-Path $env:LOCALAPPDATA 'Programs\LM Studio\resources\app\.webpack\lms.exe')
-    )
-    foreach ($candidate in $candidates) {
-        if (Test-Path -LiteralPath $candidate) { return $candidate }
+function Get-LmsExecutables {
+    # Kompatibilitaet (Stand 03.11.2026, gemessen):
+    #  - CLI des laufenden llmster-Daemons (~\.lmstudio\llmster\<Version>\.bundle\lms.exe) funktioniert mit dem Daemon.
+    #  - CLI der LM-Studio-Anwendung (~\.lmstudio\bin\lms.exe bzw. ...\.webpack\lms.exe) funktioniert mit der laufenden GUI.
+    #  - Daemon und GUI sind nicht gleichzeitig nutzbar: startet der Daemon, endet die GUI-Binary mit einem Timeout.
+    # Deshalb wird zuerst die API befragt (nur mit GUI) und danach die CLI in dieser Reihenfolge probiert.
+    $result = [System.Collections.Generic.List[string]]::new()
+    $appCli = Join-Path $env:LOCALAPPDATA 'Programs\LM Studio\resources\app\.webpack\lms.exe'
+    $binCli = Join-Path $HOME '.lmstudio\bin\lms.exe'
+
+    if (Test-GuiRunning) {
+        # Mit laufender GUI antwortet die CLI der App; die Daemon-CLI blockiert.
+        foreach ($candidate in @($appCli, $binCli)) {
+            if (Test-Path -LiteralPath $candidate) { $result.Add($candidate) }
+        }
+        return $result
     }
-    return $null
+
+    # Ohne GUI antwortet nur die versionsgleiche CLI des laufenden Daemons.
+    $llmsterRoot = Join-Path $HOME '.lmstudio\llmster'
+    if (Test-Path -LiteralPath $llmsterRoot) {
+        $versions = @(Get-ChildItem -LiteralPath $llmsterRoot -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -ne 'bootstrap-staging' -and $_.Name -match '^\d+\.\d+\.\d+' } |
+            Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName '.bundle\lms.exe') } |
+            Sort-Object -Property @{ Expression = { ($_.Name -split '-')[0] -as [version] } } -Descending)
+        foreach ($version in $versions) {
+            $result.Add((Join-Path $version.FullName '.bundle\lms.exe'))
+        }
+    }
+    if (Test-Path -LiteralPath $binCli) { $result.Add($binCli) }
+    return $result
 }
 
 function Invoke-LmsLsJson {
     param([int]$TimeoutSeconds)
-    $exe = Get-LmsExecutable
-    if (-not $exe) { return $null }
+    $executables = @(Get-LmsExecutables)
+    if ($executables.Count -eq 0) { return $null }
+    foreach ($exe in $executables) {
+        $result = Invoke-LmsLsJsonWithBinary -Executable $exe -TimeoutSeconds $TimeoutSeconds
+        if ($result) { return $result }
+    }
+    return $null
+}
+
+function Invoke-LmsLsJsonWithBinary {
+    param([string]$Executable, [int]$TimeoutSeconds)
+    $exe = $Executable
     $token = [guid]::NewGuid().ToString('N')
     $outFile = Join-Path ([IO.Path]::GetTempPath()) "lms-ls-$token.json"
     $errFile = Join-Path ([IO.Path]::GetTempPath()) "lms-ls-$token.err"
@@ -169,6 +200,24 @@ $files | Set-Content -LiteralPath $ggufListPath -Encoding UTF8
 Write-Host ("[1] {0} GGUF-Dateien -> {1}" -f $files.Count, $ggufListPath)
 
 # --- 2) LM-Studio-Modellliste ---
+# Besteht weder eine laufende GUI noch ein laufender Daemon, wird der Daemon
+# ueber das Startskript aktiviert (start_llmster_daemon.ps1). Die GUI und der
+# Daemon koennen nicht gleichzeitig laufen; der Startskript startet deshalb nur,
+# wenn keine GUI laeuft. Wird die GUI spaeter gestartet, fragt LM Studio, ob der
+# Daemon beendet werden soll - das ist erwartet und in der Policy dokumentiert.
+$daemonScript = Join-Path $PSScriptRoot 'start_llmster_daemon.ps1'
+if ((Test-Path -LiteralPath $daemonScript) -and
+    (@(Get-Process -Name 'LM Studio' -ErrorAction SilentlyContinue).Count -eq 0) -and
+    (@(Get-Process -Name 'llmster' -ErrorAction SilentlyContinue).Count -eq 0)) {
+    try {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $daemonScript | Out-Null
+        Write-Host ("[2a] Daemon ueber {0} aktiviert" -f $daemonScript)
+    }
+    catch { Write-Host ("[2a] Daemon-Start fehlgeschlagen: {0}" -f $_.Exception.Message) }
+}
+
+# Reihenfolge: passende CLI zuerst (sie antwortet auch dann, wenn der lokale
+# Server der GUI gerade nicht lauscht), danach die API, zuletzt die Ableitung.
 $modelSource = 'lms'
 $models = Invoke-LmsLsJson -TimeoutSeconds $LmsTimeoutSeconds
 if (-not $models) {
