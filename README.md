@@ -59,6 +59,14 @@ optional von dort gelesen, sonst greift der Quantisierungs-Fallback.
 
 Das Benchmarks-Projekt selbst wird **nicht geschrieben**.
 
+## Ausgabebereich
+
+Der Lauf schreibt ausschliesslich in diesen Projektordner: Arbeitskopien unter `workbook\`,
+Snapshots unter `data\`, Reviewberichte unter `review\` und die Automation-Memory unter
+`automation\`. Es gibt **keine Veroeffentlichung nach aussen** - insbesondere wird nichts
+unter dem Benutzerverzeichnis `Documents` geschrieben, gelesen oder veraendert. Das Ergebnis
+bleibt im Projektordner und wird von dort bei Bedarf uebernommen.
+
 ## Automationskonfiguration
 
 | Ort | Inhalt |
