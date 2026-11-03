@@ -1,3 +1,4 @@
+<!-- Pfadkorrektur 03.11.2026: Die unten genannten Pfade `D:\LLM-Modelle\models\...` existieren nicht. Die Inventurdateien liegen unter `D:\LLM-Modelle\Llama-GGUF\model-list.json` und `D:\LLM-Modelle\Llama-GGUF\gguf-liste.txt`. Das Dokument bleibt ansonsten unveraendert. -->
 ## Skill: LLM-Benchmark von LM-Studio Modellen
 Ziel: Eine präzise Übersicht meiner generativen Modelle, inklusive deren Benchmark-Leistungsdaten unter Berücksichtigung der Basismodell-Referenz.
 
