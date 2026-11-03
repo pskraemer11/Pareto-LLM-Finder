@@ -18,6 +18,9 @@ anlegen - sonst entstehen zwei Wahrheiten.
   3. artificial-analysis-models.json - vollstaendiger Free-Tier-Datensatz der Artificial-Analysis-API
                                     (alle Seiten bis has_more = false)
 
+  Voraussetzung: der llmster-Daemon muss laufen (Aufgabe "LLMStudio Daemon (llmster)" bei der Anmeldung).
+  Die aeltere Aufgabe "LMStudioDaemon" zeigt auf eine geloeschte llmster-Version und schlaegt deshalb fehl.
+
   Warum das Binary nicht ueber den PATH aufgeloest wird: im Benutzerverzeichnis liegen mehrere
   lms.exe (veraltetes llmster-Bundle vom 06.10.2026, das aktuelle der App vom 31.10.2026 und eine
   Kopie aus Bionic). Das veraltete Bundle spricht ein inkompatibles RPC-Protokoll und bleibt ohne
@@ -65,6 +68,11 @@ function Get-Quantization([string]$FileName) {
 }
 
 function Get-LmsExecutable {
+    # Kompatibilitaet (Stand 03.11.2026, geprueft):
+    #  - ~\.lmstudio\bin\lms.exe (29.10.2026, CLI der installierten App) spricht mit dem llmster-Daemon 0.0.25 -> funktioniert.
+    #  - ~\.lmstudio\llmster\0.0.25-1\.bundle\lms.exe (06.10.2026, der PATH-Eintrag) haengt gegen jeden Daemon -> nicht verwenden.
+    #  - die lms.exe aus Bionic gehoert zu einer anderen Anwendung -> nicht verwenden.
+    # Voraussetzung fuer den CLI-Aufruf ist der laufende llmster-Daemon (Aufgabe "LLMStudio Daemon (llmster)").
     $candidates = @(
         (Join-Path $HOME '.lmstudio\bin\lms.exe'),
         (Join-Path $env:LOCALAPPDATA 'Programs\LM Studio\resources\app\.webpack\lms.exe')
@@ -72,8 +80,6 @@ function Get-LmsExecutable {
     foreach ($candidate in $candidates) {
         if (Test-Path -LiteralPath $candidate) { return $candidate }
     }
-    $onPath = Get-Command 'lms' -ErrorAction SilentlyContinue
-    if ($onPath) { return $onPath.Source }
     return $null
 }
 
