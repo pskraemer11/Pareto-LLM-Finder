@@ -1,0 +1,197 @@
+<#
+.SYNOPSIS
+  Erzeugt die drei Inventurdateien im LM-Studio-Modellordner.
+
+.DESCRIPTION
+  1. gguf-liste.txt              - alle GGUF-Dateien im Ordner (Dateisystem-Scan)
+  2. model-list.json              - LM-Studio-Modellliste: bevorzugt `lms ls --json`, sonst die lokale
+                                    API (http://localhost:1234/api/v1/models mit Bearer-Token), sonst eine
+                                    aus dem Dateisystem abgeleitete Liste (als "derived" gekennzeichnet)
+  3. artificial-analysis-models.json - vollstaendiger Free-Tier-Datensatz der Artificial-Analysis-API
+                                    (alle Seiten bis has_more = false)
+
+  Artificial Analysis nutzt den aktuellen Free-Endpunkt
+  https://artificialanalysis.ai/api/v2/language/models/free. Die geerbten /api/v2/data/*-Endpunkte
+  werden am 04.11.2026 abgeschaltet und liefern danach HTTP 410.
+
+  Stand 03.11.2026: intelligence_index_version = 5; evaluations.artificial_analysis_intelligence_index,
+  evaluations.artificial_analysis_coding_index und evaluations.artificial_analysis_agentic_index sind die
+  weiterhin genutzten Kompositwerte; zusaetzlich liefert der Free-Tier sechs weitere Domänen-Indizes
+  (economics, engineering, finance_and_accounting, healthcare_and_medical, legal, strategy_and_ops).
+  Nur ein Teil der Free-Tier-Modelle fuehrt überhaupt einen Indexwert.
+
+  API-Schluessel werden ausschliesslich aus Umgebungsvariablen gelesen und nie ausgegeben.
+#>
+[CmdletBinding()]
+param(
+    [string]$ModelsRoot = 'D:\LLM-Modelle\Llama-GGUF',
+    [string]$AaApiKeyVariable = 'ARTIFICIAL_ANALYSIS_API_KEY',
+    [int]$LmsTimeoutSeconds = 25,
+    [switch]$SkipArtificialAnalysis
+)
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+
+$ggufListPath = Join-Path $ModelsRoot 'gguf-liste.txt'
+$modelListPath = Join-Path $ModelsRoot 'model-list.json'
+$aaListPath = Join-Path $ModelsRoot 'artificial-analysis-models.json'
+$aaEndpoint = 'https://artificialanalysis.ai/api/v2/language/models/free'
+
+function Write-Summary([object]$Value) {
+    $Value | ConvertTo-Json -Depth 6
+}
+
+function Get-Quantization([string]$FileName) {
+    $m = [regex]::Match($FileName, '(?i)(MXFP4|NVFP4|TQ\d+_\d+|IQ\d+_[A-Z0-9]+|Q\d+_[A-Z0-9_]+|BF16|FP16|F16|F32)')
+    if ($m.Success) { return $m.Groups[1].Value.ToUpperInvariant() }
+    return $null
+}
+
+function Invoke-LmsLsJson {
+    param([int]$TimeoutSeconds)
+    $cmd = Get-Command 'lms' -ErrorAction SilentlyContinue
+    if (-not $cmd) { return $null }
+    $token = [guid]::NewGuid().ToString('N')
+    $outFile = Join-Path ([IO.Path]::GetTempPath()) "lms-ls-$token.json"
+    $errFile = Join-Path ([IO.Path]::GetTempPath()) "lms-ls-$token.err"
+    try {
+        $proc = Start-Process -FilePath $cmd.Source -ArgumentList @('ls', '--json') -NoNewWindow -PassThru `
+            -RedirectStandardOutput $outFile -RedirectStandardError $errFile
+        if (-not $proc.WaitForExit($TimeoutSeconds * 1000)) {
+            try { $proc.Kill($true) } catch { }
+            return $null
+        }
+        if ($proc.ExitCode -ne 0) { return $null }
+        $text = Get-Content -LiteralPath $outFile -Raw -ErrorAction SilentlyContinue
+        if ([string]::IsNullOrWhiteSpace($text)) { return $null }
+        return ($text | ConvertFrom-Json)
+    }
+    catch { return $null }
+    finally { Remove-Item -LiteralPath $outFile, $errFile -Force -ErrorAction SilentlyContinue }
+}
+
+function Invoke-LmStudioApi {
+    $token = $env:LM_API_TOKEN
+    if (-not $token) { $token = $env:LM_STUDIO_API_KEY }
+    if (-not $token) { return $null }
+    try {
+        $response = Invoke-RestMethod -Uri 'http://localhost:1234/api/v1/models' `
+            -Headers @{ Authorization = "Bearer $token" } -TimeoutSec 15
+        return $response.data
+    }
+    catch { return $null }
+}
+
+function Get-DerivedModelList {
+    param([string[]]$Files)
+    $items = [System.Collections.Generic.List[object]]::new()
+    foreach ($file in $Files) {
+        $relative = $file.Substring($ModelsRoot.Length).TrimStart('\', '/')
+        $parts = $relative -split '\\'
+        $publisher = if ($parts.Count -ge 3) { $parts[0] } else { 'unbekannt' }
+        $repository = if ($parts.Count -ge 3) { $parts[1] } else { [IO.Path]::GetFileNameWithoutExtension($file) }
+        $item = Get-Item -LiteralPath $file
+        $items.Add([pscustomobject]@{
+                type             = 'llm'
+                modelKey         = "$publisher/$repository"
+                format           = 'gguf'
+                publisher        = $publisher
+                displayName      = $repository
+                path             = $file
+                sizeBytes        = $item.Length
+                lastModified     = $item.LastWriteTimeUtc.ToString('o')
+                quantization     = [pscustomobject]@{ name = (Get-Quantization $item.Name) }
+                source           = 'derived-from-filesystem'
+            })
+    }
+    return $items
+}
+
+# --- 1) GGUF-Dateiliste ---
+$files = @(Get-ChildItem -Path (Join-Path $ModelsRoot '*') -Recurse -File -Filter '*.gguf' -ErrorAction SilentlyContinue |
+        Sort-Object FullName | Select-Object -ExpandProperty FullName)
+$files | Set-Content -LiteralPath $ggufListPath -Encoding UTF8
+Write-Host ("[1] {0} GGUF-Dateien -> {1}" -f $files.Count, $ggufListPath)
+
+# --- 2) LM-Studio-Modellliste ---
+$modelSource = 'lms'
+$models = Invoke-LmsLsJson -TimeoutSeconds $LmsTimeoutSeconds
+if (-not $models) {
+    $modelSource = 'api'
+    $models = Invoke-LmStudioApi
+}
+if (-not $models) {
+    $modelSource = 'derived-from-filesystem'
+    $models = Get-DerivedModelList -Files $files
+}
+$modelList = [pscustomobject]@{
+    source           = $modelSource
+    generatedAtUtc   = (Get-Date).ToUniversalTime().ToString('o')
+    modelsRoot       = $ModelsRoot
+    ggufFileCount    = $files.Count
+    models           = @($models)
+}
+$modelList | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $modelListPath -Encoding UTF8
+Write-Host ("[2] {0} Modelle (Quelle: {1}) -> {2}" -f @($models).Count, $modelSource, $modelListPath)
+
+# --- 3) Artificial Analysis (Free-Tier, alle Seiten) ---
+$aaStatus = 'uebersprungen'
+$aaRecords = 0
+$aaVersion = $null
+$aaTier = $null
+if (-not $SkipArtificialAnalysis) {
+    $aaKey = [Environment]::GetEnvironmentVariable($AaApiKeyVariable, 'Process')
+    if (-not $aaKey) { $aaKey = [Environment]::GetEnvironmentVariable($AaApiKeyVariable, 'User') }
+    if (-not $aaKey) {
+        $aaStatus = "fehlende Umgebungsvariable $AaApiKeyVariable"
+    }
+    else {
+        $records = [System.Collections.Generic.List[object]]::new()
+        $page = 1
+        $pagesFetched = 0
+        $pagination = $null
+        while ($page -le 25) {
+            $uri = "$aaEndpoint`?page=$page"
+            $response = Invoke-RestMethod -Uri $uri -Headers @{ 'x-api-key' = $aaKey; Accept = 'application/json' } -TimeoutSec 90
+            foreach ($row in @($response.data)) { $records.Add($row) }
+            $pagination = $response.pagination
+            $aaVersion = $response.intelligence_index_version
+            $aaTier = $response.tier
+            $pagesFetched++
+            if (-not $response.pagination.has_more) { break }
+            $page++
+        }
+        $aaRecords = $records.Count
+        $payload = [pscustomobject]@{
+            source                    = 'artificial-analysis-free-api'
+            endpoint                  = $aaEndpoint
+            retrievedAtUtc            = (Get-Date).ToUniversalTime().ToString('o')
+            tier                      = $aaTier
+            intelligence_index_version = $aaVersion
+            pagination                = [pscustomobject]@{
+                pages_fetched = $pagesFetched
+                records       = $records.Count
+                page_size     = $pagination.page_size
+                total_pages   = $pagination.total_pages
+                has_more      = $false
+            }
+            data                       = @($records)
+        }
+        $payload | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $aaListPath -Encoding UTF8
+        $aaStatus = 'ok'
+    }
+}
+Write-Host ("[3] Artificial Analysis: {0} ({1} Datensaetze, Indexversion {2}) -> {3}" -f $aaStatus, $aaRecords, $aaVersion, $aaListPath)
+
+Write-Summary ([pscustomobject]@{
+        ggufFiles         = $files.Count
+        modelListSource   = $modelSource
+        modelCount        = @($models).Count
+        aaStatus          = $aaStatus
+        aaRecords         = $aaRecords
+        aaIndexVersion    = $aaVersion
+        aaOutput          = $aaListPath
+        ggufListOutput    = $ggufListPath
+        modelListOutput   = $modelListPath
+    })

@@ -38,6 +38,8 @@ Werkzeuge:
 ```powershell
 python -m ruff check .                                   # Lint (Konfiguration in pyproject.toml)
 python tools\check_manifest_hashes.py                    # Prueft die SHA-256-Tabelle des Manifests
+python tools\check_automation_readiness.py               # Prueft die Betriebsbereitschaft der Automation
+pwsh -NoProfile -File automation\list-models.ps1          # Aktualisiert die lokale Modellinventur (Ausgabe in D:\LLM-Modelle\Llama-GGUF)
 git log --oneline                                        # Aenderungsverlauf
 ```
 

@@ -1,0 +1,17 @@
+<# 
+Das pwsh-Skript erzeugt drei Dateien im lokalen Ordner:
+1. Liste aller LLM-Modelle im GGUF-Format auf dem Filesystem im LM Studio-Standardordner 
+2. die LM Studio-interne Modell-Liste mit Zusatzangaben im JSON-Format
+3. die wichtigsten Indices von Artificial Analysis per freiem API-Abruf
+#>
+
+$LLM_MODELS = "D:\LLM-Modelle\Llama-GGUF"
+get-ChildItem -Path $LLM_MODELS\* -recurse -Filter "*.gguf" | Select-Object -ExpandProperty FullName > $LLM_MODELS\gguf-liste.txt
+
+echo "# lms ls --json\n\n" > $LLM_MODELS\model-list.json
+lms ls --json >> $LLM_MODELS\model-list.json
+
+# curl "https://artificialanalysis.ai/api/v2/language/models/free" -H "x-api-key: $env:ARTIFICIAL_ANALYSIS_API_KEY" > $LLM_MODELS\arificial-analysis-models.json
+
+# echo "Home directory: $HOME"
+# echo $env:ARTIFICIAL_ANALYSIS_API_KEY

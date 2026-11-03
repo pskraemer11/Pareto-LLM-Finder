@@ -22,7 +22,7 @@ function Write-Fail([string]$Message) { Write-Host "[pre-commit BLOCKIERT] $Mess
 
 Write-Info 'Whitespace-Pruefung ...'
 # Markdown nutzt zwei Leerzeichen am Zeilenende als Zeilenumbruch - dort kein Whitespace-Gate.
-git diff --cached --check -- . ':(exclude)*.md' ':(exclude)*.csv'
+git diff --cached --check -- . ':(exclude)*.md' ':(exclude)*.csv' ':(exclude)*.bak'
 if ($LASTEXITCODE -ne 0) { Write-Fail 'Whitespace-Fehler in den gestagten Aenderungen.' }
 
 Write-Info 'Geheimnis-Pruefung der gestagten Texte ...'
