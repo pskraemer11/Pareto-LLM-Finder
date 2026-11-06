@@ -4,6 +4,13 @@ Alle nennenswerten Änderungen des Projekts werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## 06.11.2026 – Projektanweisungen und Submodul-Pointer
+
+| Date   | File                   | Change                                                                                                                                                                                                 |
+| ------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 06.11. | `AGENTS.md`            | **docs:** Neu angelegt und auf Zweck, Grenzen, Umgebung, Gates und Submodul-Regeln reduziert. Allgemeine Arbeits-, Datenschutz- und Git-Regeln stehen in `$HOME/AGENTS.md`.                            |
+| ↳      | `external/benchmarks`  | **chore:** Submodul-Pointer auf den Stand des Benchmarks-Projekts gehoben, in dem die Projektregeln als Delta vorliegen.                                                                                |
+
 ## Automationskonfiguration und Laufzeit-Korrektur (03.11.2026)
 
 | Date   | File                                                                                       | Change                                                                                                                                                                                                                                                                                                  |
