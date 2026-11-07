@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen des Projekts werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## 07.11.2026 – Pre-Push-Schleuse ergänzt
+
+- **ci:** `.githooks/pre-push` und `.githooks/pre_push.ps1` ergänzt: Ruff und Python-Syntaxprüfung in `automation/` und `tools/` blockieren den Push; die SHA-256-Tabelle in `PROJECT_MANIFEST.md` warnt nur. Die Prüfung ist repository-lokal und hängt nicht von der externen Automationsregistrierung ab.
+- **verified:** Hook-Lauf mit echten Push-Refs: Ruff, Compileall und Manifest-Prüfnachweis bestanden.
+- **docs:** `AGENTS.md` und `.githooks/README.md` dokumentieren Gates und Prüfumfang.
+
 ## 06.11.2026 – Projektanweisungen und Submodul-Pointer
 
 | Date   | File                   | Change                                                                                                                                                                                                 |

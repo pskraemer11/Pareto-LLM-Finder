@@ -14,6 +14,7 @@ Stand: 06.11.2026
 - PowerShell 7+ und Python 3.12; keine bash-Syntax.
 - Versionierte Hooks: `git config core.hooksPath .githooks`; der vollständige Ablauf steht in `.githooks/README.md`.
 - `pre-commit` blockiert Whitespace-Fehler, Geheimnis-Muster und Ruff-Befunde; eine abweichende SHA-256-Tabelle in `PROJECT_MANIFEST.md` warnt nur.
+- `pre-push` blockiert Ruff-Befunde und Python-Syntaxfehler in `automation/` und `tools/`; die SHA-256-Tabelle warnt nur.
 - Prüfbefehle:
 
 ```powershell
