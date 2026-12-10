@@ -25,3 +25,6 @@ review/render_*/
 
 # Review reports
 .full-review/
+
+# Rohprotokolle der Monatsläufe; die Statusdateien bleiben versioniert
+review/monthly-runs/*.log
