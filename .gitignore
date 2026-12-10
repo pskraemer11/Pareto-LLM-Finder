@@ -22,3 +22,6 @@ review/render_*/
 **/lo-profile*/
 **/lo_profile*/
 **/uno_chart_profile*/
+
+# Review reports
+.full-review/

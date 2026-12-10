@@ -4,6 +4,13 @@ Alle nennenswerten Änderungen des Projekts werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## 21.11.2026 – Gemeinsame Hooks mit projektlokalen Gates
+
+- **hooks:** `.githooks/pre-push` und `.githooks/commit-msg` sind jetzt byte-identische Kopien der Vorlage `~/.agents/references/githooks/`; `.githooks/commit-msg` kommt neu hinzu und bringt die gemeinsame Nachrichten- und Identitätsprüfung mit. `.githooks/pre-push` prüft zusätzlich Secrets und Domains und ruft danach ein optionales `.githooks/pre-push.local` mit den Ref-Update-Zeilen aus stdin auf.
+- **hooks:** Neu `pre-commit.local` (startet `pre_commit.ps1`; gesourct, damit der Test-Gate-Abschnitt des gemeinsamen Hooks erhalten bleibt) und `pre-push.local` (startet `pre_push.ps1`, reicht stdin unverändert weiter). Ein eigenes `commit-msg.local` gibt es hier nicht, weil kein `commit_msg.ps1` existiert.
+- **status:** `pre_commit.ps1` und `pre_push.ps1` bleiben unverändert; ihre Prüfungen (Whitespace, Geheimnis-Muster, TOML, Ruff, Compileall, Manifest-Warnung) werden nach dem Kopieren der gemeinsamen Vorlage durch die `.local`-Adapter wieder an den aktiven Hook angebunden.
+- **docs:** `.githooks/README.md` beschreibt die Schichtung. `GITHOOKS_TEST_GATE=0` betrifft nur `.githooks/test-gate.conf`, nicht die `.local`-Adapter.
+
 ## 07.11.2026 – Pre-Push-Schleuse ergänzt
 
 - **ci:** `.githooks/pre-push` und `.githooks/pre_push.ps1` ergänzt: Ruff und Python-Syntaxprüfung in `automation/` und `tools/` blockieren den Push; die SHA-256-Tabelle in `PROJECT_MANIFEST.md` warnt nur. Die Prüfung ist repository-lokal und hängt nicht von der externen Automationsregistrierung ab.
