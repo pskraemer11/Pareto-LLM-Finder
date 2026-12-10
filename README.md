@@ -7,7 +7,7 @@ ausschliesslich hier.
 ## Zweck
 
 Einmal pro Monat wird der Preis- und Benchmark-Vergleich zwischen OpenCode Zen, OpenRouter
-und dem lokalen LM-Studio-Bestand aktualisiert. Voraussetzung: Codex läuft.
+und dem lokalen LM-Studio-Bestand aktualisiert. Der Ablauf läuft in OpenCode.
 Ergebnisse, Arbeitskopien, Snapshots und Pruefnachweise liegen hier; die Veröffentlichung 
 nach aussen ist ein gesonderter, ausdrücklich freizugebender Schritt.
 
@@ -26,6 +26,8 @@ nach aussen ist ein gesonderter, ausdrücklich freizugebender Schritt.
 | `CHANGELOG.md`        | Datei- und Änderungsnachweis (Keep a Changelog)                                                                                 |
 | `COMPACTIONS.md`      | Zustands- und Entscheidungsprotokoll der Arbeitssitzungen                                                                       |
 
+Weitere Ordner: `archive/` enthält überholte, nicht gelöschte Workbook-Fassungen, `tests/` die pytest-Tests der Projektlogik und `.opencode/` das GUI-Kommando `/monthly-benchmark`.
+
 ## Versionierung
 
 Eingebunden sind Konfiguration, Skripte, Policy und Memory, Daten-Snapshots, Arbeitsmappen,
@@ -37,8 +39,9 @@ Werkzeuge:
 
 ```powershell
 python -m ruff check .                                   # Lint (Konfiguration in pyproject.toml)
+python -m pytest -q                                      # Tests dieses Projekts
 python tools\check_manifest_hashes.py                    # Prueft die SHA-256-Tabelle des Manifests
-python tools\check_automation_readiness.py               # Prueft die Betriebsbereitschaft der Automation
+python tools\check_monthly_run_status.py                 # Laufnachweis des aktuellen Monats
 pwsh -NoProfile -File automation\list-models.ps1          # Aktualisiert die lokale Modellinventur (Ausgabe in D:\LLM-Modelle\Llama-GGUF)
 git log --oneline                                        # Aenderungsverlauf
 ```
@@ -71,11 +74,10 @@ bleibt im Projektordner und wird von dort bei Bedarf uebernommen.
 
 ## Automationskonfiguration
 
-| Ort                                                                       | Inhalt                                                                         |
-|---------------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| `~/.codex/automations/monatlicher-preis-und-benchmark-abgleich/`          | aktive Automation (Cron am 1. des Monats, 14:00) und deren Memory              |
-| `~/.codex/automations/monatlicher-preis-und-benchmark-abgleich-watchdog/` | Wächter (Cron am 2. des Monats, 14:00), prüft den Monatslauf und holt ihn nach |
-| `~/.agents/skills/monthly-price-benchmark-workbook/`                      | verbindlicher Skill und `references\policy.md`                                 |
+- `.opencode/commands/monthly-benchmark.md`: Kommando für die OpenCode GUI.
+- `automation/monthly-prompt.md`: einzige Promptquelle für GUI und headless-Lauf.
+- `automation/start_monthly_run.ps1`: headless-Aufruf von `opencode run`; letzte Stelle für Modell und Protokollpfad.
+- `tools/check_monthly_run_status.py`: Laufnachweis aus `review/monthly-runs/` und `automation/memory.md`.
+- `~/.agents/skills/monthly-price-benchmark-workbook/`: verbindlicher Skill und `references/policy.md`.
 
-Beide Automationen laufen im Codex-Projekt dieses Ordners (`project_id` 01a135c2-…); die
-`cwds` zeigen auf diesen Ordner, damit fremde Projektordner nur gelesen werden.
+OpenCode V2 hat keinen eigenen Cron. Die Windows-Aufgabenplanung löst am 1. des Monats um 14:00 Uhr aus; der Auslöser wird vom Nutzer eingerichtet. Die alten Codex-Automationen sind historisch.

@@ -74,3 +74,29 @@
 - `automation/check_monthly_run_status.py`: Statuspruefung fuer den Waechter.
 - `automation/start_codex_app.ps1`: Startskript der Anmeldeaufgabe.
 - `PROJECT_MANIFEST.md`, `CHANGELOG.md`: Dokumentation und Dateinachweis.
+
+=============== Compaction 10.12.2026 / 20:00 ===============
+## Objective
+- **`automatisierter Benchmark-Abgleich` refaktorieren und den monatlichen Lauf in OpenCode verankern.** Nach dem Audit hat der Nutzer Strategie B (direkt OpenCode), das gesonderte Sichten und Committen des Dirty Tree sowie Archivieren statt Löschen gewählt.
+
+## Root Cause
+- Letzte geprüfte Arbeitsmappe war v28 vom 15.10.2026; die Läufe am 01.11. und 01.12.2026 erzeugten keine Ausgabe. Der Statusprüfer meldete `missing` für Dezember, die Windows-Aufgabe `Codex Desktop Autostart (Monatslauf)` ist deaktiviert.
+- Der Refresh existierte nur als langer Prompt; die letzte konkrete Implementierung lag als 107 KB-Backup unter `backups/20261015/`, während `automation/archive/` und die dort beschriebene README nicht existierten.
+- Der Dirty Tree enthielt die nicht committete Hook-Umstellung vom 21.11., neue Datenexporte bis 12.2026 und eine verschleierte Verzeichnisumbenennung `OpenCode_Zen` nach `OpenCode_Go+Zen`.
+- Im Sheet `Benchmarks` war die Dimension bis Zeile 1.048.576 deklariert (11.051 belegte Zellen); 14 Workbook-Fassungen lagen im aktiven Ordner.
+
+## Changes and Verification
+- Drei getrennte Commits für den Dirty Tree: Hooks/Doku/Tool-Konfiguration, Token-Exporte, bytegleiche Umbenennung des Zen-Snapshots. Kein `git add -A`, keine Verwerfung. Zwei `.lnk`-Dateien und ein Review-Artefakt mit echten Pfaden blieben bewusst unversioniert.
+- `automation/refresh_workbook.py` aus der Backup-Fassung wiederhergestellt: CLI statt hart codierter Pfade, neueste datierte Quelle, Schutz gegen Überschreiben, rekursive Offline-Snapshots, `--dry-run` ohne Schreibzugriff. Vier konkrete Pfade in Zellennotizen durch Platzhalter ersetzt. `tests/` mit 18 Tests; `pytest` auf den Projektordner begrenzt, weil die Submodul-Conftest sonst die Sammlung abbricht.
+- OpenCode-Steuerung im Projekt: `/monthly-benchmark`, `automation/monthly-prompt.md`, `automation/start_monthly_run.ps1`, `tools/check_monthly_run_status.py`. Belegt: OpenCode V2 hat keinen Cron; `opencode run` ist der headless-Einstieg.
+- 14 überholte Workbook-Fassungen per `git mv` nach `archive/workbook/`; nichts gelöscht. Der Refresh findet v28 weiterhin automatisch.
+- Verifiziert: Ruff, 18 pytest-Tests, Manifest-Pruefnachweis (29 Artefakte), Statuspruefer (`missing`), `--dry-run` und `--dry-run --offline` ohne Schreibzugriff, PowerShell-Parser des Wrappers. Alle Pre-Commit-Hooks grün. Kein Push.
+
+## Work State
+- **Commits:** `c8b7859`, `e8f2b56`, `927903d`, `f07ebf9`, `35a21b3`, `1e7b2af`.
+- **Offen:** Die Windows-Aufgabenplanung für den 1. des Monats 14:00 ist noch nicht eingerichtet; der Nutzer muss den Auslöser freigeben. Die alten Codex-Automationen und -Skripte bleiben historisch erhalten. Im Submodul `external/benchmarks` gibt es eigene uncommittete Änderungen, die nicht angefasst wurden. Die Arbeitsmappe selbst wurde inhaltlich nicht verändert; die Bereinigung überflüssiger Zeilen bleibt eine gesondert freizugebende Refresh-Änderung.
+
+## Relevant Files
+- `automation/refresh_workbook.py`, `tests/`: reproduzierbarer Refresh und Regressionstests.
+- `.opencode/commands/monthly-benchmark.md`, `automation/monthly-prompt.md`, `automation/start_monthly_run.ps1`, `tools/check_monthly_run_status.py`: OpenCode-Ablauf.
+- `archive/workbook/README.md`, `CHANGELOG.md`, `AGENTS.md`, `README.md`: Nachweis und Dokumentation.

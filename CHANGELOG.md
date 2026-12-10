@@ -4,6 +4,16 @@ Alle nennenswerten Änderungen des Projekts werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## 10.12.2026 – Refaktorierung: monatlicher Lauf in OpenCode
+
+- **audit:** Bestand und Betrieb geprüft. Letzte geprüfte Arbeitsmappe war v28 vom 15.10.2026; die Läufe am 01.11. und 01.12.2026 erzeugten keine Ausgabe. Der Wächter fand keinen Thread im Dezember, die Codex-Anmeldeaufgabe ist deaktiviert. Der Refresh war nur als langer Prompt implementiert, nicht als reproduzierbares Skript.
+- **hooks:** Gemeinsame Hook-Vorlage mit `.local`-Adaptern übernommen; `.editorconfig` und Ruff-Konfiguration ergänzt (`c8b7859`).
+- **data:** Token-Exporte um die 30m-Cache-Spalte ergänzt und aktualisiert; Zen-Pricing-Snapshot unverändert nach `data/OpenCode_Go+Zen/` umbenannt (`e8f2b56`, `927903d`).
+- **refresh:** `automation/refresh_workbook.py` aus der letzten vollständigen Fassung wiederhergestellt. CLI statt hart codierter Pfade, Schutz gegen Überschreiben der Quelle, Offline-Snapshots auch in Unterordnern, trockener Lauf ohne Schreibzugriff. Konkrete Laufwerkpfade in Zellennotizen durch Platzhalter ersetzt. `tests/` mit 18 reinen und Dateisystem-Tests (`f07ebf9`).
+- **automation:** Ablauf in das Projekt geholt: `/monthly-benchmark` für die GUI, `automation/monthly-prompt.md` als einzige Promptquelle, `automation/start_monthly_run.ps1` für den headless-Aufruf und `tools/check_monthly_run_status.py` ohne Codex-Datenbank. OpenCode V2 hat keinen Cron; die Windows-Aufgabenplanung bleibt der externe Auslöser (`35a21b3`).
+- **archive:** 14 überholte Workbook-Fassungen per `git mv` nach `archive/workbook/` übernommen, nichts gelöscht. Aktiv bleiben v28 als Quelle, die im Manifest nachgewiesene Sicherung und der Chart-Beleg (`1e7b2af`).
+- **docs:** `AGENTS.md` und `README.md` auf OpenCode, Archiv und die neuen Prüfbefehle umgestellt. Die alten Codex-Dateien bleiben historisch erhalten.
+
 ## 21.11.2026 – Gemeinsame Hooks mit projektlokalen Gates
 
 - **hooks:** `.githooks/pre-push` und `.githooks/commit-msg` sind jetzt byte-identische Kopien der Vorlage `~/.agents/references/githooks/`; `.githooks/commit-msg` kommt neu hinzu und bringt die gemeinsame Nachrichten- und Identitätsprüfung mit. `.githooks/pre-push` prüft zusätzlich Secrets und Domains und ruft danach ein optionales `.githooks/pre-push.local` mit den Ref-Update-Zeilen aus stdin auf.
