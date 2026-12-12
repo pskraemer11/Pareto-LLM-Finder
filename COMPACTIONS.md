@@ -100,3 +100,32 @@
 - `automation/refresh_workbook.py`, `tests/`: reproduzierbarer Refresh und Regressionstests.
 - `.opencode/commands/monthly-benchmark.md`, `automation/monthly-prompt.md`, `automation/start_monthly_run.ps1`, `tools/check_monthly_run_status.py`: OpenCode-Ablauf.
 - `archive/workbook/README.md`, `CHANGELOG.md`, `AGENTS.md`, `README.md`: Nachweis und Dokumentation.
+
+=============== Compaction 10.12.2026 / 20:44 ================
+## Objective
+- **Current:** Abschluss der Refaktorierung und Vorbereitung eines Probelaufs von `/monthly-benchmark`.
+- **Completed:** `CHANGELOG.md` um die fehlenden aktuellen Aenderungen ergaenzt, die Markdown-Tabelle auf konsistente Spaltenbreite geprueft. Die unabhaengige Abschlusspruefung durch `tester` liegt vor.
+
+## Important Details
+- **Decisions:** Kein Push, kein Eingriff in die Windows-Aufgabenplanung, keine Aenderung am Submodul. Fuenf neue OpenRouter-Exporte in der Arbeitskopie bleiben unversioniert und sind nur im Changelog vermerkt.
+- **Finding:** Der Monatslauf Dezember ist weiterhin `missing`, weil der externe Ausloeser fehlt. Das ist kein Defekt des Refresh-Skripts.
+- **Architecture:** OpenCode V2 hat keinen Cron; `opencode run` ist der headless-Einstieg. Die Promptquelle liegt nur in `automation/monthly-prompt.md`; das GUI-Kommando verweist darauf.
+
+## Work State
+### Completed
+- Acht Commits (`c8b7859` bis `293f3d4`); Ruff, 18 pytest-Tests, Manifest 29/29, Dry-Run und Offline-Dry-Run ohne Schreibzugriff, Statuspruefer. Alles durch `tester` bestaetigt.
+### Active
+- Changelog und Compactions werden in dieser Sitzung ergaenzt.
+### Blocked
+- Windows-Aufgabe am 1. des Monats 14:00 und Deaktivierung der alten Codex-Automationen brauchen Nutzerfreigabe.
+
+## Next Move
+1. Probelauf von `/monthly-benchmark` im mit dem Nutzer abgestimmten Umfang; danach Statuspruefer erneut ausfuehren.
+
+## Relevant Files
+- `CHANGELOG.md`: Abschlusstabelle mit allen aktuellen Aenderungen.
+- `COMPACTIONS.md`: dieser Block.
+- `automation/monthly-prompt.md`, `.opencode/commands/monthly-benchmark.md`: Ziel des Probelaufs.
+
+## Important Context
+- Keine Geheimnisse und keine echten Nutzerpfade in den Records. Kein Push.

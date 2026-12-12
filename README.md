@@ -6,8 +6,9 @@ ausschliesslich hier.
 
 ## Zweck
 
-Einmal pro Monat wird der Preis- und Benchmark-Vergleich zwischen OpenCode Zen, OpenRouter
-und dem lokalen LM-Studio-Bestand aktualisiert. Der Ablauf läuft in OpenCode.
+Einmal pro Monat wird der Preis- und Benchmark-Vergleich der OpenRouter-Modelle mit dem
+Artificial-Analysis-Intelligence-Index und dem lokalen LM-Studio-Bestand aktualisiert.
+Der Ablauf läuft in OpenCode.
 Ergebnisse, Arbeitskopien, Snapshots und Pruefnachweise liegen hier; die Veröffentlichung 
 nach aussen ist ein gesonderter, ausdrücklich freizugebender Schritt.
 
@@ -78,6 +79,6 @@ bleibt im Projektordner und wird von dort bei Bedarf uebernommen.
 - `automation/monthly-prompt.md`: einzige Promptquelle für GUI und headless-Lauf.
 - `automation/start_monthly_run.ps1`: headless-Aufruf von `opencode run`; letzte Stelle für Modell und Protokollpfad.
 - `tools/check_monthly_run_status.py`: Laufnachweis aus `review/monthly-runs/` und `automation/memory.md`.
-- `~/.agents/skills/monthly-price-benchmark-workbook/`: verbindlicher Skill und `references/policy.md`.
+- `skills/monthly-price-benchmark-workbook/`: verbindlicher Skill und `references/policy.md`, jetzt projektlokal.
 
 OpenCode V2 hat keinen eigenen Cron. Die Windows-Aufgabenplanung löst am 1. des Monats um 14:00 Uhr aus; der Auslöser wird vom Nutzer eingerichtet. Die alten Codex-Automationen sind historisch.
