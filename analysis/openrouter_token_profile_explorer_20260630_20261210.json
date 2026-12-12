@@ -1,0 +1,239 @@
+{
+  "analysis_version": "explorer-requests-1",
+  "grain": "explorer_requests",
+  "input": "explorer_total_costs_2026-06-30_2026-12-10.csv",
+  "inputs": [
+    "explorer_tokens_prompt_2026-06-30_2026-12-10.csv",
+    "explorer_cached_tokens_2026-06-30_2026-12-10.csv",
+    "explorer_tokens_completion_2026-06-30_2026-12-10.csv",
+    "explorer_reasoning_tokens_2026-06-30_2026-12-10.csv",
+    "explorer_total_costs_2026-06-30_2026-12-10.csv"
+  ],
+  "generated_at": "2026-12-11T15:14:49.072912+01:00",
+  "row_count": 70,
+  "date_range": {
+    "min": "2026-07-01",
+    "max": "2026-12-01"
+  },
+  "totals": {
+    "prompt": 5524442747,
+    "cached": 5283287597,
+    "completion": 18516222,
+    "reasoning": 9630765,
+    "input_uncached": 241155150,
+    "cost_usd": 116.154197
+  },
+  "data_quality": {
+    "keys_per_file": {
+      "prompt": 69,
+      "cached": 69,
+      "completion": 69,
+      "reasoning": 69,
+      "cost": 70
+    },
+    "missing_keys": {
+      "prompt": 1,
+      "cached": 1,
+      "completion": 1,
+      "reasoning": 1,
+      "cost": 0
+    },
+    "parse_failures": 0,
+    "parse_failures_by_file": {
+      "prompt": 0,
+      "cached": 0,
+      "completion": 0,
+      "reasoning": 0,
+      "cost": 0
+    },
+    "negative_uncached_keys": 0,
+    "months": 6,
+    "month_values": [
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "models": 46,
+    "model_values": [
+      "Apodex 1.1 Mini",
+      "Claude Haiku 5.5",
+      "Claude Opus 5.5",
+      "Claude Sonnet 5.5",
+      "DeepSeek V4 Flash 0423",
+      "DeepSeek V4 Flash 0731",
+      "DeepSeek V4.1 Flash",
+      "DeepSeek V4.1 Flash 1017",
+      "Dots3-Note Preview",
+      "GLM 5.2",
+      "GLM 5.3",
+      "GLM 5.3 Flash",
+      "GPT-5.6 Luna",
+      "GPT-5.6 Terra",
+      "GPT-6 Luna",
+      "GPT-6 Luna Pro",
+      "GPT-6.1 Sol",
+      "GPT-6.1 Terra",
+      "GPT-6.2 Sol",
+      "Gemini 3.1 Pro Preview",
+      "Gemini 3.5 Flash Lite",
+      "Gemini 3.7 Flash",
+      "Gemini 3.8 Flash",
+      "Gemma 3 12B",
+      "Inkling 2 Small",
+      "Kimi K3",
+      "Kimi K3.1 Pro",
+      "Ling 3.0 Flash",
+      "Ling 3.0 Flash Fin",
+      "Ling 3.1 Flash",
+      "Ling 3.2 Flash",
+      "MAI-Image-2.7 Flash",
+      "MiMo-V2.6-Flash",
+      "MiMo-V2.6-Pro",
+      "MiniMax M3.1 Flash",
+      "Muse Ember",
+      "Muse Ember 1.1",
+      "Muse Spark 1.3",
+      "Nex-N2.6",
+      "North Mini Code",
+      "Pareto",
+      "Qwen3 235B A22B Instruct 2507",
+      "Qwen3.8 Flash",
+      "R1 0528",
+      "Sonar",
+      "Voxtral Small 24B 2507 STT"
+    ],
+    "requests_rows": 70,
+    "requests_matched": 46,
+    "requests_unmatched": 24,
+    "requests_matched_sum": 37399,
+    "requests_unmatched_sum": 2251,
+    "requests_total_sum": 39650,
+    "explorer_keys_without_requests": 24,
+    "token_coverage": 0.9847905763806443,
+    "token_coverage_basis": "prompt tokens of matched keys / prompt tokens of all explorer keys",
+    "request_coverage": 0.9432282471626734,
+    "requests_catalog": "openrouter-models-snapshot-20261211.json",
+    "requests_variant_mapping": "API-Variante free -> Explorer-Variante 'free' (bei Katalog-ID mit ':free'-Suffix bevorzugt), API-Variante standard -> 'standard'. Fehlt der primaere Variantenschluessel fuer Monat/Modell, wird ersatzweise die andere Explorer-Variante (standard/free) versucht; primaere Treffer haben Vorrang. Der Explorer-Bestand fuehrt ueberwiegend 'standard', daher kann freie API-Last auf 'standard'-Schluessel fallen."
+  },
+  "total_file_consistency": null,
+  "weighted_cost_profile": {
+    "weight_basis": "request_count (request share): task_share ist der Anteil der Kohorte an den zugeordneten OpenRouter-Requests aus der Analytics-API (Join Monat x Modell x Variante ueber den OpenRouter-Katalog, Fallback Normalisierung). Nur Explorer-Schluessel mit zugeordneten Requests (request_count > 0) gehen in die Kohorten ein.",
+    "formula": "weighted_cost = request_share_without_cache * actual_cost_without_cache_per_request + request_share_with_cache * actual_cost_with_cache_per_request (Preisformel je Aufgabe mit denselben Request-Anteilen und den average_tokens_per_task)",
+    "price_formula_template_usd_per_task": "(uncached_input * input_price_usd_per_million + cache * cache_price_usd_per_million + output * output_price_usd_per_million) / 1_000_000",
+    "standard_task_uncached_tokens": {
+      "without_cache": 1031.143820224719,
+      "with_cache": 6014.637116415002,
+      "source": "derived from joined explorer requests"
+    },
+    "profiles": {
+      "without_cache": {
+        "name": "without_cache",
+        "rows": 445,
+        "task_share": 0.011898713869354795,
+        "sums": {
+          "prompt": 458859,
+          "input_uncached": 458859,
+          "cache": 0,
+          "output": 6065,
+          "reasoning": 3008,
+          "cost_usd": 0.14262
+        },
+        "cache_per_uncached_input": 0.0,
+        "output_per_uncached_input": 0.013217567923915626,
+        "average_tokens_per_task": {
+          "input_uncached": 1031.143820224719,
+          "cache": 0.0,
+          "output": 13.629213483146067
+        },
+        "actual_cost": {
+          "cost_total_rows": 445,
+          "cost_total_sum_usd": 0.14262,
+          "cost_total_average_usd_per_row": 0.0003204943820224719,
+          "cache_cost_adjustment_sum_usd": null,
+          "cost_share_of_observed_total": 0.0014922446594863423
+        }
+      },
+      "with_cache": {
+        "name": "with_cache",
+        "rows": 36954,
+        "task_share": 0.9881012861306452,
+        "sums": {
+          "prompt": 5439960298,
+          "input_uncached": 222264900,
+          "cache": 5217695398,
+          "output": 18052700,
+          "reasoning": 9503853,
+          "cost_usd": 95.43152
+        },
+        "cache_per_uncached_input": 23.4751208940323,
+        "output_per_uncached_input": 0.08122155140105343,
+        "average_tokens_per_task": {
+          "input_uncached": 6014.637116415002,
+          "cache": 141194.33344157602,
+          "output": 488.5181577095849
+        },
+        "actual_cost": {
+          "cost_total_rows": 36954,
+          "cost_total_sum_usd": 95.43152,
+          "cost_total_average_usd_per_row": 0.0025824408724360016,
+          "cache_cost_adjustment_sum_usd": null,
+          "cost_share_of_observed_total": 0.9985077553405137
+        }
+      }
+    },
+    "weighted_average_tokens_per_task": {
+      "input_uncached": 5955.339955613786,
+      "cache": 139514.30246798042,
+      "output": 482.8675900425145
+    },
+    "actual_cost_reconciliation": {
+      "observed_total_cost_usd": 116.154197,
+      "observed_average_cost_usd_per_task": 0.00255552661835878,
+      "observed_average_cost_usd_per_aggregate_row": 1.6593456714285715,
+      "reconstructed_average_from_two_profiles_usd": 0.0025555266183587793,
+      "reconstruction_residual_usd": -4.336808689942018e-19,
+      "reconstructed_average_token_share_weighted_usd": 0.0025555266183587793,
+      "reconstruction_residual_token_share_weighted_usd": -4.336808689942018e-19,
+      "reconstruction_weighting": "Hauptrekonstruktion mit Request-Anteilen (Kohorten-Requests / zugeordnete Requests gesamt) auf die mittleren Kosten je Request der gematchten Schluessel; der token-share-gewichtete Wert ist hier identisch, weil task_share der Request-Anteil ist.",
+      "cache_adjustment_is_not_a_positive_cache_price": true,
+      "interpretation": "observed_total_cost_usd bleibt die Gesamtkostensumme aller Explorer-Aggregatschluessel. observed_average_cost_usd_per_task ist im Request-Modus die Summe der Kosten der gematchten Schluessel geteilt durch die zugeordneten Requests (matched_total_cost_usd / matched_total_requests) und damit ein echter Wert je Request; die Rekonstruktion mit Request-Anteilen bildet ihn exakt nach. Der Explorer liefert keine Cache-Kostensplitung; cache_cost_adjustment_sum_usd bleibt null und ist kein positiver Cachepreis.",
+      "matched_total_cost_usd": 95.57414,
+      "matched_total_requests": 37399,
+      "request_coverage": 0.9432282471626734,
+      "token_coverage": 0.9847905763806443
+    },
+    "interpretation": "Zwei-Profile-Gewichtung mit echten Request-Zahlen: Kohorten werden auf Aggregatschluessel-Ebene (cached == 0 gegenueber cached > 0 je Monat/Modell/Variante) gebildet, aber nur ueber Schluessel mit zugeordneten Requests. rows/task_share sind Request-Zahlen bzw. Request-Anteile; average_tokens_per_task sind die tatsaechlichen Durchschnitte je Request der gematchten Aggregate."
+  },
+  "billing_reconciliation": {
+    "observed_cost_field": "total_usage",
+    "observed_log_cost_total_usd": 116.154197,
+    "provided_account_consumption_usd": 116.0,
+    "difference_log_minus_account_usd": 0.15419699999999636,
+    "absolute_difference_usd": 0.15419699999999636,
+    "tolerance_usd": 1.0,
+    "status": "match_within_1usd_of_user_reported_total",
+    "log_start_date": "2026-07-01",
+    "log_end_date": "2026-12-01",
+    "export_period_start": "2026-06-30",
+    "export_period_end": "2026-12-10",
+    "interpretation": "Der Explorer-Export (`explorer_total_costs_2026-06-30_2026-12-10.csv`) nennt den Zeitraum 2026-06-30 bis 2026-12-10. Die Zeilen sind Monats-Buckets (date__month, jeweils Monatserster); log_start_date/log_end_date sind daher die Bucket-Anfaenge 2026-07-01 bis 2026-12-01, keine tagesgenauen Grenzen. Die beobachtete Log-Summe wird mit dem vom Nutzer angegebenen Kontenverbrauch verglichen; Toleranz 1 USD."
+  },
+  "interpretation": {
+    "basis": "Outer Join der fuenf Metriken (prompt, cached, completion, reasoning, cost) auf (Monat, Modell, Variante) mit 0 fuer fehlende Werte; Duplikate werden aufsummiert, Fusszeilen mit ungueltigem Monat oder leerem Modell entfallen.",
+    "uncached_definition": "uncached = prompt - cached je Schluessel, bei negativem Wert auf 0 geklemmt.",
+    "cohort_definition": "without_cache: cached == 0; with_cache: cached > 0. Einstufung auf Aggregat-Schluessel-Ebene (Monat x Modell x Variante), nicht je Request. Im Request-Modus zaehlen nur Schluessel mit zugeordneten Requests (request_count > 0).",
+    "task_share_deviation": "task_share ist der echte Anteil an den zugeordneten Requests aus der Analytics-API (request_coverage in data_quality beachten).",
+    "standard_task_size": "derived from joined explorer requests: tatsaechliche Durchschnitte je Request der gematchten Aggregate.",
+    "cache_cost": "Der Explorer enthaelt keine Cache-Kostensplitung; cache_cost_adjustment_sum_usd ist null (kein positiver Cachepreis).",
+    "total_file": "Keine --total-Datei bereitgestellt.",
+    "method_limits": [
+      "Join-Coverage < 100 %: unvermatchte API-Requests und Explorer-Schluessel ohne Requests fehlen in den Kohorten (siehe data_quality).",
+      "Kohorten-Einstufung (cached == 0 gegen cached > 0) bleibt auf Aggregatebene, nicht je Request.",
+      "Variantenzuordnung: API-Variante free -> Explorer-Variante 'free' (bei Katalog-ID mit ':free'-Suffix bevorzugt), API-Variante standard -> 'standard'. Fehlt der primaere Variantenschluessel fuer Monat/Modell, wird ersatzweise die andere Explorer-Variante (standard/free) versucht; primaere Treffer haben Vorrang. Der Explorer-Bestand fuehrt ueberwiegend 'standard', daher kann freie API-Last auf 'standard'-Schluessel fallen.",
+      "Keine Cache-Kostenaufspaltung im Explorer."
+    ]
+  }
+}
