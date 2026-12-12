@@ -11,9 +11,9 @@ Führe den monatlichen Abgleich im kanonischen Projektordner aus. Alle Pfade sin
 
 ## Ausführung
 
-5. Führe den Refresh aus: `python automation/refresh_workbook.py --run-date <JJJJ-MM-TT>`. Er erzeugt eine neue datierte Arbeitsmappe und ein bytegleiches Backup. Bei fehlenden Live-Quellen `--offline` verwenden und die verwendeten Snapshots im Bericht nennen.
+5. Führe den Refresh aus: `python automation/refresh_workbook.py --run-date <JJJJ-MM-TT>`. Er erzeugt eine neue datierte Arbeitsmappe und ein bytegleiches Backup. Bei fehlenden Live-Quellen `--offline` verwenden und die verwendeten Snapshots im Bericht nennen. Der Kostenprofil-Report ist `analysis/openrouter_token_profile_explorer_20260630_20261210.json`; bei neuen Explorer-CSVs zuerst `python analysis/openrouter_explorer_profile.py` ausführen (Hilfe: `--help`).
 6. Ergebnisse und Belege gehören nach `review/`, Snapshots nach `data/`. Bestehende datierte Fassungen bleiben erhalten.
-7. Prüfe die erzeugte Mappe: Reopen, Blattnamen, Zelltypen, Formeln, Formel-Fehlertoken, ZIP-Integrität und die beiden nativen Diagramme. Eine Sichtprüfung in LibreOffice ist Teil des Nachweises; ist sie nicht möglich, Grund und Status `qa_pending` nennen.
+7. Prüfe die erzeugte Mappe: Reopen, Blattnamen, Zelltypen, Formeln, Formel-Fehlertoken, ZIP-Integrität und das native Diagramm. Eine Sichtprüfung in LibreOffice ist Teil des Nachweises; ist sie nicht möglich, Grund und Status `qa_pending` nennen.
 
 ## Abschluss
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monthly Price & Benchmark Workbook"
+  short_description: "Refresh and QA the monthly model price and benchmark workbook"
+  default_prompt: "Use $monthly-price-benchmark-workbook to review or refresh the monthly model price and benchmark workbook against the project Pflichtenheft."
