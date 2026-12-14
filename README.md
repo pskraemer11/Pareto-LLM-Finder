@@ -14,20 +14,20 @@ nach aussen ist ein gesonderter, ausdrücklich freizugebender Schritt.
 
 ## Struktur
 
-| Pfad                  | Inhalt                                                                                                                          |
-|-----------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| `automation/`         | Automationsauftrag (`automation.toml`), Policy (`memory.md`), Betriebshilfen und das Archiv der Einmal-Artefakte vom 13.10.2026 |
-| `analysis/`           | reproduzierbare Auswertung des OpenRouter-Activity-Logs (`openrouter_token_profile.py`)                                         |
-| `data/`               | nicht geheime Snapshots (Artificial Analysis), OpenRouter-Exporte, Verknuepfungen auf das lokale Modellinventar                 |
-| `docs/`               | Pflichtenheft, LM-Studio-Anleitung, Abrechnungsreferenz                                                                         |
-| `review/`             | Pruef- und QA-Berichte sowie die zugehoerigen Renderbelege                                                                      |
-| `workbook/`           | Arbeitskopien, Backups und datierte Fassungen der Arbeitsmappe                                                                  |
-| `backups/`            | Sicherungen vor Aenderungen an der Arbeitsmappe                                                                                 |
-| `PROJECT_MANIFEST.md` | Zweck, Struktur, SHA-256-Pruefnachweis, Projektstatus                                                                           |
-| `CHANGELOG.md`        | Datei- und Änderungsnachweis (Keep a Changelog)                                                                                 |
-| `COMPACTIONS.md`      | Zustands- und Entscheidungsprotokoll der Arbeitssitzungen                                                                       |
+| Pfad                  | Inhalt                                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `automation/`         | Automationsauftrag (`automation.toml`), Policy (`memory.md`), Betriebshilfen; `automation/archive/` enthält die historischen Codex-Skripte |
+| `analysis/`           | reproduzierbare Auswertungen: `openrouter_token_profile.py` (Activity-Log) und `openrouter_explorer_profile.py` (Explorer-CSVs)            |
+| `data/`               | nicht geheime Snapshots (Artificial Analysis), OpenRouter-Exporte, Verknuepfungen auf das lokale Modellinventar                            |
+| `docs/`               | Pflichtenheft, LM-Studio-Anleitung, Abrechnungsreferenz                                                                                    |
+| `review/`             | Pruef- und QA-Berichte sowie die zugehoerigen Renderbelege                                                                                 |
+| `workbook/`           | Arbeitskopien, Backups und datierte Fassungen der Arbeitsmappe                                                                             |
+| `backups/`            | Sicherungen vor Aenderungen an der Arbeitsmappe                                                                                            |
+| `PROJECT_MANIFEST.md` | Zweck, Struktur, SHA-256-Pruefnachweis, Projektstatus                                                                                      |
+| `CHANGELOG.md`        | Datei- und Änderungsnachweis (Keep a Changelog)                                                                                            |
+| `COMPACTIONS.md`      | Zustands- und Entscheidungsprotokoll der Arbeitssitzungen                                                                                  |
 
-Weitere Ordner: `archive/` enthält überholte, nicht gelöschte Workbook-Fassungen, `tests/` die pytest-Tests der Projektlogik und `.opencode/` das GUI-Kommando `/monthly-benchmark`.
+Weitere Ordner: `archive/` enthält überholte, nicht gelöschte Workbook-Fassungen, `automation/archive/` die historischen Codex-Skripte, `tests/` die pytest-Tests der Projektlogik und `.opencode/` das GUI-Kommando `/monthly-benchmark`.
 
 ## Versionierung
 
@@ -81,4 +81,10 @@ bleibt im Projektordner und wird von dort bei Bedarf uebernommen.
 - `tools/check_monthly_run_status.py`: Laufnachweis aus `review/monthly-runs/` und `automation/memory.md`.
 - `skills/monthly-price-benchmark-workbook/`: verbindlicher Skill und `references/policy.md`, jetzt projektlokal.
 
-OpenCode V2 hat keinen eigenen Cron. Die Windows-Aufgabenplanung löst am 1. des Monats um 14:00 Uhr aus; der Auslöser wird vom Nutzer eingerichtet. Die alten Codex-Automationen sind historisch.
+OpenCode V2 hat keinen eigenen Cron. Die Windows-Aufgabe „Monatlicher Benchmark-Abgleich (OpenCode)“ löst am 1. des Monats um 14:00 Uhr aus; `automation/register_monthly_task.ps1` richtet sie ein und entfernt sie mit `-Remove`. Der erste Lauf ist für den 01.01.2027 vorgesehen; bis dahin gab es keinen planmäßigen Lauf. Die alten Codex-Automationen sind historisch.
+
+## Links
+Dokumentation API-Schnittstelle Artificial Analysis, Free Account:
+https://artificialanalysis.ai/data-api/docs/reference#getLanguageModelsFree
+
+Alternativ zum API-Zugang siehe installiertes MCP-Tool von AA in Claude, Codex und OpenCode.

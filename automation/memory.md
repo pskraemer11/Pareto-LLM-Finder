@@ -573,3 +573,20 @@ die tatsächlich gelieferte Gesamtzahl, eindeutige Modell-IDs sowie konsistente 
 - Entscheidung 2026-11-03 (Nutzer, fortgeschrieben): Es bleibt bei datierten Dateinamen - bessere Nachvollziehbarkeit und Nachprüfbarkeit;
    das gilt jetzt für die Arbeitskopien im Projektordner (`workbook\..._aktualisiert_<JJJJMMTT>_v<N>.xlsx`), denn eine Veröffentlichung nach außen entfällt.
    Die Konfiguration führt entsprechend `output_scope` und `output_rule` statt eines Publikationsziels.
+
+## Workbook-Refresh 2026-12-10
+
+- Ziel `workbook\Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_20261210_v2.xlsx` (667.766 Byte) mit bytegleichem Backup `.backup_20261210.xlsx`; gelaufen mit der damals gültigen Fassung von `automation\refresh_workbook.py`, also noch vor der Umstellung auf Artificial Analysis als alleinige Benchmarkquelle.
+- Status `PARTIAL_SUCCESS`: Die externen Quellen und die Vergleichstabelle wurden aktualisiert, der lokale LM-Studio-Bereich blieb mangels Inventur/API unverändert.
+- Datenquellen des Laufs: Artificial Analysis 789 Datensätze aus 4 Seiten, Indexversion 5, Abruf 2026-12-10T20:30Z; OpenRouter-Katalog mit dem Filter `category=programming&max_price=1&zdr=true` (13 Modelle, 12 davon mit numerischen Preisen); OpenCode-Zen-Preistabelle mit 110 Zeilen; Kostenprofil aus dem älteren Export `openrouter_activity_since_ 2nd_June_2026-10-13.csv` (988 Zeilen, `cost_total` 12,781912 USD) samt Billing-Referenz 12,78 USD.
+- Die Arbeitsmappe führte noch das Blatt `OpenRouter Modelle` und die Quelle `opencode-zen`; LM Studio blieb `not updated`.
+- Kein Wrapper-Protokoll: Der Lauf wurde nicht über `automation\start_monthly_run.ps1` gestartet.
+
+## Workbook-Refresh 2026-12-11 (Nachhollauf ohne Wrapper-Protokoll)
+
+- Ziel `workbook\Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_20261211_v2.xlsx`; Quelle war die Vorfassung `_aktualisiert_20261210_v2.xlsx`, das bytegleiche Backup liegt als `.backup_20261211.xlsx` daneben.
+- Status `PARTIAL_SUCCESS`: Artificial Analysis, OpenRouter und das Kostenprofil wurden aktualisiert, der lokale LM-Studio-Bereich blieb unverändert.
+- Erster Lauf der umgestellten Pipeline (`automation\refresh_workbook.py`, am 12.12.2026 als `bf5a72d` versioniert): Artificial Analysis ist alleinige Benchmarkquelle, OpenRouter liefert nur Modell-IDs, Short-Context-Auswahl und Preise; das Blatt `OpenRouter Modelle` entfällt.
+- Datenquellen des Laufs: Artificial Analysis 792 Datensätze aus 4 Seiten, Indexversion 5, Abruf 2026-12-11T09:39:22Z; OpenRouter 180 Katalogmodelle, davon 180 Short-Context-Modelle mit numerischen Preisen, Abruf 2026-12-11T09:39:23Z; Kostenprofil aus `explorer_total_costs_2026-06-30_2026-12-10.csv` (70 Zeilen, `cost_total` 116,154197 USD) gegen die Nutzerangabe 116,00 USD. LM Studio `not updated`, weil Inventurpfade und lokale API im Lauf nicht verfügbar waren.
+- Der Lauf ging direkt über `automation\refresh_workbook.py` und nicht über `automation\start_monthly_run.ps1`; deshalb existiert keine Statusdatei unter `review\monthly-runs\`. `tools\check_monthly_run_status.py` meldete den Monat 12/2026 bis zu diesem Eintrag als `missing` und belegt den Nachweis jetzt über diesen Memory-Eintrag (`evidence: memory`).
+- Nachtrag 13.12.2026: Der Nutzer hat die Arbeitsmappe in LibreOffice geöffnet und gespeichert; die Datei wuchs dadurch von 678.138 auf 692.524 Byte. Das ist keine Änderung der Refresh-Pipeline.

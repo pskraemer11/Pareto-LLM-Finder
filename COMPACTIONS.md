@@ -129,3 +129,42 @@
 
 ## Important Context
 - Keine Geheimnisse und keine echten Nutzerpfade in den Records. Kein Push.
+
+=============== Compaction 14.12.2026 / 17:39 ===============
+## Objective
+- **Current:** Betriebsprüfung des Repos nach dem 11./12.12.-Umbau; die vom Nutzer benannten Befunde beheben.
+- **Completed:** Manifest-Prüfer tolerant, Monatsstatus 12/2026 belegt, Same-Day-Schutz im Refresh, Review-Bericht 11.12., historische Codex-Skripte archiviert, Doku nachgezogen.
+
+## Important Details
+- **Decisions:** Legacy-Dateien liegen unter `automation/archive/` (nicht `backups/`) mit erklärendem README; `set_openrouter_management_key.ps1` bleibt aktiv. Ein explizit vorhandenes `--output` wird abgelehnt (fail-closed); ein explizit vorhandenes `--backup` bleibt ohne Überschreiben toleriert. Der Statusprüfer nennt die Belegart im Feld `evidence` (`run_record`/`memory`/`none`) statt neuer Verdiktnamen.
+- **Finding:** Die XLSX-Differenz 678.138 → 692.524 Byte stammt aus dem LibreOffice-Öffnen/Speichern des Nutzers am 13.12.2026, nicht aus der Pipeline. Der Review-Bericht notiert außerdem, dass `Kostenprofil OpenRouter!I10` (116,154197) nicht die Summe von `I8`+`I9` (95,57414) ist; das Blatt führt `I10` als Log-Gesamtsumme, fachlich nicht nachgerechnet.
+- **Architecture:** Aktiver Statusprüfer ist harness-neutral (`tools/check_monthly_run_status.py`); die Codex-Datenbankfassung liegt archiviert. Der Monatslauf startet extern über die Windows-Aufgabe und `automation/start_monthly_run.ps1`.
+
+## Work State
+### Completed
+- `tools/check_manifest_hashes.py` toleriert beliebige Leerzeichen in Tabellenzellen und erhält die Polsterung bei `--update`; neu `tests/test_manifest_hashes.py` (3 Tests).
+- `tools/check_monthly_run_status.py` mit `evidence`-Feld; `automation/memory.md` dokumentiert die Läufe 10.12. und 11.12.2026 (Status `PARTIAL_SUCCESS`, Datenquellen, Nachtrag LibreOffice); Prüfer meldet `completed` mit `evidence: memory`.
+- `automation/refresh_workbook.py`: `_next_free_path` nummeriert Zielmappe und Backup am selben Tag weiter; Dry-Run belegt `_v3` und `backup_…_v2` ohne Schreibzugriff.
+- Drei Codex-Dateien nach `automation/archive/` verschoben, `ROOT` auf `parents[2]` angepasst, README dort.
+- `review/workbook_refresh_20261211.md` erstellt (Struktur-QA, 1.758 Formeln, 0 gespeicherte Fehler, Diagramm-Caches, LibreOffice-Render; SHA-256 vor/nach identisch `5314F02E…`).
+- `README.md`, `PROJECT_MANIFEST.md`, `CHANGELOG.md`, `PLANUNG.md` nachgezogen; Manifest-Prüfnachweis 26/26.
+### Active
+- Commit-Vorschlag liegt beim Nutzer; kein Commit, kein Push.
+### Blocked
+- (keine)
+
+## Next Move
+1. Freigabe des Nutzers für die Commit-Gruppen abwarten: Werkzeuge+Tests, Archivierung, Doku/Policy, Daten/Workbook.
+2. Ersten planmäßigen Lauf am 01.01.2027 beobachten; danach entsteht die erste Datei unter `review/monthly-runs/`.
+
+## Relevant Files
+- `tools/check_manifest_hashes.py`, `tools/check_monthly_run_status.py`, `automation/refresh_workbook.py`
+- `tests/test_manifest_hashes.py`, `tests/test_monthly_run_status.py`, `tests/test_refresh_workbook.py`
+- `automation/archive/` (drei Skripte + README), `automation/memory.md`
+- `review/workbook_refresh_20261211.md`, `PROJECT_MANIFEST.md`
+
+## Important Context
+- Branch `main`, HEAD `8abacbd`, kein Remote. Der Submodul-Zeiger `external/benchmarks` zeigt `m` und bleibt unberührt.
+- Unversioniert außerhalb des Auftrags: 12 neue `data/OpenAI_Codex/*.csv`, `.lnk`-Umzug `OpenCode_Zen` → `OpenCode_Go+Zen` (byte-identisch), `workbook/Pareto AA Index vs task costs 20261213.png`, `backups/Turnus überprüfen.md` (Codex-Chatprotokoll).
+- `automation/monthly-prompt.md` Schritt 10 verlangt einen Commit der Artefakte; das steht im Spannungsverhältnis zur globalen Regel „Commit nur auf Anweisung“. Offen, nicht geändert.
+- Prüfstand: Ruff grün, 68 pytest-Tests grün, Manifest 26/26, Statusprüfer `completed` (evidence: memory).

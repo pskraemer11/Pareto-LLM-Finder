@@ -4,6 +4,16 @@ Alle nennenswerten Änderungen des Projekts werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## Betriebsprüfung, Same-Day-Schutz und Archiv (14.12.2026)
+
+- **manifest:** `tools/check_manifest_hashes.py` erkennt Tabellenzellen unabhängig von der Leerzeichen-Polsterung. Vorher passte nur genau ein Leerzeichen je Zelle; im Arbeitsbaum wurden deshalb nur 2 von 25 Einträgen geprüft. `--update` schreibt die vorhandene Polsterung unverändert zurück. Neu: `tests/test_manifest_hashes.py` (gepolstert, ungepolstert, Hash-Abweichung, fehlende Datei, `--update`).
+- **status:** `tools/check_monthly_run_status.py` gibt zusätzlich `evidence` aus (`run_record`, `memory` oder `none`) und begründet `missing` ausdrücklich. Anlass: Für 12/2026 meldete der Prüfer `missing`, obwohl am 10.12. und 11.12.2026 gelaufen wurde - beide Läufe gingen direkt über `automation/refresh_workbook.py` und hinterließen keine Statusdatei. `automation/memory.md` dokumentiert beide Läufe jetzt (Datenquellen, Zähler, Nachtrag der LibreOffice-Speicherung vom 13.12.); der Prüfer meldet `completed` mit `evidence: memory`. Neu: drei Tests in `tests/test_monthly_run_status.py`.
+- **refresh:** Same-Day-Überschreibschutz. `automation/refresh_workbook.py` wählt für Zielmappe und Backup die nächste freie Version (`_v2` → `_v3` → …) und lehnt ein ausdrücklich angegebenes, bereits vorhandenes `--output` ab. Belegt mit `--dry-run --run-date 2026-12-11`: Ziel `…_aktualisiert_20261211_v3.xlsx`, Backup `…backup_20261211_v2.xlsx`, keine Schreibzugriffe. Neu: `_next_free_path` mit zwei Tests.
+- **archiv:** `automation/check_monthly_run_status.py` (Codex-Datenbankfassung), `automation/start_codex_app.ps1` und `tools/check_automation_readiness.py` sind nach `automation/archive/` verschoben; `automation/archive/README.md` nennt Herkunft, Ersatz und Grenzen. Im verschobenen Prüfskript zeigt `ROOT` auf `parents[2]`; der aktive Statusprüfer bleibt `tools/check_monthly_run_status.py`.
+- **review:** `review/workbook_refresh_20261211.md` zieht den fehlenden Bericht zum Lauf vom 11.12.2026 nach (Struktur-QA, Formelzählung, Diagramm-Caches, LibreOffice-Render).
+- **doku:** `README.md` (Struktur, Aufgabenplanung, erster Lauf 01.01.2027), `PROJECT_MANIFEST.md` (Archivpfade, Hashes, Statusabschnitt 14.12.) und `PLANUNG.md` (Abschnitt 9) nachgezogen. Die im Arbeitsbaum von einem Tabellen-Formatter zergliederten Manifest-Tabellen (LM-Studio-Daemon, Inventarskript, Gitsubmodul) sind auf den Stand von `8abacbd` zurückgeführt; inhaltlich bleiben nur die neuen Angaben.
+- **qa:** Ruff grün, 68 pytest-Tests grün, Manifest-Prüfnachweis vollständig, Statusprüfer `completed`. Kein Commit, kein Push.
+
 ## Matching-Verbesserungen und Preisdeckel 2 USD (11.12.2026)
 
 - **review:** Abgegrenzter Review nur zu Matching AA↔OpenRouter und Pareto (keine Repo-weiten Änderungen). Befund: Von 130 Nicht-Treffern entfallen 113 auf den damaligen `max_price=1`-Deckel (kein Kandidat im Katalog), 17 auf Identitätsschlüssel; Zählweise geklärt (28 distinct OR-IDs vs. 46 Zeilen mit beiden Werten). Pareto-Logik an beiden Stellen korrekt und konsistent; Submodul-Übernahme ausdrücklich verworfen (naive Übernahme verlöre 25 Bestandstreffer und erzeugte Fehlmatches).
