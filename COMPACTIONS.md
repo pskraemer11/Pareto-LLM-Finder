@@ -207,3 +207,41 @@
 - Die Hauptsitzung kann keine Bilder empfangen („No endpoints found that support image input“ beim Modell-Routing); die visuelle Prüfung lief daher über einen Subagenten mit Bild-Input. Strukturelle Belege (Diagramm-XML, Hilfszellen, Caches) lagen unabhängig vor.
 - `staging/render_20261214.ps1` ist ein gitignored Einmal-Helfer für den LibreOffice-Render (Guard verlangt literal Pfade und `Start-Process`; das Skript prüft am Ende fälschlich die alte `_v2`-PDF-Bezeichnung, die Konvertierung selbst lief korrekt nach `_v3`).
 - Prüfstand: Ruff grün, 71 pytest-Tests grün, compileall ok, Manifest 26/26, Statusprüfer `completed` (evidence: memory), `git diff --check` sauber.
+
+=============== Compaction 14.12.2026 / 21:17 ===============
+## Objective
+- **Current:** Nutzermeldung zur X-Achsensteuerung (`E4`) im Blatt `AA Intelligence vs OR Kosten` aufklären und den Blatt-Hinweis verbessern.
+- **Completed:** Empirische Diagnose per Subagent (Dateiwege A–E und UNO-Live-Edit), Hinweistexte geschärft, Arbeitsmappe `_v4` offline neu erzeugt, `.gitignore` um `staging/` ergänzt.
+
+## Important Details
+- **Decisions:** Die MAX-Untergrenze bleibt (Nutzerentscheid): `P104 =MAX($E$4,MAX($V$6:$V$11))` hält die Achse mindestens bis zum größten bezahlten Pareto-X, damit die Pareto-Linie immer vollständig sichtbar bleibt. Kein Logik-Umbau, keine Änderung am Achsenmechanismus.
+- **Finding:** Die Steuerung funktioniert im Live-Edit vollständig (UNO: `E4` = 100 gesetzt → `P104` sofort 100 ohne `calculateAll()`, Achse bis `$120,00`). Zwei Fallstricke erklären die Meldung: (1) `E3` ist Teil der Verbindung `A3:M3` und keine Steuerzelle — alle Formeln zeigen auf `$E$4`; (2) Werte ≤ 30,69 ändern die Skala nicht (Untergrenze), sie filtern nur die Hauptserie. Zusätzlich belegt: Auf dem Ladeweg mit stale `P104`-Cache folgt die Achse dem alten Cache, nicht einem per Datei-Edit geänderten `E4`.
+- **Architecture:** Unverändert: `_axis_bounds`-Hilfsserie (P/Q) mit automatischer Achse ohne feste Min/Max; Steuerzellen gelb in Zeile 4.
+
+## Work State
+### Completed
+- Diagnose durch `coder`-Subagenten: Fälle A (E4=10), B (100), C (5) mit Cache-Neuberechnung, Zusatzproben D/E (stale Caches), UNO-Live-Edit (Fall F). Originaldatei dabei unverändert (Hash gleich).
+- Hinweistexte in `automation/refresh_workbook.py` geschärft: K4 nennt Zeile 4 (gelb) und die Untergrenze; Untertitel A3 mit `E4 (Zeile 4)`; Diagramm-Fußnote mit dynamischem Wert aus `pareto_records` (aktuell 30,69, Fallback ohne Pareto-Punkte). Keine Testanpassung nötig.
+- Offline-Refresh: `…_aktualisiert_20261214_v4.xlsx` (681.811 Byte), Backup `.backup_20261214_v3.xlsx`; gleiche Snapshots wie `_v3` (unverändert), `E4` weiterhin 10, 6× `JA` + 1× `JA (Free)`.
+- `.gitignore`: `staging/` ergänzt (Arbeitsbereichskonvention; Testkopien erschienen sonst als untracked).
+- Doku: `automation/memory.md` (Nachtrag Achsensteuerung), `CHANGELOG.md` (`achse`-Bullet), `PLANUNG.md` Abschnitt 9, `PROJECT_MANIFEST.md`.
+### Active
+- Commit-Vorschlag liegt beim Nutzer; kein Commit, kein Push.
+### Blocked
+- (keine)
+
+## Next Move
+1. Freigabe für die Commit-Gruppen abwarten: `.gitignore`, Code (Hinweistexte), Daten (`_v4` + Backup), Doku.
+2. `_v2`/`_v3`-Zwischenfassungen des 14.12. bleiben vorerst unversionierte bzw. versionierte Historie; Archivierung nur auf Anweisung.
+
+## Relevant Files
+- `automation/refresh_workbook.py`: Hinweistexte K4/A3/Fußnote (Zeilen um 920, 960, 1117).
+- `workbook/…_aktualisiert_20261214_v4.xlsx`, `.backup_20261214_v3.xlsx`.
+- `.gitignore`, `automation/memory.md`, `CHANGELOG.md`, `PLANUNG.md`, `PROJECT_MANIFEST.md`, `COMPACTIONS.md`.
+- Testartefakte (gitignored): `staging/e4test/`, `review/render_e4test/`.
+
+## Important Context
+- Branch `main`, HEAD `ee5570a`, kein Remote; Submodul `external/benchmarks` (`m`) unberührt.
+- `staging/` war in diesem Repo nicht gitignoriert (anders als die Arbeitsbereichskonvention vermuten lässt) — jetzt eingetragen.
+- Die Hauptsitzung kann keine Bilder empfangen; Diagnose lief über Subagenten mit Text-/Bild-Input (UNO-Test ohne GUI).
+- Prüfstand: Ruff grün, 71 pytest-Tests grün, Manifest 26/26, `git diff --check` sauber.
