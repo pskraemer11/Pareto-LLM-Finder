@@ -4,6 +4,14 @@ Alle nennenswerten Änderungen des Projekts werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## Pareto in zwei Gruppen: bezahlte Grenze und Free-Sieger (14.12.2026)
+
+- **refresh:** Zwei Pareto-Gruppen in `automation/refresh_workbook.py`. Bisher bildete das beste Free-Modell (Task-Kosten 0) einen Grenzpunkt und drängte bezahlte Modelle aus der Grenze (nur 3 Punkte). Jetzt wird die Pareto-Grenze (`JA`, grün) nur aus kostenpflichtigen Modellen gebaut (Prompt- oder Output-Preis > 0 USD); Free-Modelle (beide Preise 0 USD) konkurrieren nur unter sich, und es gewinnt das Free-Modell mit der höchsten Intelligence (`JA (Free)`, hellblau; `is_free_price`, `best_free_candidate`). Grund: Free-Modelle wechseln bei OpenRouter oft schneller als im Monatsturnus.
+- **chart:** Das beste Free-Modell erscheint im Diagramm als eigener oranger Ein-Punkt (ohne Linienstück); die gepunktete Linie verbindet nur die bezahlten Grenzpunkte. Hilfsspalten und Cache-Builder wurden so erweitert, dass der Free-Punkt hinter den Linienpunkten steht und beide unabhängig von der Achsensteuerung E4 gezeichnet werden. Der Free-Marker ist größer als die Hauptserien-Marker, weil Calc die Hauptserie über die Beschriftungsserie zeichnet (Sichtprüfung vom 14.12.: sonst nur ein dünner oranger Rand um den blauen Punkt).
+- **lauf:** Neuer Refresh vom 14.12.2026 (`…_aktualisiert_20261214_v3.xlsx`, 681.555 Byte, Backup der Vorfassung als `.backup_20261214_v2.xlsx`; die `_v2` desselben Tages aus dem ersten Lauf mit kleinerem Free-Marker wurde vom Same-Day-Schutz nicht überschrieben): AA 800 Datensätze, OpenRouter 182 Modelle, Vergleichstabelle 329 Zeilen, Diagramm 97 Zeilen. Ergebnis: 6 bezahlte Pareto-Punkte und Free-Sieger Muse Ember 1.1 (Max) mit Intelligence 41 bei Kosten 0.
+- **tests:** Neue Tests zur Free-Erkennung, zur unbeeinflussten Bezahlten-Frontier und zur deterministischen Free-Auswahl; 71 pytest-Tests grün.
+- **doku:** `automation/memory.md` (Abschnitt zum Lauf 14.12. mit Beschluss und Zahlen), `PLANUNG.md` Abschnitt 9 und `PROJECT_MANIFEST.md` nachgezogen. LibreOffice-Render unter `review/render_20261214/` (gitignored).
+
 ## Betriebsprüfung, Same-Day-Schutz und Archiv (14.12.2026)
 
 - **manifest:** `tools/check_manifest_hashes.py` erkennt Tabellenzellen unabhängig von der Leerzeichen-Polsterung. Vorher passte nur genau ein Leerzeichen je Zelle; im Arbeitsbaum wurden deshalb nur 2 von 25 Einträgen geprüft. `--update` schreibt die vorhandene Polsterung unverändert zurück. Neu: `tests/test_manifest_hashes.py` (gepolstert, ungepolstert, Hash-Abweichung, fehlende Datei, `--update`).

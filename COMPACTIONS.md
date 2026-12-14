@@ -168,3 +168,42 @@
 - Unversioniert außerhalb des Auftrags: 12 neue `data/OpenAI_Codex/*.csv`, `.lnk`-Umzug `OpenCode_Zen` → `OpenCode_Go+Zen` (byte-identisch), `workbook/Pareto AA Index vs task costs 20261213.png`, `backups/Turnus überprüfen.md` (Codex-Chatprotokoll).
 - `automation/monthly-prompt.md` Schritt 10 verlangt einen Commit der Artefakte; das steht im Spannungsverhältnis zur globalen Regel „Commit nur auf Anweisung“. Offen, nicht geändert.
 - Prüfstand: Ruff grün, 68 pytest-Tests grün, Manifest 26/26, Statusprüfer `completed` (evidence: memory).
+
+=============== Compaction 14.12.2026 / 20:24 ===============
+## Objective
+- **Current:** Pareto-Auswertung in zwei Gruppen umbauen (Nutzerentscheid vom 14.12.2026) und die geänderte Arbeitsmappe erzeugen.
+- **Completed:** Code-Umbau in `automation/refresh_workbook.py`, neuer Refresh-Lauf, visuelle Prüfung per Subagent (inklusive Farbkorrektur), Doku nachgezogen.
+
+## Important Details
+- **Decisions:** Free-Modelle (Prompt- und Output-Preis beide exakt 0 USD, `is_free_price`) bilden eine eigene Pareto-Gruppe; nur das Free-Modell mit der höchsten Intelligence gewinnt (`best_free_candidate`, erster bei Gleichstand), markiert als `JA (Free)` in hellblau und als oranger Einzelpunkt im Diagramm. Die bezahlte Pareto-Grenze (`JA`, grün) wird nur aus Modellen mit Prompt- oder Output-Preis > 0 gebildet. Begründung des Nutzers: Free-Modelle sind bei OpenRouter volatil und wechseln oft schneller als im Monatsturnus; das starke Free-Modell Muse Ember 1.1 (Intelligence 41) hatte die Grenze bei Kosten 0 auf 3 Punkte reduziert (formal korrekt, aber unerwünscht).
+- **Finding:** Calc zeichnet die XY-Hauptserie über die einpunktigen Beschriftungsserien. Ein gleich großer oranger Free-Marker erschien im PDF daher nur als blauer Punkt mit dünnem orangen Rand; erst Größe 9 erzeugt einen dicken orangen Ring um den kleinen blauen Kern (visuell per Subagent bestätigt). Die Markierungsgröße ist deshalb bewusst größer als die der Hauptserie.
+- **Architecture:** Unverändert: AA liefert Intelligence, OpenRouter Identität und Preise; die Free-Erkennung nutzt dieselben Preise wie `price_values` (kein `:free`-Namensmuster). Leere Gruppen sind zulässig (kein Free-Modell oder keine bezahlte Frontier → keine Linie bzw. kein Free-Punkt).
+
+## Work State
+### Completed
+- `is_free_price` und `best_free_candidate` neben `pareto_frontier`; Kandidatentrennung in `rebuild_comparison_sheet` und `rebuild_aa_intelligence_cost_chart`; Linienserie nur über bezahlte Punkte, separate beschriftete Ein-Punkt-Serie des Free-Siegers; Statistik um `pareto_free_rows`/`pareto_free_points`; Fußnoten und `qa`-Ausgabe angepasst.
+- Tests: 3 neue Tests (Free-Erkennung, Bezahlten-Frontier unbeeinflusst vom Free-Sieger, deterministische Auswahl inkl. Leerfall); bestehende Erwartung an die Chart-Statistik angepasst. 71 Tests grün.
+- Refresh-Lauf 14.12.2026: `…_aktualisiert_20261214_v3.xlsx` (681.555 Byte), AA 800 Datensätze, OpenRouter 182 Modelle, 329 Tabellenzeilen, 97 Diagrammzeilen; Ergebnis 6 bezahlte Pareto-Punkte und Free-Sieger Muse Ember 1.1 (Max) mit Intelligence 41. Die `_v2` desselben Tages (erster Lauf, Free-Marker Größe 6) blieb durch den Same-Day-Schutz erhalten und ist eine überholte Zwischenfassung.
+- Visuelle Prüfung durch `coder`-Subagent an den PNGs der Fassung `_v3`: Linie nur über bezahlten Punkten, kein Segment zum Free-Punkt, alle sechs Beschriftungen vorhanden, `JA (Free)`-Zeile hellblau lesbar; nach der Vergrößerung des Free-Markers auch die Farbgebung bestanden. Render-Artefakte unter `review/render_20261214/` (gitignored).
+- Doku: `automation/memory.md` (Abschnitt 2026-12-14), `CHANGELOG.md`, `PLANUNG.md` Abschnitt 9, `PROJECT_MANIFEST.md` (Stand 20:19, Hashes aktualisiert).
+### Active
+- Commit-Vorschlag liegt beim Nutzer; kein Commit, kein Push.
+### Blocked
+- (keine)
+
+## Next Move
+1. Freigabe für die Commit-Gruppen abwarten: Werkzeuge, Daten/Workbook, Doku.
+2. Entscheiden, ob die Zwischenfassung `_20261214_v2.xlsx` samt `.backup_20261214.xlsx` unversioniert bleibt oder nach `archive/` wandert.
+3. Ersten planmäßigen Lauf am 01.01.2027 über die Windows-Aufgabe beobachten.
+
+## Relevant Files
+- `automation/refresh_workbook.py`: `is_free_price`, `best_free_candidate`, beide Pareto-Builder, Chart-Serien.
+- `tests/test_refresh_workbook.py`: neue Gruppentests.
+- `workbook/…_aktualisiert_20261214_v3.xlsx` und `.backup_20261214_v2.xlsx`; Snapshots `data/*20261214.json`.
+- `automation/memory.md`, `CHANGELOG.md`, `PLANUNG.md`, `PROJECT_MANIFEST.md`, `COMPACTIONS.md`.
+
+## Important Context
+- Branch `main`, HEAD `115f578`, kein Remote; Submodul `external/benchmarks` (`m`) unberührt.
+- Die Hauptsitzung kann keine Bilder empfangen („No endpoints found that support image input“ beim Modell-Routing); die visuelle Prüfung lief daher über einen Subagenten mit Bild-Input. Strukturelle Belege (Diagramm-XML, Hilfszellen, Caches) lagen unabhängig vor.
+- `staging/render_20261214.ps1` ist ein gitignored Einmal-Helfer für den LibreOffice-Render (Guard verlangt literal Pfade und `Start-Process`; das Skript prüft am Ende fälschlich die alte `_v2`-PDF-Bezeichnung, die Konvertierung selbst lief korrekt nach `_v3`).
+- Prüfstand: Ruff grün, 71 pytest-Tests grün, compileall ok, Manifest 26/26, Statusprüfer `completed` (evidence: memory), `git diff --check` sauber.
