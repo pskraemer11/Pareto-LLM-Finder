@@ -1662,6 +1662,27 @@ def _default_source_workbook(root: Path, compact: str | None = None) -> Path:
     return max(candidates, key=lambda item: (item[0], item[1], item[2].name))[2]
 
 
+_VERSION_SUFFIX_RE = re.compile(r"^(?P<stem>.*?)(?:_v(?P<version>\d+))?$")
+
+
+def _next_free_path(path: Path) -> Path:
+    """First free name: the path itself, otherwise the next free _v<n> variant.
+
+    A repeated run on the same day must never overwrite the earlier workbook:
+    the dated default name carries a _v<n> suffix and is incremented instead.
+    """
+    if not path.exists():
+        return path
+    match = _VERSION_SUFFIX_RE.match(path.stem)
+    stem = match.group("stem") if match else path.stem
+    version = int(match.group("version")) if match and match.group("version") else 1
+    while True:
+        version += 1
+        candidate = path.with_name(f"{stem}_v{version}{path.suffix}")
+        if not candidate.exists():
+            return candidate
+
+
 def resolve_paths(
     root: Path,
     workbook: Path | None,
@@ -1679,12 +1700,16 @@ def resolve_paths(
     output_path = (
         Path(output).expanduser()
         if output is not None
-        else root / "workbook" / f"Preisvergleich OpenCode Go+Zen, Marktpl\u00e4tze_aktualisiert_{compact}_v2.xlsx"
+        else _next_free_path(
+            root / "workbook" / f"Preisvergleich OpenCode Go+Zen, Marktpl\u00e4tze_aktualisiert_{compact}_v2.xlsx"
+        )
     )
     backup_path = (
         Path(backup).expanduser()
         if backup is not None
-        else root / "workbook" / f"Preisvergleich OpenCode Go+Zen, Marktpl\u00e4tze.backup_{compact}.xlsx"
+        else _next_free_path(
+            root / "workbook" / f"Preisvergleich OpenCode Go+Zen, Marktpl\u00e4tze.backup_{compact}.xlsx"
+        )
     )
     data_dir_path = Path(data_dir).expanduser() if data_dir is not None else root / "data"
     report_path = (
@@ -1696,6 +1721,8 @@ def resolve_paths(
     for label, candidate in (("--output", output_path), ("--backup", backup_path)):
         if candidate.resolve() == workbook_resolved:
             raise ValueError(f"{label} must not overwrite the source workbook")
+    if output is not None and output_path.exists():
+        raise ValueError(f"{output_path.name} already exists; pass a new --output instead of overwriting it")
     return {
         "root": root,
         "workbook": workbook_path,
@@ -1733,7 +1760,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Refresh the monthly price/benchmark workbook.")
     parser.add_argument("--root", type=Path, default=default_root, help="Repository root.")
     parser.add_argument("--workbook", type=Path, default=None, help="Source workbook (never overwritten).")
-    parser.add_argument("--output", type=Path, default=None, help="New dated target workbook to create.")
+    parser.add_argument(
+        "--output", type=Path, default=None, help="New dated target workbook to create (must not exist)."
+    )
     parser.add_argument(
         "--backup", type=Path, default=None, help="Optional byte-identical backup copy of the source workbook."
     )

@@ -9,6 +9,7 @@ Der Vergleich nutzt die Pfade aus der Artefakt-Tabelle des Manifests. Absolute P
 (aktive Automationsdateien der Codex-App) werden gegen das Dateisystem geprueft, relative
 Pfade gegen den Projektordner.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -19,7 +20,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "PROJECT_MANIFEST.md"
-ROW_RE = re.compile(r"^\| `(?P<rel>[^`]+)` \| `(?P<hash>[0-9A-F]{64})` \|$", re.M)
+ROW_RE = re.compile(
+    r"^\|(?P<pre>[ \t]*)`(?P<rel>[^`]+)`(?P<gap1>[ \t]*)\|"
+    r"(?P<gap2>[ \t]*)`(?P<hash>[0-9A-F]{64})`(?P<post>[ \t]*)\|$",
+    re.M,
+)
 
 
 def sha256(path: Path) -> str:
@@ -65,12 +70,17 @@ def main() -> int:
             problems.append((rel, "HASH-ABWEICHUNG"))
 
     if args.update:
+
         def replace(match: re.Match[str]) -> str:
             rel = match.group("rel")
             path = resolve(rel)
             if not path.exists():
                 return match.group(0)
-            return f"| `{rel}` | `{sha256(path)}` |"
+            # Polsterung der Zelle beibehalten, damit --update die Tabelle nicht umformatiert.
+            return (
+                f"|{match.group('pre')}`{rel}`{match.group('gap1')}|"
+                f"{match.group('gap2')}`{sha256(path)}`{match.group('post')}|"
+            )
 
         updated = ROW_RE.sub(replace, text)
         MANIFEST.write_text(updated, encoding="utf-8", newline="\n")

@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "automation"))
 from refresh_workbook import (
     _default_source_workbook,
     _find_latest_snapshot,
+    _next_free_path,
     _resolve_report_input,
     build_aa_or_matches,
     compatible_effort,
@@ -175,6 +176,36 @@ def test_resolve_paths_uses_dated_source_and_refuses_overwrite(tmp_path: Path) -
     assert resolved["output"] != source
     with pytest.raises(ValueError):
         resolve_paths(tmp_path, source, source, None, None, None, "2026-12-01")
+
+
+def test_next_free_path_keeps_free_name_and_increments_versions(tmp_path: Path) -> None:
+    free = tmp_path / "Preisvergleich_aktualisiert_20261211_v2.xlsx"
+    assert _next_free_path(free) == free
+    free.touch()
+    assert _next_free_path(free).name == "Preisvergleich_aktualisiert_20261211_v3.xlsx"
+    (tmp_path / "Preisvergleich_aktualisiert_20261211_v3.xlsx").touch()
+    assert _next_free_path(free).name == "Preisvergleich_aktualisiert_20261211_v4.xlsx"
+    backup = tmp_path / "Preisvergleich.backup_20261211.xlsx"
+    backup.touch()
+    assert _next_free_path(backup).name == "Preisvergleich.backup_20261211_v2.xlsx"
+
+
+def test_resolve_paths_numbers_a_second_run_on_the_same_day(tmp_path: Path) -> None:
+    workbook_dir = tmp_path / "workbook"
+    workbook_dir.mkdir()
+    source = workbook_dir / "Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_20261015_v28.xlsx"
+    source.touch()
+    first = resolve_paths(tmp_path, None, None, None, None, None, "2026-12-11")
+    assert first["output"].name.endswith("_aktualisiert_20261211_v2.xlsx")
+    first["output"].touch()
+    first["backup"].touch()
+    second = resolve_paths(tmp_path, None, None, None, None, None, "2026-12-11")
+    assert second["output"].name.endswith("_aktualisiert_20261211_v3.xlsx")
+    assert second["backup"].name.endswith(".backup_20261211_v2.xlsx")
+    assert second["workbook"] == source
+    explicit = first["output"]
+    with pytest.raises(ValueError):
+        resolve_paths(tmp_path, None, explicit, None, None, None, "2026-12-11")
 
 
 def test_or_models_url_has_no_category_or_zdr_filter() -> None:

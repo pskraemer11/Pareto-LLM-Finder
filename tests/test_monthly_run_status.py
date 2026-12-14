@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import datetime as dt
+import json
 import sys
 from pathlib import Path
 
@@ -36,3 +38,41 @@ def test_broken_record_is_skipped(tmp_path: Path, monkeypatch: object) -> None:
     (run_dir / "2026-12-01.json").write_text("{kein json", encoding="utf-8")
     monkeypatch.setattr(status, "RUN_DIR", run_dir)  # type: ignore[attr-defined]
     assert status.read_records("2026-12") == []
+
+
+def _fixed_month(monkeypatch: object) -> None:
+    monkeypatch.setattr(status, "local_now", lambda: dt.datetime(2026, 12, 14, 9, 0).astimezone())  # type: ignore[attr-defined]
+
+
+def _run_main(tmp_path: Path, monkeypatch: object, capsys: object) -> dict[str, object]:
+    run_dir = tmp_path / "monthly-runs"
+    monkeypatch.setattr(status, "RUN_DIR", run_dir)  # type: ignore[attr-defined]
+    monkeypatch.setattr(status, "MEMORY_FILE", tmp_path / "memory.md")  # type: ignore[attr-defined]
+    _fixed_month(monkeypatch)
+    assert status.main() == 0
+    return json.loads(capsys.readouterr().out)  # type: ignore[attr-defined]
+
+
+def test_main_reports_missing_without_any_evidence(tmp_path: Path, monkeypatch: object, capsys: object) -> None:
+    result = _run_main(tmp_path, monkeypatch, capsys)
+    assert result["expected_month"] == "2026-12"
+    assert result["verdict"] == "missing"
+    assert result["evidence"] == "none"
+
+
+def test_main_uses_a_memory_run_entry_as_evidence(tmp_path: Path, monkeypatch: object, capsys: object) -> None:
+    (tmp_path / "memory.md").write_text("## Workbook-Refresh 2026-12-11\n", encoding="utf-8")
+    result = _run_main(tmp_path, monkeypatch, capsys)
+    assert result["verdict"] == "completed"
+    assert result["evidence"] == "memory"
+
+
+def test_main_prefers_the_run_record(tmp_path: Path, monkeypatch: object, capsys: object) -> None:
+    run_dir = tmp_path / "monthly-runs"
+    run_dir.mkdir()
+    (run_dir / "2026-12-01.json").write_text(
+        '{"status": "completed", "started_at": "2026-12-01T12:00:00+00:00"}', encoding="utf-8"
+    )
+    result = _run_main(tmp_path, monkeypatch, capsys)
+    assert result["verdict"] == "completed"
+    assert result["evidence"] == "run_record"

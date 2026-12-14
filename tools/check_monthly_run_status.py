@@ -64,12 +64,17 @@ def main() -> int:
         "expected_run_at": expected.isoformat(timespec="seconds"),
         "expected_month": month,
         "memory": memory_info(month),
+        "evidence": "none",
         "verdict": "missing",
-        "reason": "Keine Laufdatei im aktuellen Kalendermonat gefunden.",
+        "reason": (
+            "Keine Laufdatei und kein Memory-Laufeintrag im aktuellen Kalendermonat; "
+            "der planmaessige Lauf ist nicht nachgewiesen."
+        ),
     }
     records = read_records(month)
     result["run_records"] = len(records)
     if records:
+        result["evidence"] = "run_record"
         newest = records[-1]
         result["record"] = newest
         status = str(newest.get("status", ""))
@@ -94,6 +99,7 @@ def main() -> int:
             result["verdict"] = "unknown"
             result["reason"] = "Laufdatei ohne Status und ohne Zeitstempel."
     elif result["memory"]["has_entry_for_month"]:
+        result["evidence"] = "memory"
         result["verdict"] = "completed"
         result["reason"] = "Kein Laufprotokoll, aber ein Memory-Laufeintrag im aktuellen Monat."
     print(json.dumps(result, ensure_ascii=False, indent=2))
