@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Betriebsbereitschaft der Monatsautomation pruefen (read-only).
+"""Betriebsbereitschaft der Monatsautomation pruefen (read-only, archiviert).
+
+Historische Fassung aus der Codex-Zeit; seit 14.12.2026 in `automation/archive/`.
+Sie prueft die damalige Automation in `~/.codex/automations/` und die Anmeldeaufgabe
+der Codex-App, nicht den aktiven OpenCode-Ablauf. Der Projektwurzelpfad ist an den
+neuen Ablageort angepasst, damit die Datei nur noch gelesen und notfalls nachvollzogen
+werden kann.
 
 Prueft Konfiguration, Zielprojekt, Modell, Submodul, Skill, Memory, Manifest-Pruefnachweis
 und die Anmeldeaufgabe. Mit --online werden zusaetzlich die beiden Quell-Endpunkte geprueft.
 
 Aufruf:
-    python tools\\check_automation_readiness.py
-    python tools\\check_automation_readiness.py --online
+    python automation\\archive\\check_automation_readiness.py
+    python automation\\archive\\check_automation_readiness.py --online
 """
+
 from __future__ import annotations
 
 import argparse
@@ -21,7 +28,7 @@ import tomllib
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 CODEX_HOME = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
 AUTOMATION_ID = "monatlicher-preis-und-benchmark-abgleich"
 WATCHDOG_ID = f"{AUTOMATION_ID}-watchdog"
@@ -43,7 +50,9 @@ def toml(path: Path) -> dict:
 
 
 def git(*args: str, cwd: Path | None = None) -> str:
-    out = subprocess.run(["git", *args], cwd=str(cwd or ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out = subprocess.run(
+        ["git", *args], cwd=str(cwd or ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
     return out.stdout.strip()
 
 
@@ -53,8 +62,10 @@ def main() -> int:
     args = parser.parse_args()
 
     # 1) Automationskonfiguration
-    for label, folder, want_rrule in (("Haupt", AUTOMATION_ID, "BYMONTHDAY=1;BYHOUR=14"),
-                                      ("Wächter", WATCHDOG_ID, "BYMONTHDAY=2;BYHOUR=14")):
+    for label, folder, want_rrule in (
+        ("Haupt", AUTOMATION_ID, "BYMONTHDAY=1;BYHOUR=14"),
+        ("Wächter", WATCHDOG_ID, "BYMONTHDAY=2;BYHOUR=14"),
+    ):
         path = CODEX_HOME / "automations" / folder / "automation.toml"
         if not check(f"{label}: automation.toml vorhanden", path.exists(), str(path)):
             continue
@@ -121,29 +132,52 @@ def main() -> int:
             if path.exists():
                 if hashlib.sha256(path.read_bytes()).hexdigest().upper() != expected:
                     drifted.append(rel)
-        check("Manifest-Pruefnachweis", not missing and not drifted, f"fehlend={len(missing)} abweichend={len(drifted)}")
+        check(
+            "Manifest-Pruefnachweis", not missing and not drifted, f"fehlend={len(missing)} abweichend={len(drifted)}"
+        )
 
     # 7) Anmeldeaufgabe
-    task = subprocess.run(["schtasks", "/Query", "/TN", "Codex Desktop Autostart (Monatslauf)"], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    check("Anmeldeaufgabe vorhanden", task.returncode == 0, task.stdout.strip().splitlines()[0] if task.stdout.strip() else "")
+    task = subprocess.run(
+        ["schtasks", "/Query", "/TN", "Codex Desktop Autostart (Monatslauf)"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    check(
+        "Anmeldeaufgabe vorhanden",
+        task.returncode == 0,
+        task.stdout.strip().splitlines()[0] if task.stdout.strip() else "",
+    )
 
     # 8) optional: Endpunkte
     if args.online:
         try:
             import winreg
+
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
                 aa_key = winreg.QueryValueEx(k, "ARTIFICIAL_ANALYSIS_API_KEY")[0]
                 or_key = winreg.QueryValueEx(k, "OPENROUTER_API_KEY")[0]
-            req = urllib.request.Request("https://artificialanalysis.ai/api/v2/language/models/free?page=1",
-                                         headers={"Accept": "application/json", "x-api-key": aa_key})
+            req = urllib.request.Request(
+                "https://artificialanalysis.ai/api/v2/language/models/free?page=1",
+                headers={"Accept": "application/json", "x-api-key": aa_key},
+            )
             with urllib.request.urlopen(req, timeout=45) as r:
                 payload = json.load(r)
-            check("AA-Free-API erreichbar", r.status == 200, f"HTTP {r.status}, {len(payload.get('data') or [])} Modelle")
-            req2 = urllib.request.Request("https://openrouter.ai/api/v1/benchmarks?source=artificial-analysis&task_type=intelligence",
-                                          headers={"Accept": "application/json", "Authorization": f"Bearer {or_key}"})
+            check(
+                "AA-Free-API erreichbar", r.status == 200, f"HTTP {r.status}, {len(payload.get('data') or [])} Modelle"
+            )
+            req2 = urllib.request.Request(
+                "https://openrouter.ai/api/v1/benchmarks?source=artificial-analysis&task_type=intelligence",
+                headers={"Accept": "application/json", "Authorization": f"Bearer {or_key}"},
+            )
             with urllib.request.urlopen(req2, timeout=45) as r2:
                 payload2 = json.load(r2)
-            check("OpenRouter-Benchmark-API erreichbar", r2.status == 200, f"HTTP {r2.status}, model_count={(payload2.get('meta') or {}).get('model_count')}")
+            check(
+                "OpenRouter-Benchmark-API erreichbar",
+                r2.status == 200,
+                f"HTTP {r2.status}, model_count={(payload2.get('meta') or {}).get('model_count')}",
+            )
         except Exception as exc:
             check("Online-Pruefung", False, f"{type(exc).__name__}: {exc}")
 
