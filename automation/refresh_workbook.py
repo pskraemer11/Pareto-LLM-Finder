@@ -194,6 +194,31 @@ def pareto_frontier(
     return frontier
 
 
+def is_free_price(prompt: object, completion: object) -> bool:
+    """Free model: prompt and completion prices are both exactly 0 USD.
+
+    This mirrors the criterion in price_values(): explicitly free models omit
+    cache fields, and all their prices are 0 USD.
+    """
+
+    def zero(value: object) -> bool:
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and float(value) == 0.0
+
+    return zero(prompt) and zero(completion)
+
+
+def best_free_candidate(
+    candidates: list[tuple[float, float, str, Any]],
+) -> tuple[float, float, str, Any] | None:
+    """Winner of the free group: highest intelligence; first one on ties.
+
+    Free models share the same task cost (0), so the frontier within the free
+    group degenerates to this single model. max() returns the first maximal
+    element, which keeps the choice deterministic.
+    """
+    return max(candidates, key=lambda item: item[1], default=None)
+
+
 def is_long_context(model: dict[str, Any]) -> bool:
     text = " ".join(str(model.get(key) or "").lower() for key in ("id", "canonical_slug", "name"))
     return any(marker in text for marker in LONG_CONTEXT_MARKERS)
@@ -650,7 +675,7 @@ def rebuild_comparison_v2(
         ws,
         f"Stand: {RUN_DATE} – OpenRouter-Modelle mit Artificial-Analysis-Intelligence-Index",
         "Eine Tabelle: AA Intelligence Score plus OpenRouter Input-, Cache-, Output- und Task-Kosten. AA-Zeilen ohne exakten OpenRouter-Preis bleiben mit leeren Kosten sichtbar; OpenCode Zen und OpenAI direkt sind nicht enthalten.",
-        "Modellidentität = normalisierter Basisname/Version/Annex plus Reasoning-Effort. Nur die kürzeste verfügbare OpenRouter-Kontextvariante wird angezeigt. Pareto-Zeilen (JA in Spalte J) sind grün hervorgehoben.",
+        "Modellidentität = normalisierter Basisname/Version/Annex plus Reasoning-Effort. Nur die kürzeste verfügbare OpenRouter-Kontextvariante wird angezeigt. Pareto-Zeilen der kostenpflichtigen Gruppe (JA in Spalte J) sind grün hervorgehoben; das beste Free-Modell traegt 'JA (Free)' und ist blau hervorgehoben.",
         len(headers),
     )
     apply_header(ws, 4, headers)
@@ -713,6 +738,7 @@ def rebuild_comparison_v2(
     )
 
     pareto_candidates: list[tuple[float, float, str, int]] = []
+    free_candidates: list[tuple[float, float, str, int]] = []
     for row_number, item in enumerate(model_rows, 5):
         aa = item["aa"]
         or_model = item["or_model"]
@@ -728,14 +754,19 @@ def rebuild_comparison_v2(
         or_task_for_format = weighted_task_cost(or_prices[0], or_prices[1], or_prices[2], profile_ws)
         intelligence_value = score(aa, "intelligence") if aa else None
         if isinstance(intelligence_value, (int, float)) and isinstance(or_task_for_format, (int, float)):
-            pareto_candidates.append(
-                (
-                    float(or_task_for_format),
-                    float(intelligence_value),
-                    str((aa or or_model or {}).get("name") or ""),
-                    row_number,
-                )
+            candidate = (
+                float(or_task_for_format),
+                float(intelligence_value),
+                str((aa or or_model or {}).get("name") or ""),
+                row_number,
             )
+            # Two pareto groups: paid models form the frontier; free models
+            # (prompt and completion both 0 USD) compete only within their own
+            # group, where just the highest intelligence wins.
+            if is_free_price(or_prices[0], or_prices[1]):
+                free_candidates.append(candidate)
+            else:
+                pareto_candidates.append(candidate)
         status = (
             "AA benchmark + OpenRouter price"
             if aa and or_model
@@ -795,6 +826,15 @@ def rebuild_comparison_v2(
             ws.cell(pareto_row, col).fill = copy.copy(pareto_fill)
         ws.cell(pareto_row, 10).font = Font(bold=True, color="006100")
         ws.cell(pareto_row, 10).alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+    free_winner = best_free_candidate(free_candidates)
+    free_row_numbers = [free_winner[3]] if free_winner is not None else []
+    free_fill = PatternFill("solid", fgColor="DDEBF7")
+    for free_row in free_row_numbers:
+        ws.cell(free_row, 10).value = "JA (Free)"
+        for col in range(1, 24):
+            ws.cell(free_row, col).fill = copy.copy(free_fill)
+        ws.cell(free_row, 10).font = Font(bold=True, color="1F4E78")
+        ws.cell(free_row, 10).alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
 
     note_row = 5 + len(model_rows) + 2
     notes = [
@@ -803,6 +843,7 @@ def rebuild_comparison_v2(
         "OpenRouter benchmark scores are intentionally omitted. AA is the sole benchmark source; OpenRouter is used only for model identity, short-context selection and prices.",
         "Es wird nur der AA Intelligence Index verwendet; Coding- und Agentic-Indizes veröffentlicht AA nicht mehr und werden nicht geführt.",
         "Free models with 0 USD prompt and output prices are assumed to have 0 USD cache prices and 0 task costs, even when the API provides no cache fields.",
+        "Zwei Pareto-Gruppen seit 14.12.2026: Die Pareto-Grenze (Spalte J = JA) wird nur aus kostenpflichtigen Modellen gebildet (Prompt- oder Output-Preis > 0 USD). Free-Modelle (Prompt- und Output-Preis beide 0 USD) bilden eine eigene Gruppe; nur das Free-Modell mit dem hoechsten Intelligence-Wert erhaelt 'JA (Free)' und liegt als einzelner Punkt neben der Grenze, nicht auf ihr. Grund: Free-Modelle sind bei OpenRouter volatil und wurden bisher nur deshalb Grenzpunkte, weil ihre Task-Kosten 0 USD betragen.",
         "Katalog begrenzt auf Prompt-Preis <= 2 USD/1M (max_price=2 in der Abruf-URL); die Pareto-Aussage gilt nur fuer dieses Universum.",
     ]
     for offset, note in enumerate(notes):
@@ -822,6 +863,7 @@ def rebuild_comparison_v2(
         "matched_rows": sum(1 for item in model_rows if item["aa"] and item["or_model"]),
         "rows": len(model_rows),
         "pareto_rows": len(pareto_row_numbers),
+        "pareto_free_rows": len(free_row_numbers),
     }
 
 
@@ -1011,6 +1053,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         ws.cell(out_row, 5).number_format = "0.0"
 
     pareto_candidates: list[tuple[float, float, str, str]] = []
+    free_candidates: list[tuple[float, float, str, str]] = []
     for source_row in eligible_source_rows:
         static_cost = task_cost_for_source_row(source_row)
         if static_cost is None:
@@ -1018,34 +1061,44 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         cost = static_cost * 1000
         intelligence = float(source.cell(source_row, 4).value)
         label = str(source.cell(source_row, 1).value or "")
-        pareto_candidates.append((cost, intelligence, label, label))
+        candidate = (cost, intelligence, label, label)
+        # Same two groups as in the comparison sheet: the paid models form the
+        # frontier line; the best free model is one labelled point beside it.
+        if is_free_price(source.cell(source_row, 5).value, source.cell(source_row, 6).value):
+            free_candidates.append(candidate)
+        else:
+            pareto_candidates.append(candidate)
     pareto_records = [
         (cost, intelligence, label) for cost, intelligence, label, _payload in pareto_frontier(pareto_candidates)
     ]
+    free_winner = best_free_candidate(free_candidates)
+    free_records = [(free_winner[0], free_winner[1], free_winner[2])] if free_winner is not None else []
+    line_records = pareto_records + free_records
     pareto_start = 6
     # Y/Z (cols 25/26) are intentionally not filtered by the axis window
     # (C4/E4/G4/I4): the Pareto line and its labels are always drawn,
     # E4 only filters the main model series (cols 14/15).
-    for pareto_row, (cost, intelligence, label) in enumerate(pareto_records, pareto_start):
-        ws.cell(pareto_row, 22, cost)
-        ws.cell(pareto_row, 23, intelligence)
-        ws.cell(pareto_row, 24, label)
+    for record_row, (cost, intelligence, label) in enumerate(line_records, pareto_start):
+        ws.cell(record_row, 22, cost)
+        ws.cell(record_row, 23, intelligence)
+        ws.cell(record_row, 24, label)
         ws.cell(
-            pareto_row,
+            record_row,
             25,
-            f'=IF(ISNUMBER(V{pareto_row}),V{pareto_row},"")',
+            f'=IF(ISNUMBER(V{record_row}),V{record_row},"")',
         )
         ws.cell(
-            pareto_row,
+            record_row,
             26,
-            f'=IF(ISNUMBER(W{pareto_row}),W{pareto_row},"")',
+            f'=IF(ISNUMBER(W{record_row}),W{record_row},"")',
         )
-        ws.cell(pareto_row, 27, f'=IF(ISNUMBER(Y{pareto_row}),X{pareto_row},"")')
+        ws.cell(record_row, 27, f'=IF(ISNUMBER(Y{record_row}),X{record_row},"")')
 
     bound_start = 6 + len(eligible_source_rows)
     ws.cell(bound_start, 16, "=$C$4")
     ws.cell(bound_start, 17, "=$G$4")
-    # Axis must include all Pareto points; E4 only filters other model points.
+    # Axis must include all paid Pareto points; E4 only filters other model
+    # points. The best free model sits at x = 0 and never extends the axis.
     if pareto_records:
         pareto_end_for_axis = pareto_start + len(pareto_records) - 1
         ws.cell(bound_start + 1, 16, f"=MAX($E$4,MAX($V$6:$V${pareto_end_for_axis}))")
@@ -1057,11 +1110,11 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
 
     note_row = 6 + len(eligible_source_rows) + 2
     notes = [
-        f"Datenbasis: {len(eligible_source_rows)} Zeilen aus 'Vergleich Marktplätze' mit AA Intelligence und OpenRouter-Task-Kosten; Pareto-Grenze: {len(pareto_records)} Punkte.",
+        f"Datenbasis: {len(eligible_source_rows)} Zeilen aus 'Vergleich Marktplätze' mit AA Intelligence und OpenRouter-Task-Kosten; Pareto-Grenze (nur kostenpflichtige Modelle): {len(pareto_records)} Punkte; bestes Free-Modell als einzelner Punkt: {free_records[0][2] if free_records else 'keins'}.",
         "x-Wert = OpenRouter Kosten / Aufgabe in USD × 1000. Die Kostenformel und die empirischen Profilparameter bleiben im Blatt 'Kostenprofil OpenRouter' dokumentiert.",
         "OpenRouter liefert hier ausschließlich Modell-/Preisdaten; alle Benchmarkwerte stammen aus Artificial Analysis.",
         "Die Tabelle ist nach verifizierbaren OpenRouter-Kosten je Aufgabe aufsteigend sortiert. E4 filtert Modellpunkte und liefert zugleich den dynamischen oberen X-Grenzpunkt der weißen XY-Grenzserie; Calc/Excel kann die Achsenticks weiterhin auf einen passenden Schritt runden.",
-        "Die Grafik verwendet eine zusammenhängende XY-Hauptserie und eine separate Pareto-Linie. Nur die wenigen Pareto-Punkte erhalten feste Modellnamen; die übrigen Modellnamen stehen in Spalte B/R. Die Pareto-Grenze und ihre Beschriftungen werden unabhängig von E4 immer gezeichnet; E4 filtert nur die übrigen Modellpunkte und die Achsenskalierung.",
+        "Die Grafik verwendet eine zusammenhängende XY-Hauptserie und eine separate Pareto-Linie, die nur kostenpflichtige Modelle verbindet. Nur die Pareto-Punkte und das beste Free-Modell (oranger Einzelpunkt) erhalten feste Modellnamen; die übrigen Modellnamen stehen in Spalte B/R. Die Pareto-Grenze, ihre Beschriftungen und der Free-Punkt werden unabhängig von E4 immer gezeichnet; E4 filtert nur die übrigen Modellpunkte und die Achsenskalierung.",
     ]
     if not profile_complete:
         notes.insert(0, "Diagramm uebersprungen: Kostenprofil unvollstaendig (fehlende Profilwerte).")
@@ -1097,30 +1150,42 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         series.graphicalProperties.line.noFill = True
         chart.series.append(series)
         pareto_end = pareto_start + len(pareto_records) - 1
-        pareto_line = Series(
-            Reference(ws, min_col=26, min_row=pareto_start, max_row=pareto_end),
-            Reference(ws, min_col=25, min_row=pareto_start, max_row=pareto_end),
-        )
-        pareto_line.tx = SeriesLabel(v="Pareto-Grenze")
-        pareto_line.marker.symbol = "circle"
-        pareto_line.marker.size = 5
-        pareto_line.marker.graphicalProperties.solidFill = "444444"
-        pareto_line.marker.graphicalProperties.line.solidFill = "444444"
-        pareto_line.graphicalProperties.line.solidFill = "444444"
-        pareto_line.graphicalProperties.line.prstDash = "dot"
-        chart.series.append(pareto_line)
-        # Add labels only for Pareto points. Calc/Excel can render the literal
-        # series name as a permanent label without 254 model label series.
-        for pareto_row, (_, _, label) in enumerate(pareto_records, pareto_start):
+        # The frontier line connects only the paid pareto points; the best
+        # free model is written after them in the helper columns and gets a
+        # separate one-point series, never a segment of the line. With no paid
+        # frontier at all, no line is drawn and only the free point remains.
+        if pareto_records:
+            pareto_line = Series(
+                Reference(ws, min_col=26, min_row=pareto_start, max_row=pareto_end),
+                Reference(ws, min_col=25, min_row=pareto_start, max_row=pareto_end),
+            )
+            pareto_line.tx = SeriesLabel(v="Pareto-Grenze")
+            pareto_line.marker.symbol = "circle"
+            pareto_line.marker.size = 5
+            pareto_line.marker.graphicalProperties.solidFill = "444444"
+            pareto_line.marker.graphicalProperties.line.solidFill = "444444"
+            pareto_line.graphicalProperties.line.solidFill = "444444"
+            pareto_line.graphicalProperties.line.prstDash = "dot"
+            chart.series.append(pareto_line)
+        # Add labels only for pareto and free-winner points. Calc/Excel can
+        # render the literal series name as a permanent label without 254
+        # model label series.
+        for record_index, (_, _, label) in enumerate(line_records):
+            record_row = pareto_start + record_index
+            marker_color = "ED7D31" if record_index >= len(pareto_records) else "444444"
             label_series = Series(
-                Reference(ws, min_col=26, min_row=pareto_row, max_row=pareto_row),
-                Reference(ws, min_col=25, min_row=pareto_row, max_row=pareto_row),
+                Reference(ws, min_col=26, min_row=record_row, max_row=record_row),
+                Reference(ws, min_col=25, min_row=record_row, max_row=record_row),
             )
             label_series.tx = SeriesLabel(v=label)
             label_series.marker.symbol = "circle"
-            label_series.marker.size = 5
-            label_series.marker.graphicalProperties.solidFill = "444444"
-            label_series.marker.graphicalProperties.line.solidFill = "444444"
+            # The free winner marker is larger than the main-series markers:
+            # Calc draws the main series over the label series, so a same-size
+            # orange marker would be hidden except for a thin rim (seen in the
+            # 14.12.2026 visual check).
+            label_series.marker.size = 9 if marker_color == "ED7D31" else 5
+            label_series.marker.graphicalProperties.solidFill = marker_color
+            label_series.marker.graphicalProperties.line.solidFill = marker_color
             label_series.graphicalProperties.line.noFill = True
             label_series.dLbls = DataLabelList()
             label_series.dLbls.showSerName = True
@@ -1156,6 +1221,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
     return {
         "intelligence_rows": len(eligible_source_rows),
         "pareto_points": len(pareto_records),
+        "pareto_free_points": len(free_records),
     }
 
 
@@ -1930,6 +1996,7 @@ def run(args: argparse.Namespace | None = None) -> dict[str, Any]:
         "comparison": comparison_stats,
         "intelligence_chart_rows": chart_stats["intelligence_rows"],
         "pareto_rows": comparison_stats["pareto_rows"],
+        "pareto_free_rows": comparison_stats["pareto_free_rows"],
         "local_status": "not updated",
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))

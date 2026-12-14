@@ -14,10 +14,12 @@ from refresh_workbook import (
     _find_latest_snapshot,
     _next_free_path,
     _resolve_report_input,
+    best_free_candidate,
     build_aa_or_matches,
     compatible_effort,
     currency_number_format,
     identity_label,
+    is_free_price,
     is_long_context,
     is_numeric_cell_value,
     model_effort,
@@ -25,6 +27,7 @@ from refresh_workbook import (
     normalize,
     or_identity,
     OR_MODELS_URL,
+    pareto_frontier,
     price_values,
     provider_key,
     rebuild_aa_intelligence_cost_chart,
@@ -64,6 +67,43 @@ def test_compatible_effort_allows_unspecified_on_either_side() -> None:
     assert compatible_effort("high", "unspecified")
     assert compatible_effort("high", "high")
     assert not compatible_effort("high", "low")
+
+
+def test_is_free_price_requires_both_prices_to_be_exactly_zero() -> None:
+    assert is_free_price(0.0, 0.0)
+    assert is_free_price(0, 0.0)
+    assert not is_free_price(0.0, 0.01)
+    assert not is_free_price(0.01, 0.0)
+    assert not is_free_price(None, 0.0)
+    assert not is_free_price(0.0, None)
+    assert not is_free_price(True, 0.0)
+
+
+def test_pareto_frontier_of_paid_group_is_unaffected_by_free_models() -> None:
+    paid = [
+        (0.015, 51.0, "Terra", 37),
+        (0.031, 57.0, "Sol", 17),
+        (0.05, 45.0, "Dominated", 99),
+    ]
+    free = [
+        (0.0, 41.0, "Free Best", 62),
+        (0.0, 12.0, "Free Worst", 63),
+    ]
+    frontier = pareto_frontier(paid)
+    assert [item[2] for item in frontier] == ["Terra", "Sol"]
+    # The free winner must not join the paid frontier and must be the free
+    # model with the highest intelligence only.
+    assert best_free_candidate(free)[2] == "Free Best"
+    assert best_free_candidate(free)[1] == 41.0
+
+
+def test_best_free_candidate_is_deterministic_and_handles_empty_groups() -> None:
+    assert best_free_candidate([]) is None
+    ties = [
+        (0.0, 50.0, "First", 5),
+        (0.0, 50.0, "Second", 6),
+    ]
+    assert best_free_candidate(ties)[2] == "First"
 
 
 def test_is_long_context_detects_markers() -> None:
@@ -576,7 +616,7 @@ def test_rebuild_chart_incomplete_profile_skips_with_note() -> None:
 
     result = rebuild_aa_intelligence_cost_chart(wb)
 
-    assert result == {"intelligence_rows": 0, "pareto_points": 0}
+    assert result == {"intelligence_rows": 0, "pareto_points": 0, "pareto_free_points": 0}
     chart_ws = wb["AA Intelligence vs OR Kosten"]
     assert not chart_ws._charts
     assert any("Kostenprofil unvollstaendig" in str(value or "") for row in chart_ws.values for value in row)
