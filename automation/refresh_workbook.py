@@ -917,7 +917,9 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
     ws["H4"] = "Y max"
     ws["I4"] = previous_axis_values.get("I4", 70)
     ws["J4"] = "Hinweis"
-    ws["K4"] = "C4/E4 steuern die X-Achse des Diagramms; die Grenzserie folgt derselben dynamischen XY-Reihe."
+    ws["K4"] = (
+        "Steuerzellen in Zeile 4 (gelb, E4 = X max): Die Achse folgt E4 nach oben; die Untergrenze ist das größte X der bezahlten Pareto-Punkte, damit die Pareto-Linie vollständig sichtbar bleibt; kleinere E4-Werte filtern nur die übrigen Modellpunkte."
+    )
     ws["L4"] = "Modellnamen erscheinen beim Auswählen/Überfahren eines Punktes als Serienname."
     for cell in ("A4", "B4", "D4", "F4", "H4", "J4", "K4", "L4"):
         ws[cell].alignment = Alignment(vertical="center", wrap_text=True)
@@ -957,7 +959,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         ws,
         f"AA Intelligence Index vs. OpenRouter-Task-Kosten, Stand {RUN_DATE}",
         "Vergleich Marktplätze",
-        "Ein XY-Diagramm: AA Intelligence gegen verifizierte OpenRouter-Task-Kosten. E4 steuert den X-Max; die Y-Achse folgt den Daten.",
+        "Ein XY-Diagramm: AA Intelligence gegen verifizierte OpenRouter-Task-Kosten. E4 (Zeile 4) steuert den X-Max nach oben; Untergrenze: größtes bezahltes Pareto-X; die Y-Achse folgt den Daten.",
         len(headers),
     )
     apply_header(ws, 5, headers)
@@ -1108,13 +1110,24 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
     ws.cell(bound_start, 18, "")
     ws.cell(bound_start + 1, 18, "")
 
+    if pareto_records:
+        pareto_x_max_text = f"{max(cost for cost, _intelligence, _label in pareto_records):.2f}".replace(".", ",")
+        axis_lower_bound_text = (
+            "Die Achse folgt E4 nach oben; ihre Untergrenze ist das größte bezahlte Pareto-X "
+            f"(aktuell {pareto_x_max_text}), damit die Pareto-Linie vollständig sichtbar bleibt."
+        )
+    else:
+        axis_lower_bound_text = (
+            "Die Achse folgt E4 nach oben; bezahlte Pareto-Punkte fehlen, daher gibt es keine Pareto-Untergrenze."
+        )
+
     note_row = 6 + len(eligible_source_rows) + 2
     notes = [
         f"Datenbasis: {len(eligible_source_rows)} Zeilen aus 'Vergleich Marktplätze' mit AA Intelligence und OpenRouter-Task-Kosten; Pareto-Grenze (nur kostenpflichtige Modelle): {len(pareto_records)} Punkte; bestes Free-Modell als einzelner Punkt: {free_records[0][2] if free_records else 'keins'}.",
         "x-Wert = OpenRouter Kosten / Aufgabe in USD × 1000. Die Kostenformel und die empirischen Profilparameter bleiben im Blatt 'Kostenprofil OpenRouter' dokumentiert.",
         "OpenRouter liefert hier ausschließlich Modell-/Preisdaten; alle Benchmarkwerte stammen aus Artificial Analysis.",
         "Die Tabelle ist nach verifizierbaren OpenRouter-Kosten je Aufgabe aufsteigend sortiert. E4 filtert Modellpunkte und liefert zugleich den dynamischen oberen X-Grenzpunkt der weißen XY-Grenzserie; Calc/Excel kann die Achsenticks weiterhin auf einen passenden Schritt runden.",
-        "Die Grafik verwendet eine zusammenhängende XY-Hauptserie und eine separate Pareto-Linie, die nur kostenpflichtige Modelle verbindet. Nur die Pareto-Punkte und das beste Free-Modell (oranger Einzelpunkt) erhalten feste Modellnamen; die übrigen Modellnamen stehen in Spalte B/R. Die Pareto-Grenze, ihre Beschriftungen und der Free-Punkt werden unabhängig von E4 immer gezeichnet; E4 filtert nur die übrigen Modellpunkte und die Achsenskalierung.",
+        f"Die Grafik verwendet eine zusammenhängende XY-Hauptserie und eine separate Pareto-Linie, die nur kostenpflichtige Modelle verbindet. Nur die Pareto-Punkte und das beste Free-Modell (oranger Einzelpunkt) erhalten feste Modellnamen; die übrigen Modellnamen stehen in Spalte B/R. Die Pareto-Grenze, ihre Beschriftungen und der Free-Punkt werden unabhängig von E4 immer gezeichnet; E4 filtert nur die übrigen Modellpunkte. {axis_lower_bound_text}",
     ]
     if not profile_complete:
         notes.insert(0, "Diagramm uebersprungen: Kostenprofil unvollstaendig (fehlende Profilwerte).")
