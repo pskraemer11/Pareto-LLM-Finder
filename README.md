@@ -25,7 +25,7 @@ nach aussen ist ein gesonderter, ausdrücklich freizugebender Schritt.
 | `backups/`            | Sicherungen vor Aenderungen an der Arbeitsmappe                                                                                            |
 | `PROJECT_MANIFEST.md` | Zweck, Struktur, SHA-256-Pruefnachweis, Projektstatus                                                                                      |
 | `CHANGELOG.md`        | Datei- und Änderungsnachweis (Keep a Changelog)                                                                                            |
-| `COMPACTIONS.md`      | Zustands- und Entscheidungsprotokoll der Arbeitssitzungen                                                                                  |
+| `MEMORIES.md`         | Zustands- und Entscheidungsprotokoll der Arbeitssitzungen                                                                                  |
 
 Weitere Ordner: `archive/` enthält überholte, nicht gelöschte Workbook-Fassungen, `automation/archive/` die historischen Codex-Skripte, `tests/` die pytest-Tests der Projektlogik und `.opencode/` das GUI-Kommando `/monthly-benchmark`.
 
