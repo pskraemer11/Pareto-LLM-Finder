@@ -17,7 +17,7 @@ The technical and methodological rules are in [METHODOLOGY.md](METHODOLOGY.md). 
 - Workbook in `workbook/` with the naming scheme `Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_<YYYYMMDD>_v<N>.xlsx` and, if the backup path is free, a byte-identical backup of the previous version (`.backup_<YYYYMMDD>[_v<N>].xlsx`; an existing explicit `--backup` is left untouched and not verified). The source workbook is never overwritten; a second run on the same day continues numbering with `_v2`, `_v3`, …
 - Sheet `Vergleich Marktplätze`: all AA models with an Intelligence value, plus exact OpenRouter prices; Pareto column J (`JA` for paid, `JA (Free)` for the best free model).
 - Sheet `AA Intelligence vs OR Kosten`: XY chart (X = task costs, Y = Intelligence) with Pareto line and an orange single point for the best free model.
-- Snapshots of the sources under `data/`, review and run reports under `review/` (run records under `review/monthly-runs/`).
+- Snapshots of the sources under `data/` (local, gitignored), review and run reports under `review/` (run records under `review/monthly-runs/`).
 - No publication to the outside and no access under `Documents`; taking over the result is a separate step that requires explicit approval.
 
 ## Structure
@@ -27,15 +27,16 @@ The technical and methodological rules are in [METHODOLOGY.md](METHODOLOGY.md). 
 | `automation/`                              | Weekly run: `refresh_workbook.py`, `monthly-prompt.md`, `memory.md`, PowerShell scripts        | versioned      |
 | `automation/archive/`                      | Historical Codex scripts with an explanatory README; not part of the weekly run                | versioned      |
 | `analysis/`                                | Reproducible token/cost profiles from OpenRouter activity and Explorer exports                 | versioned      |
-| `data/`                                    | Non-secret snapshots (Artificial Analysis, OpenRouter) and export CSVs                         | versioned*     |
-| `docs/`                                    | Requirements document, LM Studio guide, billing and consolidation documents (partly            | versioned      |
-| ↳                                          | historical); `docs/adr/` holds accepted architecture decisions                                 |                |
+| `data/`                                    | Local snapshots (Artificial Analysis, OpenRouter) and export CSVs (private)                    | local,         |
+| ↳                                          |                                                                                                | gitignored     |
+| `docs/`                                    | Summaries, LM Studio guide, and `docs/adr/` (architecture decisions)                           | versioned      |
 | `review/`                                  | Review reports, QA evidence, and run records (`review/monthly-runs/`)                          | versioned*     |
 | `workbook/`                                | Working copies and dated versions of the workbook, backups                                     | versioned*     |
-| `backups/`                                 | Backups before changes to the workbook                                                         | versioned*     |
+| `backups/`                                 | Local backups and history bundles before cleanups                                              | local,         |
+| ↳                                          |                                                                                                | gitignored     |
 | `archive/`                                 | Superseded workbook versions; nothing is deleted there                                         | versioned*     |
-| `external/benchmarks`                      | Pinned Git submodule (see note below)                                                          | submodule      |
-| ↳                                          |                                                                                                | pointer        |
+| `external/benchmarks`                      | Local checkout of the Benchmarks project, no longer a submodule (see note below)               | local,         |
+| ↳                                          |                                                                                                | gitignored     |
 | `skills/monthly-price-benchmark-workbook/` | Binding project skill with policy and review script                                            | versioned      |
 | `tests/`                                   | pytest tests (`test_*.py`; `conftest.py` places `tmp_path` under `tests/artifacts/`)           | versioned      |
 | `tools/`                                   | `check_manifest_hashes.py`, `check_monthly_run_status.py`, `githooks-test/` (hook regression   | versioned      |
@@ -55,11 +56,11 @@ The technical and methodological rules are in [METHODOLOGY.md](METHODOLOGY.md). 
 | `PROJECT_MANIFEST.md`                      | Purpose, structure, SHA-256 evidence, and project status                                       | versioned      |
 | `METHODOLOGY.md`, `METHODOLOGY_de.md`      | Technical-methodological system in English and German (matching, costs, Pareto, gates)         | versioned      |
 
-\* Regenerable artifacts are gitignored (`.gitignore`): QA render and profile folders under `review/` (`review/render_*/`, `review/lo_*/`, `review/uno_*/`, `review/recalc_*/`, `review/qa/`), `qa/`, caches (`__pycache__/`, `.pytest_cache/`, `.ruff_cache/`), `staging/`, `tests/artifacts/` (pytest `tmp_path`), and the raw logs `review/monthly-runs/*.log`. The associated status files (`*.json`) and reports (`*.md`) remain versioned.
+\* Gitignored are private and local working folders (`data/`, `backups/`, `external/`) as well as regenerable artifacts (`.gitignore`): QA render and profile folders under `review/` (`review/render_*/`, `review/lo_*/`, `review/uno_*/`, `review/recalc_*/`, `review/qa/`), `qa/`, caches (`__pycache__/`, `.pytest_cache/`, `.ruff_cache/`), `staging/`, `tests/artifacts/` (pytest `tmp_path`), and the raw logs `review/monthly-runs/*.log`. The associated status files (`*.json`) and reports (`*.md`) remain versioned.
 
-### Note on the submodule `external/benchmarks`
+### Note on `external/benchmarks`
 
-`external/benchmarks` is included as a pinned submodule. Its URL in `.gitmodules` points to a local `file:///…` source on the development machine; a foreign clone can initialize it only if that source is made reachable (or the URL is replaced). The active identity and matching logic, however, lives in `automation/refresh_workbook.py` (its own functions `model_identity_key`, `aa_identity`, `or_identity`, …); no active script imports the submodule, so the refresh does not need it. Taking over the submodule logic was explicitly rejected on 11.12.2026 (see [CHANGELOG.md](CHANGELOG.md), [PLANUNG.md](PLANUNG.md) §8). The Benchmarks project is not written to from here.
+The Benchmarks project lives locally under `external/benchmarks` and is no longer included as a Git submodule (the binding was removed on 17.12.2026 before publication); the folder is gitignored and not part of the repository. The active identity and matching logic lives in `automation/refresh_workbook.py` (its own functions `model_identity_key`, `aa_identity`, `or_identity`, …); no active script imports the local checkout, so the refresh does not need it. Taking over the former submodule logic was explicitly rejected on 11.12.2026 (see [CHANGELOG.md](CHANGELOG.md), [PLANUNG.md](PLANUNG.md) §8). The Benchmarks project is not written to from here.
 
 ## Workflow
 
@@ -152,7 +153,7 @@ The JSON output of `tools/check_monthly_run_status.py` contains `checked_at`, `e
 Prerequisites:
 
 - Windows with PowerShell 7+ and Python 3.12; the Git hooks are POSIX sh for Git Bash.
-- Git and the versioned hooks: `git config core.hooksPath .githooks` or `pwsh -NoProfile -File scripts\enable-hooks.ps1`. The submodule `external/benchmarks` is optional for the refresh (see the submodule note).
+- Git and the versioned hooks: `git config core.hooksPath .githooks` or `pwsh -NoProfile -File scripts\enable-hooks.ps1`. A local checkout under `external/benchmarks` is optional; the refresh does not need it (see the note below).
 - Python packages: `openpyxl` (imported by `automation/refresh_workbook.py`) and the pinned tools from `requirements-ci.txt` (`ruff==0.17.5`, `pytest==9.2.0`, `pyright==1.1.414`, `pip-audit==2.10.1`, `openpyxl==3.1.5`), for example installed with `python -m pip install -r requirements-ci.txt`. `pyproject.toml` holds the Ruff, pytest, and Pyright configuration and pins the Ruff version; the repo declares no runtime dependencies there.
 - OpenCode CLI for GUI and headless runs. The headless run uses agent `general`; the default model in `automation/start_monthly_run.ps1` is `opencode/gpt-6-luna` and can be overridden via `MONTHLY_RUN_MODEL`.
 - Optional: LibreOffice for visually inspecting the workbook; optional LM Studio / llmster for the separate local inventory (writes into `-ModelsRoot`, outside the repository).
@@ -166,7 +167,7 @@ git config core.hooksPath .githooks
 python automation/refresh_workbook.py --dry-run
 ```
 
-The dry run only resolves the paths and prints the plan (source workbook, target workbook, backup); it writes nothing and does not load snapshots, even with `--offline`. The refresh does not need the submodule; because the `.gitmodules` URL points to a local source of the development machine, `git submodule update --init` works in a foreign clone only after that source is made reachable.
+The dry run only resolves the paths and prints the plan (source workbook, target workbook, backup); it writes nothing and does not load snapshots, even with `--offline`. The repository contains no submodule; a local checkout under `external/benchmarks` is optional. `data/` and `backups/` are local and gitignored; a fresh clone creates snapshots itself during a live run.
 
 Checks and gates: The versioned hooks under `.githooks/` and the GitHub workflows under `.github/workflows/` enforce the same rules. `pre-commit` blocks whitespace errors, secret patterns, forbidden email domains, user paths and keys in new lines, Ruff findings, and the test gate (Ruff format check, Pyright, text hygiene, actionlint, pytest); `pre-push` blocks Ruff findings, Python syntax errors, and a deviating SHA-256 table. Text files must use LF without BOM. Details are in [.githooks/README.md](.githooks/README.md) and `tools/githooks-test/README.md`.
 

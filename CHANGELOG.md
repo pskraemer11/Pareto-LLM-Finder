@@ -4,7 +4,17 @@ Alle nennenswerten Änderungen des Projekts werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
-**Hinweis zur History-Bereinigung:** Die lokale Historie wurde am 17.12.2026 vor der geplanten öffentlichen GitHub-Veröffentlichung einmalig bereinigt (`docs/adr/0003-gitleaks-ohne-ausnahmen-historie-bereinigen.md`). Commit-Hashes in älteren Einträgen beziehen sich auf die Zeit davor und sind im aktuellen Repository nicht mehr auflösbar.
+**Hinweis zur History-Bereinigung:** Die lokale Historie wurde am 17.12.2026 vor der geplanten öffentlichen GitHub-Veröffentlichung bereinigt: zuerst die gitleaks-Phrase (`docs/adr/0003-gitleaks-ohne-ausnahmen-historie-bereinigen.md`), danach Benutzerpfade, private Ordner, Chat-Exporte und das Submodul (`docs/adr/0004-github-veroeffentlichung-bereinigung-und-submodul.md`). Commit-Hashes in älteren Einträgen beziehen sich auf die Zeit davor und sind im aktuellen Repository nicht mehr auflösbar.
+
+## GitHub-Veröffentlichung vorbereiten (17.12.2026)
+
+- **repo:** `data/`, `backups/` und `external/` sind lokal und gitignored; die zuvor versionierten Dateien darin wurden aus Index und Historie entfernt (lokale Dateien bleiben erhalten). `data/` enthält private Rechnungen und Nutzungsdaten, `backups/` lokale Sicherungen/Bundles, `external/benchmarks` einen lokalen Checkout.
+- **submodule:** `.gitmodules` und der Gitlink `external/benchmarks` wurden entfernt; der frühere Submodul-Hinweis in AGENTS, README, METHODOLOGY, SKILL, Policy, Memory und Manifest wurde auf den lokalen, nicht versionierten Checkout umgestellt. `external/benchmarks` wird nicht aktiv genutzt; die Identitäts- und Matching-Logik bleibt in `automation/refresh_workbook.py`.
+- **privacy:** Benutzerpfade in Textdateien und in den XML-Inhalten versionierter xlsx-Mappen wurden durch `$HOME` ersetzt; die 5 `.lnk`-Verknüpfungen, die rohen Chat-Exporte unter `docs/Chat-Konsolidierung-2026-10-13/` und `docs/openrouter_billing_reference_20261013.md` wurden entfernt. Zwei lokale Tree-Refs unter `refs/codex/turn-diffs/checkpoints/...` wurden gelöscht.
+- **history:** Zweite Bereinigung per `git filter-repo` (Pfade `data/`, `backups/`, `external/benchmarks`, `.gitmodules`, Chat-Exporte, Abrechnungsreferenz; Text- und xlsx-Ersetzungen); Backup-Bundle gitignored unter `backups/`. Die öffentliche Historie enthält keine dieser Pfade und keine Rechnungen/Nutzungsdaten mehr.
+- **docs/license:** `LICENSE` (GPL-3.0) und `SECURITY.md` (Private Vulnerability Reporting) angelegt; ADR 0004 dokumentiert Entscheidung und Folgen. Manifest-Tabelle um entfernte, nicht versionierte Einträge bereinigt und Hashes aktualisiert.
+
+## Smoke-Live-Test (17.12.2026)
 
 ## Smoke-Live-Test (17.12.2026)
 

@@ -32,8 +32,13 @@ tests/artifacts/
 # Review reports
 .full-review/
 
-# Lokale Historie-Backups vor einer Bereinigung (nicht versionieren)
-backups/*.bundle
+# Private Daten und lokale Arbeitsordner (nicht versionieren)
+data/
+backups/
+external/
+
+# Windows-Verknuepfungen mit lokalen Pfaden
+*.lnk
 
 # Rohprotokolle der Monatsläufe; die Statusdateien bleiben versioniert
 review/monthly-runs/*.log

@@ -5,9 +5,9 @@ Stand: 17.12.2026
 ## Zweck und Grenzen
 
 - Kanonischer Projektordner des wöchentlichen Preis- und Benchmark-Abgleichs; eigenständiges Git-Repository.
-- Läufe schreiben ausschließlich in diesen Ordner: Arbeitskopien nach `workbook/`, Snapshots nach `data/`, Berichte und Laufprotokolle nach `review/`, Automationsgedächtnis nach `automation/`. Überholte Fassungen liegen unter `archive/`; dort wird nichts gelöscht.
+- Läufe schreiben ausschließlich in diesen Ordner: Arbeitskopien nach `workbook/`, Snapshots nach `data/`, Berichte und Laufprotokolle nach `review/`, Automationsgedächtnis nach `automation/`. Überholte Fassungen liegen unter `archive/`; dort wird nichts gelöscht. `data/`, `backups/` und `external/` sind lokal und gitignored (private Daten bzw. lokaler Checkout).
 - Keine Veröffentlichung nach außen und keine Zugriffe unter `Documents`; die Übergabe ist ein gesonderter, ausdrücklich freizugebender Schritt.
-- Das Benchmarks-Projekt wird von hier nicht geschrieben. `external/benchmarks` ist ein gepinntes, optionales Submodul ohne aktive Nutzung; die aktive Identitäts- und Matching-Logik liegt in `automation/refresh_workbook.py`.
+- Das Benchmarks-Projekt wird von hier nicht geschrieben. `external/benchmarks` ist ein lokaler, nicht versionierter Checkout ohne aktive Nutzung (kein Submodul mehr); die aktive Identitäts- und Matching-Logik liegt in `automation/refresh_workbook.py`.
 
 ## Umgebung und Prüfungen
 

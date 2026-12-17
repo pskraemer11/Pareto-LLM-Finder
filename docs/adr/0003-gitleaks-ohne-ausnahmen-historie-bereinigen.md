@@ -12,3 +12,4 @@ Der Secret-Scan mit gitleaks (lokal in `pre-push` fail-closed, in CI mit gepinnt
 - Historische Commit-Hashes vor der Bereinigung sind nach dem Rewrite nicht mehr auflösbar; Verweise in alten Doku-Einträgen sind historische Bezeichner. Ein Git-Bundle-Backup der alten Historie bleibt als ignoriertes, nicht versioniertes Bundle unter `backups/` als Sicherung erhalten.
 - Künftige gitleaks-Fehlalarme werden an der Textstelle bereinigt oder die betroffene Datei wird entfernt, nicht per `.gitleaksignore` unterdrückt.
 - Der erste öffentliche Push darf nur nach einem vollständigen gitleaks-Scan über die bereinigte Historie erfolgen.
+- Eine zweite Bereinigung derselben lokalen Historie am 17.12.2026 vor der Veröffentlichung (Benutzerpfade, private Ordner, Submodul) ist in [0004-github-veroeffentlichung-bereinigung-und-submodul.md](0004-github-veroeffentlichung-bereinigung-und-submodul.md) festgehalten.
