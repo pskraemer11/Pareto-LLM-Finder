@@ -297,6 +297,57 @@ def test_add_chart_formula_result_caches_accepts_max_axis_bound(tmp_path: Path) 
     assert match.group(1) == "17.75"
 
 
+def test_add_chart_formula_result_caches_accepts_self_closing_empty_v(tmp_path: Path) -> None:
+    import re
+    import zipfile
+
+    import openpyxl
+    from refresh_workbook import add_chart_formula_result_caches
+
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    assert ws is not None
+    ws.title = "AA Intelligence vs OR Kosten"
+    ws["C4"] = 0
+    ws["E4"] = 10
+    ws["G4"] = 0
+    ws["I4"] = 70
+    ws.cell(6, 19, 5.0)
+    ws.cell(6, 20, 50.0)
+    ws.cell(6, 22, 17.75)
+    ws.cell(6, 23, 60.0)
+    ws.cell(6, 14, '=IF(ISNUMBER(S6),S6,"")')
+    ws.cell(6, 15, '=IF(ISNUMBER(T6),T6,"")')
+    ws.cell(6, 25, '=IF(ISNUMBER(V6),V6,"")')
+    ws.cell(6, 26, '=IF(ISNUMBER(W6),W6,"")')
+    ws.cell(7, 16, "=$C$4")
+    ws.cell(7, 17, "=$G$4")
+    ws.cell(8, 16, "=MAX($E$4,MAX($V$6:$V$6))")
+    ws.cell(8, 17, "=$I$4")
+    path = tmp_path / "wb-selfclosing.xlsx"
+    wb.save(path)
+
+    # openpyxl without lxml (ElementTree writer) emits empty cached values as
+    # <v/> instead of <v></v>. Rewrite the saved sheet to cover that form.
+    with zipfile.ZipFile(path) as archive:
+        entries = {name: archive.read(name) for name in archive.namelist()}
+    sheet_xml, replacements = re.subn(r"</f><v></v>", "</f><v/>", entries["xl/worksheets/sheet1.xml"].decode("utf-8"))
+    assert replacements >= 1
+    entries["xl/worksheets/sheet1.xml"] = sheet_xml.encode("utf-8")
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, data in entries.items():
+            archive.writestr(name, data)
+
+    add_chart_formula_result_caches(path)
+
+    with zipfile.ZipFile(path) as archive:
+        result_xml = archive.read("xl/worksheets/sheet1.xml").decode("utf-8")
+    match = re.search(r'r="P8"[^>]*>.*?<v>([^<]*)</v>', result_xml, re.DOTALL)
+    assert match is not None
+    assert match.group(1) == "17.75"
+    assert "<v/>" not in result_xml
+
+
 def test_model_effort_non_reasoning_variants_are_none() -> None:
     assert model_effort("model Non-reasoning version") == "none"
     assert model_effort("model non_thinking") == "none"

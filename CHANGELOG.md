@@ -6,6 +6,11 @@ Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
 **Hinweis zur History-Bereinigung:** Die lokale Historie wurde am 17.12.2026 vor der geplanten öffentlichen GitHub-Veröffentlichung bereinigt: zuerst die gitleaks-Phrase (`docs/adr/0003-gitleaks-ohne-ausnahmen-historie-bereinigen.md`), danach Benutzerpfade, private Ordner, Chat-Exporte und das Submodul (`docs/adr/0004-github-veroeffentlichung-bereinigung-und-submodul.md`). Commit-Hashes in älteren Einträgen beziehen sich auf die Zeit davor und sind im aktuellen Repository nicht mehr auflösbar.
 
+## CI-Fixes für den ersten Push (17.12.2026)
+
+- **tests:** `add_chart_formula_result_caches` akzeptiert jetzt auch selbstschließende leere Ergebniszellen (`<v/>`), wie sie openpyxl ohne lxml in der CI schreibt; neuer Regressionstest in `tests/test_refresh_workbook.py`, Gesamtsuite 153 Tests grün.
+- **permission-guard:** `.github/workflows/permission-guard.yml` referenziert `pskraemer11/OpenCode-permission-guard` (aktueller Repo-Name) und pinnt `guard.yml` auf Commit `ecf16079`; die alte Pin-Fassung nutzte noch die früheren `test/`-Pfade.
+
 ## Lokale Projektakten nicht veröffentlichen (17.12.2026)
 
 - **repo:** `MEMORIES.md`, `PLANUNG.md` und `PROJECT_MANIFEST.md` stehen in `.gitignore`, wurden aus dem Git-Index entfernt und bleiben lokal erhalten; die Historie wurde per `git filter-repo` um diese Pfade bereinigt (Backup-Bundle gitignored unter `backups/`). Ein frischer Klon enthält keine Sitzungs-, Planungs- oder Hash-Akte; dauerhafte Entscheidungen stehen in `docs/adr/`, Änderungen in `CHANGELOG.md`.

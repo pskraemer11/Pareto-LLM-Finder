@@ -1,7 +1,8 @@
 # Runs the permission-guard test suite from its own repository.
 #
-# The called workflow checks out pskraemer11/permission-guard explicitly, so
-# this repository needs no vendored copy. The plugin repository is public.
+# The called workflow checks out pskraemer11/OpenCode-permission-guard
+# explicitly, so this repository needs no vendored copy. The plugin repository
+# is public.
 name: permission-guard
 
 on:
@@ -13,7 +14,7 @@ permissions:
 
 jobs:
   guard:
-    uses: pskraemer11/permission-guard/.github/workflows/guard.yml@eeecc973d6d6d11ea12578efcad6eb330e5f50ca # commit eeecc973
+    uses: pskraemer11/OpenCode-permission-guard/.github/workflows/guard.yml@ecf160794b89cc9b7ab771e01ba9609c29d31afb # commit ecf16079
 
   # Stable check name for the repository ruleset. always() keeps the required
   # check from being skipped when the reusable guard workflow fails; the step

@@ -1451,10 +1451,12 @@ def add_chart_formula_result_caches(path: Path) -> None:
                 text = data.decode("utf-8")
                 for cell_ref, value in values.items():
                     pattern = re.compile(
-                        rf'(<c\b(?=[^>]*\br="{re.escape(cell_ref)}")[^>]*>.*?<f(?:\s[^>]*)?>.*?</f>\s*<v(?:\s[^>]*)?>)(.*?)(</v>\s*</c>)',
+                        rf'(<c\b(?=[^>]*\br="{re.escape(cell_ref)}")[^>]*>.*?<f(?:\s[^>]*)?>.*?</f>\s*)'
+                        r"(?:<v(?:\s[^>]*)?>.*?</v>|<v(?:\s[^>]*)?/>)"
+                        r"(\s*</c>)",
                         re.DOTALL,
                     )
-                    text, count = pattern.subn(rf"\g<1>{value}\g<3>", text, count=1)
+                    text, count = pattern.subn(rf"\g<1><v>{value}</v>\g<2>", text, count=1)
                     if count != 1:
                         raise ValueError(f"Formula result cell not found: {cell_ref}")
                 data = text.encode("utf-8")
