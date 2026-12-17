@@ -2,15 +2,15 @@
 
 Deutsch: [README_de.md](README_de.md)
 
-This project runs a weekly price and benchmark comparison for language models at OpenRouter (scheduled on Mondays at 14:00 local time). It joins the prices from the OpenRouter catalog with the Intelligence Index from Artificial Analysis in one workbook with Pareto highlighting. The result is a new dated working copy of the workbook, snapshots of the sources, and a review report – exclusively inside this project folder, with no publication to the outside.
+This project runs a weekly price and benchmark comparison for language models at OpenRouter (scheduled on Mondays at 14:00 local time) and determines the Pareto winners. It joins the weighted prices (task prices) from the OpenRouter catalog with the Intelligence Index from Artificial Analysis in one workbook with Pareto highlighting. The result is a new dated working copy of the xlsx workbook, snapshots of the sources, and a review report – exclusively inside this project folder, with no publication to the outside.
 
 The technical and methodological rules are in [METHODOLOGY.md](METHODOLOGY.md). This README gives the overview for getting started, installation, and operation.
 
 ## Function
 
-- Purpose: Every week (Mondays 14:00 local time), show what OpenRouter models cost per task and how they perform in the Artificial Analysis Intelligence Index.
+- Purpose: Every week (Mondays 14:00 local time), show which OpenRouter models have the best price-performance relation (Pareto frontier) per task.
 - Sources: OpenRouter catalog and usage data, Artificial Analysis (Free API), plus a local LM Studio inventory produced by a separate script (not read by the refresh; the local workbook area remains unchanged with `not updated`).
-- Core benefit: One shared table `Vergleich Marktplätze` with Intelligence score plus input, cache, output, and task costs per model and visible Pareto marking, supplemented by an XY chart.
+- Core benefit: One shared table `Vergleich Marktplätze` with Intelligence score plus input, cache, output, and task costs per model, supplemented by an XY chart with a visible Pareto line and marked Pareto models.
 
 ## Result
 
@@ -22,33 +22,38 @@ The technical and methodological rules are in [METHODOLOGY.md](METHODOLOGY.md). 
 
 ## Structure
 
-| Path                                       | Contents                                                                                                                    | Versioning        |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| `automation/`                              | Weekly run: `refresh_workbook.py`, `monthly-prompt.md`, `memory.md`, PowerShell scripts                                     | versioned         |
-| `automation/archive/`                      | Historical Codex scripts with an explanatory README; not part of the weekly run                                             | versioned         |
-| `analysis/`                                | Reproducible token/cost profiles from OpenRouter activity and Explorer exports                                              | versioned         |
-| `data/`                                    | Non-secret snapshots (Artificial Analysis, OpenRouter) and export CSVs                                                      | versioned*        |
-| `docs/`                                    | Requirements document, LM Studio guide, billing and consolidation documents (partly historical); `docs/adr/` holds accepted architecture decisions                             | versioned         |
-| `review/`                                  | Review reports, QA evidence, and run records (`review/monthly-runs/`)                                                       | versioned*        |
-| `workbook/`                                | Working copies and dated versions of the workbook, backups                                                                  | versioned*        |
-| `backups/`                                 | Backups before changes to the workbook                                                                                      | versioned*        |
-| `archive/`                                 | Superseded workbook versions; nothing is deleted there                                                                      | versioned*        |
-| `external/benchmarks`                      | Pinned Git submodule (see note below)                                                                                       | submodule pointer |
-| `skills/monthly-price-benchmark-workbook/` | Binding project skill with policy and review script                                                                         | versioned         |
-| `tests/`                                   | pytest tests (`test_*.py`; `conftest.py` places `tmp_path` under `tests/artifacts/`)                                        | versioned         |
-| `tools/`                                   | `check_manifest_hashes.py`, `check_monthly_run_status.py`, `githooks-test/` (hook regression test)                          | versioned         |
-| `.github/`                                 | GitHub workflows (`tests`, `actionlint`, `hook-regeln`, `permission-guard`, `dependency-review`, `zizmor`) and `CODEOWNERS` | versioned         |
-| `.githooks/`                               | Versioned Git hooks (`pre-commit`, `pre-push`, `commit-msg`, local adapters, `test-gate.conf`)                              | versioned         |
-| `.opencode/`                               | GUI command `/monthly-benchmark`                                                                                            | versioned         |
-| `opencode.jsonc`                           | Registers the local skills (`./skills`)                                                                                     | versioned         |
-| `scripts/`                                 | `check_text_hygiene.py` (LF and no-BOM proof for tracked text files), `enable-hooks.ps1` (sets `core.hooksPath`)            | versioned         |
-| `requirements-ci.txt`                      | Pinned test and CI tools: `ruff`, `pytest`, `pyright`, `pip-audit`, `openpyxl`                                              | versioned         |
-| `pyproject.toml`                           | Configuration for Ruff, pytest, and Pyright (no runtime dependencies declared)                                              | versioned         |
-| `PLANUNG.md`                               | Status, corrections to the target picture, and open points                                                                  | versioned         |
-| `CHANGELOG.md`                             | Change log in Keep-a-Changelog style                                                                                        | versioned         |
-| `MEMORIES.md`                              | Status and decision log of the work sessions                                                                                | versioned         |
-| `PROJECT_MANIFEST.md`                      | Purpose, structure, SHA-256 evidence, and project status                                                                    | versioned         |
-| `METHODOLOGY.md`, `METHODOLOGY_de.md`      | Technical-methodological system in English and German (matching, costs, Pareto, gates)                                      | versioned         |
+| Path                                       | Contents                                                                                       | Versioning     |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------- | -------------- |
+| `automation/`                              | Weekly run: `refresh_workbook.py`, `monthly-prompt.md`, `memory.md`, PowerShell scripts        | versioned      |
+| `automation/archive/`                      | Historical Codex scripts with an explanatory README; not part of the weekly run                | versioned      |
+| `analysis/`                                | Reproducible token/cost profiles from OpenRouter activity and Explorer exports                 | versioned      |
+| `data/`                                    | Non-secret snapshots (Artificial Analysis, OpenRouter) and export CSVs                         | versioned*     |
+| `docs/`                                    | Requirements document, LM Studio guide, billing and consolidation documents (partly            | versioned      |
+| ↳                                          | historical); `docs/adr/` holds accepted architecture decisions                                 |                |
+| `review/`                                  | Review reports, QA evidence, and run records (`review/monthly-runs/`)                          | versioned*     |
+| `workbook/`                                | Working copies and dated versions of the workbook, backups                                     | versioned*     |
+| `backups/`                                 | Backups before changes to the workbook                                                         | versioned*     |
+| `archive/`                                 | Superseded workbook versions; nothing is deleted there                                         | versioned*     |
+| `external/benchmarks`                      | Pinned Git submodule (see note below)                                                          | submodule      |
+| ↳                                          |                                                                                                | pointer        |
+| `skills/monthly-price-benchmark-workbook/` | Binding project skill with policy and review script                                            | versioned      |
+| `tests/`                                   | pytest tests (`test_*.py`; `conftest.py` places `tmp_path` under `tests/artifacts/`)           | versioned      |
+| `tools/`                                   | `check_manifest_hashes.py`, `check_monthly_run_status.py`, `githooks-test/` (hook regression   | versioned      |
+| ↳                                          | test)                                                                                          |                |
+| `.github/`                                 | GitHub workflows (`tests`, `actionlint`, `hook-regeln`, `permission-guard`,                    | versioned      |
+| ↳                                          | `dependency-review`, `zizmor`) and `CODEOWNERS`                                                |                |
+| `.githooks/`                               | Versioned Git hooks (`pre-commit`, `pre-push`, `commit-msg`, local adapters, `test-gate.conf`) | versioned      |
+| `.opencode/`                               | GUI command `/monthly-benchmark`                                                               | versioned      |
+| `opencode.jsonc`                           | Registers the local skills (`./skills`)                                                        | versioned      |
+| `scripts/`                                 | `check_text_hygiene.py` (LF and no-BOM proof for tracked text files), `enable-hooks.ps1` (sets | versioned      |
+| ↳                                          | `core.hooksPath`)                                                                              |                |
+| `requirements-ci.txt`                      | Pinned test and CI tools: `ruff`, `pytest`, `pyright`, `pip-audit`, `openpyxl`                 | versioned      |
+| `pyproject.toml`                           | Configuration for Ruff, pytest, and Pyright (no runtime dependencies declared)                 | versioned      |
+| `PLANUNG.md`                               | Status, corrections to the target picture, and open points                                     | versioned      |
+| `CHANGELOG.md`                             | Change log in Keep-a-Changelog style                                                           | versioned      |
+| `MEMORIES.md`                              | Status and decision log of the work sessions                                                   | versioned      |
+| `PROJECT_MANIFEST.md`                      | Purpose, structure, SHA-256 evidence, and project status                                       | versioned      |
+| `METHODOLOGY.md`, `METHODOLOGY_de.md`      | Technical-methodological system in English and German (matching, costs, Pareto, gates)         | versioned      |
 
 \* Regenerable artifacts are gitignored (`.gitignore`): QA render and profile folders under `review/` (`review/render_*/`, `review/lo_*/`, `review/uno_*/`, `review/recalc_*/`, `review/qa/`), `qa/`, caches (`__pycache__/`, `.pytest_cache/`, `.ruff_cache/`), `staging/`, `tests/artifacts/` (pytest `tmp_path`), and the raw logs `review/monthly-runs/*.log`. The associated status files (`*.json`) and reports (`*.md`) remain versioned.
 
@@ -80,42 +85,54 @@ The headless path writes, via `automation/start_monthly_run.ps1`, a record `revi
 
 ### CLI: `automation/refresh_workbook.py`
 
-| Option            | Description                                                                                                                                                     |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--root ROOT`     | Repository root (default: folder above `automation/`)                                                                                                           |
-| `--workbook PATH` | Source workbook (never overwritten)                                                                                                                             |
-| `--output PATH`   | New dated target workbook; must not exist yet (an existing `--output` is rejected)                                                                              |
-| `--backup PATH`   | Optional backup path; copies the source workbook only if the path does not exist yet (an existing explicit file is left untouched and not verified as a backup) |
-| `--data-dir PATH` | Snapshot directory (default: `data/`)                                                                                                                           |
-| `--report PATH`   | JSON report of the cost profile                                                                                                                                 |
-| `--run-date DATE` | Run date as `YYYY-MM-DD`                                                                                                                                        |
-| `--offline`       | Use local snapshots from `--data-dir`; no HTTP requests                                                                                                         |
-| `--dry-run`       | Only check paths and print the plan; write nothing                                                                                                              |
+| Option            | Description                                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `--root ROOT`     | Repository root (default: folder above `automation/`)                                                                                    |
+| `--workbook PATH` | Source workbook (never overwritten)                                                                                                      |
+| `--output PATH`   | New dated target workbook; must not exist yet (an existing `--output` is rejected)                                                       |
+| `--backup PATH`   | Optional backup path; copies the source workbook only if the path does not exist yet (an existing explicit file is left untouched and    |
+| ↳                 | not verified as a backup)                                                                                                                |
+| `--data-dir PATH` | Snapshot directory (default: `data/`)                                                                                                    |
+| `--report PATH`   | JSON report of the cost profile                                                                                                          |
+| `--run-date DATE` | Run date as `YYYY-MM-DD`                                                                                                                 |
+| `--offline`       | Use local snapshots from `--data-dir`; no HTTP requests                                                                                  |
+| `--dry-run`       | Only check paths and print the plan; write nothing                                                                                       |
 
 ### Other scripts and tools
 
-| Script / tool                                                        | Purpose and parameters                                                                                                                                                                                                                                                                 |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `analysis/openrouter_explorer_profile.py`                            | Token/cost profile from the Explorer CSVs; `--fetch-requests` loads request counts from the OpenRouter Analytics API (help: `--help`)                                                                                                                                                  |
-| `analysis/openrouter_token_profile.py`                               | Token profile from the OpenRouter activity log (empirical basis)                                                                                                                                                                                                                       |
-| `skills/monthly-price-benchmark-workbook/scripts/review_workbook.py` | Workbook conformance review; does not modify the workbook, writes the JSON report and creates its parent folder: `--workbook <path> --report <report.json> [--freshness-days N]`                                                                                                       |
-| `tools/check_monthly_run_status.py`                                  | JSON run evidence for the current week (Monday–Sunday, last due Monday 14:00 local time) from `review/monthly-runs/` and `automation/memory.md`                                                                                                                                        |
-| `tools/check_manifest_hashes.py`                                     | Check the SHA-256 table in `PROJECT_MANIFEST.md` (`--staged` checks the Git index; `--update` updates the hashes)                                                                                                                                                                      |
-| `automation/start_monthly_run.ps1`                                   | Headless run via `opencode run --agent general --auto`; accepts `-RunDate`, `-Model`, `-CatchUp`                                                                                                                                                                                       |
-| `automation/register_monthly_task.ps1`                               | Sets up or updates the Windows task (weekly on Mondays, 14:00 local time; existing task name kept); `-Remove` removes it; starts no run                                                                                                                                                |
-| `automation/list-models.ps1`                                         | Separate local LM Studio inventory; writes `gguf-liste.txt`, `model-list.json`, and `artificial-analysis-models.json` into `-ModelsRoot` (default: a machine-specific external model directory; set explicitly); `-SkipArtificialAnalysis` skips the AA fetch; not read by the refresh |
-| `automation/set_openrouter_management_key.ps1`                       | Sets `OPENROUTER_MANAGEMENT_KEY` in the user environment and checks the permission                                                                                                                                                                                                     |
-| `automation/start_llmster_daemon.ps1`                                | Starts the LM Studio daemon (llmster) in the newest installed version                                                                                                                                                                                                                  |
+| Script / tool                                                        | Purpose and parameters                                                                |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `analysis/openrouter_explorer_profile.py`                            | Token/cost profile from the Explorer CSVs; `--fetch-requests` loads request counts    |
+| ↳                                                                    | from the OpenRouter Analytics API (help: `--help`)                                    |
+| `analysis/openrouter_token_profile.py`                               | Token profile from the OpenRouter activity log (empirical basis)                      |
+| `skills/monthly-price-benchmark-workbook/scripts/review_workbook.py` | Workbook conformance review; does not modify the workbook, writes the JSON report and |
+| ↳                                                                    | creates its parent folder:                                                            |
+| ↳                                                                    | `--workbook <path> --report <report.json> [--freshness-days N]`                       |
+| `tools/check_monthly_run_status.py`                                  | JSON run evidence for the current week (Monday–Sunday, last due Monday 14:00 local    |
+| ↳                                                                    | time) from `review/monthly-runs/` and `automation/memory.md`                          |
+| `tools/check_manifest_hashes.py`                                     | Check the SHA-256 table in `PROJECT_MANIFEST.md` (`--staged` checks the Git index;    |
+| ↳                                                                    | `--update` updates the hashes)                                                        |
+| `automation/start_monthly_run.ps1`                                   | Headless run via `opencode run --agent general --auto`; accepts `-RunDate`, `-Model`, |
+| ↳                                                                    | `-CatchUp`                                                                            |
+| `automation/register_monthly_task.ps1`                               | Sets up or updates the Windows task (weekly on Mondays, 14:00 local time; existing    |
+| ↳                                                                    | task name kept); `-Remove` removes it; starts no run                                  |
+| `automation/list-models.ps1`                                         | Separate local LM Studio inventory; writes `gguf-liste.txt`, `model-list.json`, and   |
+| ↳                                                                    | `artificial-analysis-models.json` into `-ModelsRoot` (default: a machine-specific     |
+| ↳                                                                    | external model directory; set explicitly); `-SkipArtificialAnalysis` skips the AA     |
+| ↳                                                                    | fetch; not read by the refresh                                                        |
+| `automation/set_openrouter_management_key.ps1`                       | Sets `OPENROUTER_MANAGEMENT_KEY` in the user environment and checks the permission    |
+| `automation/start_llmster_daemon.ps1`                                | Starts the LM Studio daemon (llmster) in the newest installed version                 |
 
 ### Environment variables (names only, no values)
 
-| Variable                      | Used by                                                                                                                                        |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ARTIFICIAL_ANALYSIS_API_KEY` | Artificial Analysis fetch in `refresh_workbook.py` and `list-models.ps1`                                                                       |
-| `OPENROUTER_API_KEY`          | OpenRouter catalog fetch in `refresh_workbook.py`                                                                                              |
-| `OPENROUTER_MANAGEMENT_KEY`   | Only `analysis/openrouter_explorer_profile.py --fetch-requests` and `set_openrouter_management_key.ps1`; not required for the workbook refresh |
-| `LM_API_TOKEN`                | Local LM Studio API in `list-models.ps1` (optional)                                                                                            |
-| `MONTHLY_RUN_MODEL`           | Model override for `automation/start_monthly_run.ps1`                                                                                          |
+| Variable                      | Used by                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `ARTIFICIAL_ANALYSIS_API_KEY` | Artificial Analysis fetch in `refresh_workbook.py` and `list-models.ps1`                                                     |
+| `OPENROUTER_API_KEY`          | OpenRouter catalog fetch in `refresh_workbook.py`                                                                            |
+| `OPENROUTER_MANAGEMENT_KEY`   | Only `analysis/openrouter_explorer_profile.py --fetch-requests` and `set_openrouter_management_key.ps1`; not required for    |
+| ↳                             | the workbook refresh                                                                                                         |
+| `LM_API_TOKEN`                | Local LM Studio API in `list-models.ps1` (optional)                                                                          |
+| `MONTHLY_RUN_MODEL`           | Model override for `automation/start_monthly_run.ps1`                                                                        |
 
 ### External APIs and data sources
 

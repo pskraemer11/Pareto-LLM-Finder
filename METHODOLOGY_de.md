@@ -8,13 +8,18 @@ Stand und Entscheidungen einzelner Läufe stehen in [PLANUNG.md](PLANUNG.md) (Zi
 
 ## 1. Datenquellen und Erhebung
 
-| Quelle                        | Bezug                                                                       | Rolle im Abgleich                                                                                                       |
-| ----------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Artificial Analysis, Free API | `https://artificialanalysis.ai/api/v2/language/models/free`                 | Einzige Benchmarkquelle; nur der Intelligence Index                                                                     |
-| OpenRouter-Katalog            | `https://openrouter.ai/api/v1/models?max_price=2`                           | Modell-IDs und Preise; Deckung im Abschnitt „Identität und Matching“                                                    |
-| OpenRouter Explorer-CSVs      | Exporte unter `data/OpenRouter/`                                            | Token- und Kostenprofile je Monat, Modell und Variante                                                                  |
-| OpenRouter-Analytics-API      | `POST https://openrouter.ai/api/v1/analytics/query`, Metrik `request_count` | Request-Zahlen für das request-gewichtete Profil (optional, nur mit `--fetch-requests`)                                 |
-| LM-Studio-Inventur            | `automation/list-models.ps1`                                                | Getrennte lokale Inventurdateien; der Refresh liest sie nicht und lässt den lokalen Bereich unverändert (`not updated`) |
+| Quelle                     | Bezug                                                             | Rolle im Abgleich                                           |
+| -------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------- |
+| Artificial Analysis, Free  | `https://artificialanalysis.ai/api/v2/language/models/free`       | Einzige Benchmarkquelle; nur der Intelligence Index         |
+| API                        |                                                                   |                                                             |
+| OpenRouter-Katalog         | `https://openrouter.ai/api/v1/models?max_price=2`                 | Modell-IDs und Preise; Deckung im Abschnitt „Identität und  |
+| ↳                          |                                                                   | Matching“                                                   |
+| OpenRouter Explorer-CSVs   | Exporte unter `data/OpenRouter/`                                  | Token- und Kostenprofile je Monat, Modell und Variante      |
+| OpenRouter-Analytics-API   | `POST https://openrouter.ai/api/v1/analytics/query`, Metrik       | Request-Zahlen für das request-gewichtete Profil (optional, |
+| ↳                          | `request_count`                                                   | nur mit `--fetch-requests`)                                 |
+| LM-Studio-Inventur         | `automation/list-models.ps1`                                      | Getrennte lokale Inventurdateien; der Refresh liest sie     |
+| ↳                          |                                                                   | nicht und lässt den lokalen Bereich unverändert             |
+| ↳                          |                                                                   | (`not updated`)                                             |
 
 - **Artificial Analysis:** Der Free-Tier-Endpunkt wird vollständig gelesen (alle Seiten, bis `has_more` falsch ist). Verwendet wird ausschließlich der Intelligence Index. Coding- und Agentic-Index veröffentlicht Artificial Analysis nicht mehr; beide Felder sind dauerhaft `null` und werden aus keinem Transport angefordert. Der Intelligence Index enthält bereits einen stark gewichteten Agentic-Coding-Anteil.
 - **OpenRouter-Katalog:** Der Abruf erfolgt ungefiltert bis auf den Preisdeckel `max_price=2` (Prompt-Preis höchstens 2 USD je 1 Mio. Tokens, Entscheidung vom 11.12.2026). Es werden weder `category=programming` noch `zdr=true` übergeben. „Safe Data Retention“ ist eine Konto-/Guardrail-Einstellung des Nutzers, kein Katalogfilter; ein erfundener API-Parameter wird nicht verwendet. Der Deckel begrenzt das Universum aller Pareto-Aussagen (siehe Abschnitt 2 und 4).
@@ -60,9 +65,31 @@ Preise kommen von OpenRouter als USD je Token und werden je 1 Mio. Tokens in den
 - **Free-Preisregel:** Sind Prompt- und Output-Preis exakt 0 (ausdrücklich kostenloses Modell, z. B. mit `:free`-Identität), sind auch Cache-Read- und Cache-Write-Preis 0, wenn die API keine Cache-Felder liefert; die Task-Kosten sind dann 0. Ein bezahltes Modell mit fehlendem Cache-Preis bleibt dagegen ohne Task-Kosten (`unverified`). Es wird nie geschätzt.
 - Sichtbare Formelzellen speichern keine Ergebnis-Caches. Die Mappe setzt `fullCalcOnLoad`/`forceFullCalc`, sodass Calc/Excel Formelwerte beim Öffnen selbst berechnet; openpyxl allein rechnet nicht. Nur die versteckten Diagramm-Hilfszellen erhalten gespeicherte Ergebnis-Caches (`add_chart_formula_result_caches`).
 
+### Taskprofil und Kostenformel
+
+Das empirische Taskprofil wird aus den OpenRouter-Explorer-CSV-Exporten request-gewichtet (Zeitraum 2026-07-01 bis 2026-12-01; Logquelle `explorer_total_costs_2026-06-30_2026-12-10.csv`, 70 Zeilen, `cost_total` 116,154197 USD). Von 37.399 zugeordneten Requests entfallen 445 (1,19 %) auf Aufgaben ohne Cache und 36.954 (98,81 %) auf Aufgaben mit Cache:
+
+| Profil     | Requests | Aufgabenanteil | Uncached Input (E) | Cache-Read (F) | Output (G) | Cache-Anteil am Prompt | Ist-Kosten je Aufgabe (H) |
+| ---------- | -------: | -------------- | -----------------: | -------------: | ---------: | ---------------------: | ------------------------: |
+| Ohne Cache | 445      | 1,19 % (C8)    | 1.031,1            | 0              | 13,6       | 0 %                    | 0,000320 USD              |
+| Mit Cache  | 36.954   | 98,81 % (C9)   | 6.014,6            | 141.194,3      | 488,5      | 95,91 %                | 0,002582 USD              |
+
+Die Anteile in den Zellen `C8`/`C9` sind 0,011899 und 0,988101. Im Cache-Profil stehen 23,48-mal so viele Cache-Read-Tokens wie uncached Input-Tokens gegenüber; der Cache-Anteil an den Prompt-Tokens (Uncached Input + Cache-Read) beträgt 95,91 %, der Uncached-Anteil 4,09 %. Über alle Requests summiert der Bericht rund 5,52 Mrd. Prompt-Tokens (95,6 % Cache, 241,2 Mio. uncached) und rund 18,5 Mio. Completion-Tokens. Output hat eine deutlich kleinere Tokenzahl als Input und Cache-Read, bleibt aber preislich relevant.
+
+Die Kosten je Aufgabe für einen Preisvektor (`P_in`, `P_out`, `P_cache_read` in USD je 1 Mio. Tokens) lautet:
+
+```text
+Kosten/Aufgabe = C8 · (E8 · P_in + G8 · P_out) / 1.000.000
+               + C9 · (E9 · P_in + F9 · P_cache_read + G9 · P_out) / 1.000.000
+```
+
+Dabei sind `C8`/`C9` die Aufgabenanteile und `E`/`F`/`G` die mittleren Tokens je Aufgabe aus `Kostenprofil OpenRouter` (Zellen `C8`, `C9`, `E8`, `G8`, `E9`, `F9`, `G9`). `weighted_task_cost` und die sichtbare Blattformel `weighted_formula` setzen genau diese Summe um. Der Cached-Write-Preis (Spalte H) wird derzeit nicht in die Task-Kosten eingerechnet, weil das Profil keine Cache-Write-Tokenmenge führt; er bleibt als Preisangabe erhalten.
+
+Für die Pareto-Relation Intelligence/Task-Kosten ist der Nenner Task-Kosten damit genauso maßgeblich wie der Zähler Intelligence: Ein niedrigerer Input-Preis allein senkt die Task-Kosten nicht zwangsläufig, wenn Output- oder Cache-Read-Preise höher sind und das Nutzungsprofil viele Cache-Tokens enthält.
+
 ## 4. Pareto-Methode
 
-Die Pareto-Grenze wird einmal in der gemeinsamen Funktion `pareto_frontier` für Tabelle und Diagramm gebildet. Nur Zeilen mit vergleichbarer Benchmark- und Preis-Evidenz sind Kandidaten. Seit dem 14.12.2026 (Nutzerentscheid, [CHANGELOG.md](CHANGELOG.md)) gibt es zwei Gruppen:
+Die Pareto-Grenze wird einmal in der gemeinsamen Funktion `pareto_frontier` für Tabelle und Diagramm gebildet. Die Aussage bewertet die Relation Intelligence-Score/Task-Kosten; beide Seiten sind gleichrangig, und die Task-Kosten folgen dem Tokenprofil aus Abschnitt 3, nicht dem Input-Preis allein. Nur Zeilen mit vergleichbarer Benchmark- und Preis-Evidenz sind Kandidaten. Seit dem 14.12.2026 (Nutzerentscheid, [CHANGELOG.md](CHANGELOG.md)) gibt es zwei Gruppen:
 
 | Gruppe           | Bedingung                            | Markierung                                          | Diagramm                              |
 | ---------------- | ------------------------------------ | --------------------------------------------------- | ------------------------------------- |
@@ -79,14 +106,18 @@ Grund für die Trennung: Das beste Free-Modell (Task-Kosten 0) lag zuvor auf der
 
 Die Arbeitsmappe (Ablage `workbook/`, Namensschema und Backups siehe [README_de.md](README_de.md)) enthält u. a.:
 
-| Blatt                          | Inhalt                                                                                                                                                          |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Vergleich Marktplätze`        | Die eine gemeinsame Tabelle (A–W): AA Intelligence plus OpenRouter Input-, Cache-Read-, Cache-Write-, Output- und Task-Kosten; Pareto-Spalte J                  |
-| `AA Intelligence vs OR Kosten` | XY-Diagramm (Intelligence gegen Task-Kosten × 1000) mit Pareto-Linie, Free-Einzelpunkt und versteckten Hilfsspalten; Steuerzellen Zeile 4 (`C4`/`E4`/`G4`/`I4`) |
-| `Kostenprofil OpenRouter`      | Empirische Aufgabenprofile (ohne/mit Cache), Logquelle und Pflichtzellen des Profil-Guards                                                                      |
-| `Datenquellen`                 | Quellen, Endpunkte, Abrufzeitpunkte, Snapshot-Nachweise und Statusvermerke                                                                                      |
-| `LM Studio Status`             | Status des lokalen Bestands; der Refresh liest keine Inventurdateien und markiert den lokalen Bereich stets mit `not updated`                                   |
-| weitere historische Blätter    | Ältere Bereiche wie `whichllm - local Bench`; der Refresh erhält sie (das lokale Blatt bekommt den Vermerk `not updated`) und erzeugt sie nicht neu             |
+| Blatt                          | Inhalt                                                                                                                      |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `Vergleich Marktplätze`        | Die eine gemeinsame Tabelle (A–W): AA Intelligence plus OpenRouter Input-, Cache-Read-, Cache-Write-, Output- und           |
+| ↳                              | Task-Kosten; Pareto-Spalte J                                                                                                |
+| `AA Intelligence vs OR Kosten` | XY-Diagramm (Intelligence gegen Task-Kosten × 1000) mit Pareto-Linie, Free-Einzelpunkt und versteckten Hilfsspalten;        |
+| ↳                              | Steuerzellen Zeile 4 (`C4`/`E4`/`G4`/`I4`)                                                                                  |
+| `Kostenprofil OpenRouter`      | Empirische Aufgabenprofile (ohne/mit Cache), Logquelle und Pflichtzellen des Profil-Guards                                  |
+| `Datenquellen`                 | Quellen, Endpunkte, Abrufzeitpunkte, Snapshot-Nachweise und Statusvermerke                                                  |
+| `LM Studio Status`             | Status des lokalen Bestands; der Refresh liest keine Inventurdateien und markiert den lokalen Bereich stets mit             |
+| ↳                              | `not updated`                                                                                                               |
+| weitere historische Blätter    | Ältere Bereiche wie `whichllm - local Bench`; der Refresh erhält sie (das lokale Blatt bekommt den Vermerk `not updated`)   |
+| ↳                              | und erzeugt sie nicht neu                                                                                                   |
 
 Spalten von `Vergleich Marktplätze` (Kopfzeile 4, Auszug über alle 23 Spalten A–W): Model/Variante, Modellidentität, AA Creator, AA Intelligence, OpenRouter Input $/1M, OpenRouter Output $/1M, OpenRouter Cached Read $/1M, OpenRouter Cached Write $/1M, OpenRouter Kosten/Aufgabe, Pareto (J), AA slug/ID, OpenRouter model ID, OpenRouter canonical slug, OpenRouter display name, OR Short Context, Identity match, Benchmark source, Price source, AA retrieved, OR retrieved, Release, Status, Notes. Wertspalten tragen die von der API belegten Preise; die Task-Kosten sind Formelspalten mit Verweis auf `Kostenprofil OpenRouter`. Pareto-Zeilen sind farbig hervorgehoben (bezahlte Grenze grün, Free-Sieger hellblau). Diagrammserien nutzen versteckte Hilfsspalten im Diagrammblatt, weil Calc Serien, die direkt auf Formelzellen zeigen, unzuverlässig importiert.
 
