@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import zipfile
+import zlib
 from datetime import date, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -203,7 +204,7 @@ def review(path: Path, freshness_days: int) -> dict[str, Any]:
     try:
         with zipfile.ZipFile(path) as archive:
             zip_testzip = archive.testzip()
-    except (OSError, zipfile.BadZipFile) as exc:
+    except (OSError, zipfile.BadZipFile, zlib.error) as exc:
         zip_testzip = f"error: {exc}"
         findings.append(
             make_finding(
@@ -239,6 +240,7 @@ def review(path: Path, freshness_days: int) -> dict[str, Any]:
         ValueError,
         EOFError,
         ParseError,
+        SyntaxError,
     ) as exc:
         return unreadable_report(path, freshness_days, exc, zip_testzip)
 
