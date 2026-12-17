@@ -9,6 +9,6 @@ Der Secret-Scan mit gitleaks (lokal in `pre-push` fail-closed, in CI mit gepinnt
 
 ## Folgen
 
-- Historische Commit-Hashes vor der Bereinigung sind nach dem Rewrite nicht mehr auflösbar; Verweise in alten Doku-Einträgen sind historische Bezeichner. Ein Git-Bundle-Backup der alten Historie bleibt außerhalb des Repos als Sicherung erhalten.
+- Historische Commit-Hashes vor der Bereinigung sind nach dem Rewrite nicht mehr auflösbar; Verweise in alten Doku-Einträgen sind historische Bezeichner. Ein Git-Bundle-Backup der alten Historie bleibt als ignoriertes, nicht versioniertes Bundle unter `backups/` als Sicherung erhalten.
 - Künftige gitleaks-Fehlalarme werden an der Textstelle bereinigt oder die betroffene Datei wird entfernt, nicht per `.gitleaksignore` unterdrückt.
 - Der erste öffentliche Push darf nur nach einem vollständigen gitleaks-Scan über die bereinigte Historie erfolgen.
