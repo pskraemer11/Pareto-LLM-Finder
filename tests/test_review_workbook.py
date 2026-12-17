@@ -419,3 +419,60 @@ def test_medium_only_findings_are_partially_conformant(tmp_path: Path) -> None:
     assert all(finding["severity"] == "medium" for finding in report["findings"])
     assert "pareto-fill" in findings_by_code(report)
     assert report["verdict"] == "partially conformant"
+
+
+def test_missing_retrieval_is_ignored_for_absent_source(tmp_path: Path) -> None:
+    aa_only = valid_row(
+        **{
+            "Model / Variante": "AA Only",
+            "Modellidentität": "aa-only",
+            "OpenRouter Input $/1M": None,
+            "OpenRouter Output $/1M": None,
+            "OpenRouter Cached Read $/1M": None,
+            "OpenRouter Cached Write $/1M": None,
+            "OpenRouter model ID": None,
+            "OpenRouter canonical slug": None,
+            "OpenRouter display name": None,
+            "OR Short Context": None,
+            "Identity match": "AA only; no OpenRouter identity match",
+            "Price source": "unverified: no OpenRouter price match",
+            "OR retrieved": None,
+            "Status": "AA benchmark only",
+            "Pareto": None,
+            "_pareto_fill": None,
+        }
+    )
+    or_only = valid_row(
+        **{
+            "Model / Variante": "OR Only",
+            "Modellidentität": "or-only",
+            "AA Intelligence": None,
+            "AA slug / ID": None,
+            "AA retrieved": None,
+            "Identity match": "OpenRouter only; no AA identity match",
+            "Benchmark source": "unverified",
+            "Status": "OpenRouter price only",
+            "Pareto": None,
+            "_pareto_fill": None,
+        }
+    )
+    path = build_workbook(tmp_path / "one-sided-rows.xlsx", rows=[aa_only, or_only])
+    report = review(path, FRESH_DAYS)
+    assert "retrieval-missing" not in findings_by_code(report)
+    assert report["verdict"] == "conformant"
+
+
+def test_cost_magic_number_ignores_thousand_scaling_and_flags_ten_multiplier(tmp_path: Path) -> None:
+    scaled = build_workbook(tmp_path / "scaled.xlsx")
+    scaled_wb = openpyxl.load_workbook(scaled)
+    scaled_wb.create_sheet("AA Intelligence vs OR Kosten")["H6"] = "=G10*1000"
+    scaled_wb.save(scaled)
+    scaled_report = review(scaled, FRESH_DAYS)
+    assert "cost-magic-number" not in findings_by_code(scaled_report)
+
+    magic = build_workbook(tmp_path / "magic.xlsx")
+    magic_wb = openpyxl.load_workbook(magic)
+    magic_wb.create_sheet("AA Intelligence vs OR Kosten")["H6"] = "=G6*10"
+    magic_wb.save(magic)
+    magic_report = review(magic, FRESH_DAYS)
+    assert findings_by_code(magic_report)["cost-magic-number"]["severity"] == "medium"

@@ -99,6 +99,14 @@ def date_hits(text: str) -> list[dict[str, str]]:
     return hits
 
 
+def has_cell_value(value: Any) -> bool:
+    return value is not None and not (isinstance(value, str) and not value.strip())
+
+
+def is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 def retrieval_date(value: Any) -> date | None:
     if isinstance(value, datetime):
         return value.date()
@@ -325,18 +333,36 @@ def review(path: Path, freshness_days: int) -> dict[str, Any]:
             name: header_map[name.lower()][0] for name in RETRIEVAL_COLUMNS if name.lower() in header_map
         }
         pareto_column = header_map["pareto"][0] if "pareto" in header_map else None
+        aa_intel_column = header_map["aa intelligence"][0] if "aa intelligence" in header_map else None
+        aa_slug_column = header_map["aa slug / id"][0] if "aa slug / id" in header_map else None
+        or_id_column = header_map["openrouter model id"][0] if "openrouter model id" in header_map else None
+        or_input_column = header_map["openrouter input $/1m"][0] if "openrouter input $/1m" in header_map else None
+        or_output_column = header_map["openrouter output $/1m"][0] if "openrouter output $/1m" in header_map else None
 
         for row_index in range(HEADER_ROW + 1, compare.max_row + 1):
             row_has_value = False
             for column in range(1, compare.max_column + 1):
                 cell_value = compare.cell(row_index, column).value
-                if cell_value is not None and not (isinstance(cell_value, str) and not cell_value.strip()):
+                if has_cell_value(cell_value):
                     row_has_value = True
                     break
             if not row_has_value:
                 continue
 
+            aa_data_present = (
+                aa_intel_column is not None and is_number(compare.cell(row_index, aa_intel_column).value)
+            ) or (aa_slug_column is not None and has_cell_value(compare.cell(row_index, aa_slug_column).value))
+            or_data_present = (
+                (or_id_column is not None and has_cell_value(compare.cell(row_index, or_id_column).value))
+                or (or_input_column is not None and is_number(compare.cell(row_index, or_input_column).value))
+                or (or_output_column is not None and is_number(compare.cell(row_index, or_output_column).value))
+            )
+
             for column_name, column_index in retrieval_columns.items():
+                if column_name == "AA retrieved" and not aa_data_present:
+                    continue
+                if column_name == "OR retrieved" and not or_data_present:
+                    continue
                 cell = compare.cell(row_index, column_index)
                 parsed = retrieval_date(cell.value)
                 if parsed is None:
@@ -480,7 +506,7 @@ def review(path: Path, freshness_days: int) -> dict[str, Any]:
             for cell in row:
                 value = cell.value
                 if isinstance(value, str) and value.startswith("="):
-                    if re.search(r"(?:\*\s*10|10\s*\*)", value):
+                    if re.search(r"(?:\*\s*10(?![0-9.])|(?<![A-Za-z0-9.])10\s*\*)", value):
                         magic_formula_cells.append(
                             {"sheet": worksheet.title, "cell": cell.coordinate, "formula": value}
                         )
