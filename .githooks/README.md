@@ -20,13 +20,14 @@ Zuerst pruefen die gemeinsamen Einstiege Secrets (gitleaks) und die
 verbotenen E-Mail-Domains; danach laufen die lokalen PowerShell-Gates:
 
 - `pre_commit.ps1`: blockierend sind Whitespace-Fehler, Geheimnis-Muster in den gestagten
-  Git-Index-Blobs (nicht im Arbeitsbaum), Ruff-Befunde und die Abweichung der
-  SHA-256-Tabelle im `PROJECT_MANIFEST.md`. Die Tabelle wird mit
-  `python tools/check_manifest_hashes.py --staged` gegen den Git-Index geprueft,
-  damit teilweises Staging nicht am Gate vorbeikommt. Diagnoseausgaben geben
-  niemals Trefferinhalte wieder.
+  Git-Index-Blobs (nicht im Arbeitsbaum), Ruff-Befunde und - falls die lokale,
+  nicht versionierte Datei `PROJECT_MANIFEST.md` vorhanden ist - die Abweichung
+  ihrer SHA-256-Tabelle (`python tools/check_manifest_hashes.py`). In einem
+  frischen Klon ohne Manifest wird der Nachweis uebersprungen. Diagnoseausgaben
+  geben niemals Trefferinhalte wieder.
 - `pre_push.ps1`: blockierend sind Ruff-Befunde, Python-Syntaxfehler in `automation/` und
-  `tools/` und die Abweichung der SHA-256-Tabelle im `PROJECT_MANIFEST.md`. Die Pruefung ist
+  `tools/` und - falls lokal vorhanden - die Abweichung der SHA-256-Tabelle im
+  `PROJECT_MANIFEST.md`. Die Pruefung ist
   repository-lokal und haengt nicht von der externen Automationsregistrierung ab.
 
 gitleaks laeuft ohne Ausnahmenliste (`.gitleaksignore` existiert nicht mehr).

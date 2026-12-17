@@ -2,7 +2,8 @@
 #
 # Ruff, pytest and pyright are pinned in requirements-ci.txt; ruff additionally
 # enforces its project version through `required-version` in pyproject.toml.
-# The manifest step checks PROJECT_MANIFEST.md against the working tree and the
+# The optional manifest step checks a local PROJECT_MANIFEST.md when present
+# (the file is gitignored and not part of the published repository) and the
 # text-hygiene step checks tracked text files for LF endings and no BOM.
 name: tests
 
@@ -50,8 +51,14 @@ jobs:
       - name: Type check
         run: python -m pyright
 
-      - name: Manifest hashes
-        run: python tools/check_manifest_hashes.py
+      - name: Manifest hashes (local-only file)
+        shell: bash
+        run: |
+          if [ -f PROJECT_MANIFEST.md ]; then
+            python tools/check_manifest_hashes.py
+          else
+            echo "PROJECT_MANIFEST.md is not versioned; skipping local manifest hash check."
+          fi
 
       - name: Text hygiene
         run: python scripts/check_text_hygiene.py

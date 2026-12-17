@@ -1,6 +1,6 @@
 # Pflichtenheft: wöchentlicher Preis- und Benchmark-Abgleich
 
-This reference is the compact operational form of the user's target document `Zusammenfassung Monatlicher Preis- und Benchmark-Abgleich.md`, updated with the decisions in `PLANUNG.md` (10.12.2026 and 17.12.2026: weekly cycle, active identity logic in `automation/refresh_workbook.py`).
+This reference is the compact operational form of the user's target document `Zusammenfassung Monatlicher Preis- und Benchmark-Abgleich.md`, updated with the decisions of 10.12.2026 and 17.12.2026 (weekly cycle, active identity logic in `automation/refresh_workbook.py`; durable decisions are in `docs/adr/`, the local `PLANUNG.md` is not versioned).
 
 ## Target workbook
 
@@ -17,7 +17,7 @@ The active table joins **OpenRouter model IDs and prices** with the **Artificial
 ## Shared identity logic
 
 - The active identity and matching logic lives in `automation/refresh_workbook.py` (`model_identity_key`, `aa_identity`, `or_identity`, etc.); do not introduce a second active implementation in the project.
-- `external/benchmarks` is a local, gitignored checkout of the canonical project folder; it is not a git submodule (removed on 17.12.2026 before publication). No active script imports it, and the refresh does not need it; taking over its logic was rejected on 11.12.2026 (see `PLANUNG.md` §8). The Benchmarks project is not written to from here.
+- `external/benchmarks` is a local, gitignored checkout of the canonical project folder; it is not a git submodule (removed on 17.12.2026 before publication). No active script imports it, and the refresh does not need it; taking over its logic was rejected on 11.12.2026 (see the local file `PLANUNG.md` §8, not versioned). The Benchmarks project is not written to from here.
 - `data/model_registry.yaml` is not part of the checkout (it contains concrete user paths and cannot be versioned under the privacy gate). It is not read by the active refresh.
 
 ## Output scope

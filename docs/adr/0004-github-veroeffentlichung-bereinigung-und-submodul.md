@@ -9,8 +9,9 @@ Das Projekt wird als öffentliches Repository `pskraemer11/Pareto-LLM-Finder` au
 
 - `data/` enthält Rechnungen, Nutzungs- und Kostenexporte sowie Kontodaten (privat) und wird als Ganzes gitignored und nicht mehr versioniert. Ein frischer Klon erzeugt Snapshots beim ersten Live-Lauf selbst; `--offline` braucht vorhandene lokale Snapshots.
 - `backups/` enthält lokale Sicherungen, ältere Skill-Kopien und Historie-Bundles; es ist gitignored und nicht mehr versioniert.
-- `external/benchmarks` ist ein lokaler Checkout ohne aktive Nutzung. Die Submodul-Einbindung (`.gitmodules`, Gitlink) wird entfernt; der lokale Ordner bleibt gitignored erhalten. Die aktive Identitäts- und Matching-Logik liegt in `automation/refresh_workbook.py` (bereits am 11.12.2026 entschieden, `PLANUNG.md` §8).
+- `external/benchmarks` ist ein lokaler Checkout ohne aktive Nutzung. Die Submodul-Einbindung (`.gitmodules`, Gitlink) wird entfernt; der lokale Ordner bleibt gitignored erhalten. Die aktive Identitäts- und Matching-Logik liegt in `automation/refresh_workbook.py` (bereits am 11.12.2026 entschieden, lokal dokumentiert in `PLANUNG.md` §8).
 - Rohe Chat-Exporte unter `docs/Chat-Konsolidierung-2026-10-13/` und `docs/openrouter_billing_reference_20261013.md` wurden vor der Veröffentlichung entfernt.
+- Die lokalen Projektakten `MEMORIES.md`, `PLANUNG.md` und `PROJECT_MANIFEST.md` werden nicht veröffentlicht (ADR 0005).
 - Benutzerpfade in Textdateien und in den XML-Inhalten versionierter xlsx-Arbeitsmappen werden durch `$HOME` ersetzt. Betroffene alte xlsx-Fassungen werden aus der Historie entfernt und die 16 bereinigten aktuellen Fassungen neu aufgenommen. Die 5 `.lnk`-Verknüpfungen wurden gelöscht.
 - Die beiden lokalen Tree-Refs `refs/codex/turn-diffs/checkpoints/...` (alte Blobs ohne Commit-Charakter) werden gelöscht.
 - Lizenz: GPL-3.0 (`LICENSE`); `SECURITY.md` mit Verweis auf GitHubs Private Vulnerability Reporting. Das GitHub-Ruleset nutzt die vier Pflicht-Checks `tests`, `actionlint`, `hook-regeln` und `permission-guard` gemäß Skill `python-project-init`.

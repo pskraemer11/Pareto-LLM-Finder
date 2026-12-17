@@ -6,6 +6,12 @@ Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
 **Hinweis zur History-Bereinigung:** Die lokale Historie wurde am 17.12.2026 vor der geplanten öffentlichen GitHub-Veröffentlichung bereinigt: zuerst die gitleaks-Phrase (`docs/adr/0003-gitleaks-ohne-ausnahmen-historie-bereinigen.md`), danach Benutzerpfade, private Ordner, Chat-Exporte und das Submodul (`docs/adr/0004-github-veroeffentlichung-bereinigung-und-submodul.md`). Commit-Hashes in älteren Einträgen beziehen sich auf die Zeit davor und sind im aktuellen Repository nicht mehr auflösbar.
 
+## Lokale Projektakten nicht veröffentlichen (17.12.2026)
+
+- **repo:** `MEMORIES.md`, `PLANUNG.md` und `PROJECT_MANIFEST.md` stehen in `.gitignore`, wurden aus dem Git-Index entfernt und bleiben lokal erhalten; die Historie wurde per `git filter-repo` um diese Pfade bereinigt (Backup-Bundle gitignored unter `backups/`). Ein frischer Klon enthält keine Sitzungs-, Planungs- oder Hash-Akte; dauerhafte Entscheidungen stehen in `docs/adr/`, Änderungen in `CHANGELOG.md`.
+- **ci/hooks:** Der Manifest-Schritt in `.github/workflows/tests.yml` läuft nur bei vorhandener `PROJECT_MANIFEST.md`; `pre_commit.ps1` und `pre_push.ps1` prüfen die lokale Tabelle nur, wenn die Datei existiert. Lokal bleibt der Prüfnachweis aktiv.
+- **doku:** README, METHODOLOGY, AGENTS, Skill und Policy kennzeichnen die drei Dateien als lokale, nicht versionierte Projektakten; Verweise auf `MEMORIES.md` wurden entfernt bzw. umgestellt. ADR 0005 dokumentiert die Entscheidung.
+
 ## GitHub-Veröffentlichung vorbereiten (17.12.2026)
 
 - **repo:** `data/`, `backups/` und `external/` sind lokal und gitignored; die zuvor versionierten Dateien darin wurden aus Index und Historie entfernt (lokale Dateien bleiben erhalten). `data/` enthält private Rechnungen und Nutzungsdaten, `backups/` lokale Sicherungen/Bundles, `external/benchmarks` einen lokalen Checkout.

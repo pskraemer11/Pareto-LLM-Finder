@@ -54,8 +54,12 @@ Write-Info 'Ruff-Pruefung ...'
 & python -m ruff check .
 if ($LASTEXITCODE -ne 0) { Write-Fail 'Ruff hat Befunde gemeldet (siehe Ausgabe oben).' }
 
-Write-Info 'Pruefnachweis im PROJECT_MANIFEST.md (Git-Index) ...'
-& python tools/check_manifest_hashes.py --staged
-if ($LASTEXITCODE -ne 0) { Write-Fail 'SHA-256-Tabelle im PROJECT_MANIFEST.md passt nicht zum gestagten Stand. Aktualisieren mit: python tools\check_manifest_hashes.py --update, dann Manifest und Artefakte stagen.' }
+if (Test-Path -LiteralPath 'PROJECT_MANIFEST.md') {
+    Write-Info 'Pruefnachweis im lokalen PROJECT_MANIFEST.md ...'
+    & python tools/check_manifest_hashes.py
+    if ($LASTEXITCODE -ne 0) { Write-Fail 'SHA-256-Tabelle im lokalen PROJECT_MANIFEST.md passt nicht zum Stand. Aktualisieren mit: python tools\check_manifest_hashes.py --update' }
+} else {
+    Write-Info 'kein lokales PROJECT_MANIFEST.md vorhanden - Pruefnachweis uebersprungen.'
+}
 
 Write-Info 'Pruefung beendet.'

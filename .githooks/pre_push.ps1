@@ -27,8 +27,12 @@ Write-Info 'Python-Syntaxpruefung ...'
 & python -m compileall -q automation tools
 if ($LASTEXITCODE -ne 0) { Write-Fail 'Python-Syntaxpruefung fehlgeschlagen.' }
 
-Write-Info 'Pruefnachweis im PROJECT_MANIFEST.md ...'
-& python tools/check_manifest_hashes.py
-if ($LASTEXITCODE -ne 0) { Write-Fail 'SHA-256-Tabelle im PROJECT_MANIFEST.md weicht ab. Aktualisieren mit: python tools\check_manifest_hashes.py --update' }
+if (Test-Path -LiteralPath 'PROJECT_MANIFEST.md') {
+    Write-Info 'Pruefnachweis im lokalen PROJECT_MANIFEST.md ...'
+    & python tools/check_manifest_hashes.py
+    if ($LASTEXITCODE -ne 0) { Write-Fail 'SHA-256-Tabelle im lokalen PROJECT_MANIFEST.md weicht ab. Aktualisieren mit: python tools\check_manifest_hashes.py --update' }
+} else {
+    Write-Info 'kein lokales PROJECT_MANIFEST.md vorhanden - Pruefnachweis uebersprungen.'
+}
 
 Write-Info 'Pre-Push-Pruefung beendet.'

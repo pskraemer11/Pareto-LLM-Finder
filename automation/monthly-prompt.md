@@ -16,7 +16,7 @@ Führe den wöchentlichen Abgleich im kanonischen Projektordner aus. Alle Pfade 
 ## Abschluss
 
 6. Ergänze `automation/memory.md` um einen Laufeintrag. Die Überschrift nennt Laufdatum und Uhrzeit (`## Workbook-Refresh JJJJ-MM-TT HH:MM Europe/Berlin`); der Eintrag beginnt mit `- Lauf-ID: <Lauf-ID>` (Lauf-ID aus der ersten Zeile des Auftrags; bei manuellem Lauf `manuell`) und `- Status: <SUCCESS|PARTIAL_SUCCESS|NO_UPDATE|FAILED>`, gefolgt von Datum, Quellen, Abdeckung, Fallbacks und offenen Punkten.
-7. Ergänze `CHANGELOG.md` und aktualisiere `PROJECT_MANIFEST.md`, wenn sich Prüfnachweise geändert haben.
-8. Führe `python -m ruff check .`, `python -m ruff format --check .`, `python -m pyright`, `python -m pytest -q`, `python scripts/check_text_hygiene.py` und `python tools/check_manifest_hashes.py` aus (Manifest bei geänderten Prüfnachweisen vorher mit `--update` aktualisieren). Keinen Commit und keinen Push ausführen; die Änderungen bleiben für die Prüfung durch den Nutzer unversioniert. Eine fehlgeschlagene Prüfung wird im Bericht genannt, beendet den Lauf aber nicht.
+7. Ergänze `CHANGELOG.md` und aktualisiere die lokale, nicht versionierte `PROJECT_MANIFEST.md`, wenn sich Prüfnachweise geändert haben und die Datei vorhanden ist.
+8. Führe `python -m ruff check .`, `python -m ruff format --check .`, `python -m pyright`, `python -m pytest -q`, `python scripts/check_text_hygiene.py` und `python tools/check_manifest_hashes.py` aus (Manifest bei geänderten Prüfnachweisen vorher mit `--update` aktualisieren; ohne lokale Datei wird der Manifest-Schritt übersprungen). Keinen Commit und keinen Push ausführen; die Änderungen bleiben für die Prüfung durch den Nutzer unversioniert. Eine fehlgeschlagene Prüfung wird im Bericht genannt, beendet den Lauf aber nicht.
 
 Keine API-Schlüssel, Tokens oder echten Nutzerpfade in Dateien, Logs, Berichte oder Commits schreiben.

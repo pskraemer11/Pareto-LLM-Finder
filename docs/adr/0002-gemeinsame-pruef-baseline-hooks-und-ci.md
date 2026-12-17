@@ -18,3 +18,7 @@ Die Prüfungen waren zwischen lokalem Hook, PowerShell-Adaptern und GitHub verst
 - CI-/Gate-Dateien müssen versioniert sein; ein frischer Klon braucht `pwsh`, `python`, `gitleaks` und (im Test-Gate) `actionlint`.
 - Die Prüfungen laufen auf Ubuntu und Windows; `GITHOOKS_TEST_GATE=0` und `GITHOOKS_LOCAL_GATE=0` schalten in CI nur die lokalen Zusatzgates ab, nicht die Privacy-/Secret-Prüfung.
 - Die Wochenläufe committen nicht mehr selbst; Änderungen bleiben zur Prüfung unversioniert.
+
+## Nachtrag 17.12.2026
+
+`PROJECT_MANIFEST.md` ist eine lokale, gitignorierte Projektakte (ADR 0005). Die SHA-256-Prüfung läuft lokal weiter in `pre-commit` und `pre-push`, aber nur, wenn die Datei vorhanden ist; in der CI und in frischen Klonen wird der Manifest-Schritt übersprungen.

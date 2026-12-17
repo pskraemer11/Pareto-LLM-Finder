@@ -4,7 +4,7 @@ English: [METHODOLOGY.md](METHODOLOGY.md)
 
 Dieses Dokument beschreibt die fachlich-methodische Systematik des Projekts: woher die Daten kommen, wie Modelle zugeordnet werden, wie Kosten je Aufgabe gerechnet werden, wie die Pareto-Auswahl entsteht und welche Prüfungen einen Lauf abgrenzen. Es ergänzt das [README_de.md](README_de.md) (Einstieg, Installation, Betrieb) und die operative Policy [skills/monthly-price-benchmark-workbook/references/policy.md](skills/monthly-price-benchmark-workbook/references/policy.md) dort, wo eine Begründung oder eine Abgrenzung nötig ist; Regeln werden nicht aus Policy oder Skill kopiert, sondern verlinkt.
 
-Stand und Entscheidungen einzelner Läufe stehen in [PLANUNG.md](PLANUNG.md) (Zielbild, offene Punkte), im [CHANGELOG.md](CHANGELOG.md) (was geändert wurde) und in [automation/memory.md](automation/memory.md) (Laufnachweise). Die SHA-256-Prüfnachweise stehen in [PROJECT_MANIFEST.md](PROJECT_MANIFEST.md).
+Stand und Entscheidungen einzelner Läufe stehen im [CHANGELOG.md](CHANGELOG.md) (was geändert wurde), in [automation/memory.md](automation/memory.md) (Laufnachweise) und in `docs/adr/` (dauerhafte Entscheidungen). Die lokalen Projektakten `PLANUNG.md`, `MEMORIES.md` und `PROJECT_MANIFEST.md` sind gitignored und nicht Teil des veröffentlichten Repositories.
 
 ## 1. Datenquellen und Erhebung
 
@@ -30,7 +30,7 @@ Stand und Entscheidungen einzelner Läufe stehen in [PLANUNG.md](PLANUNG.md) (Zi
 
 ### Zur Rolle von `external/benchmarks`
 
-Das Benchmarks-Projekt liegt lokal unter `external/benchmarks` und ist nicht mehr als Git-Submodul eingebunden (entfernt am 17.12.2026 vor der Veröffentlichung); der Ordner ist gitignored und nicht Teil des Repositories. Die aktive Identitäts- und Matching-Logik liegt in `automation/refresh_workbook.py` (eigene Funktionen `model_identity_key`, `aa_identity`, `or_identity` u. a.); kein aktives Skript importiert den lokalen Checkout, der Refresh braucht ihn nicht. Die Übernahme der früheren Submodul-Logik wurde am 11.12.2026 ausdrücklich verworfen (siehe [CHANGELOG.md](CHANGELOG.md) und [PLANUNG.md](PLANUNG.md) §8). Policy-, Skill- und Manifest-Texte folgen dem Code seit 17.12.2026 wieder.
+Das Benchmarks-Projekt liegt lokal unter `external/benchmarks` und ist nicht mehr als Git-Submodul eingebunden (entfernt am 17.12.2026 vor der Veröffentlichung); der Ordner ist gitignored und nicht Teil des Repositories. Die aktive Identitäts- und Matching-Logik liegt in `automation/refresh_workbook.py` (eigene Funktionen `model_identity_key`, `aa_identity`, `or_identity` u. a.); kein aktives Skript importiert den lokalen Checkout, der Refresh braucht ihn nicht. Die Übernahme der früheren Submodul-Logik wurde am 11.12.2026 ausdrücklich verworfen (siehe [CHANGELOG.md](CHANGELOG.md) und die lokale Projektakte `PLANUNG.md` §8, nicht versioniert). Policy-, Skill- und Manifest-Texte folgen dem Code seit 17.12.2026 wieder.
 
 ## 2. Identität und Matching
 
@@ -141,7 +141,7 @@ Schutzmechanismen in `automation/refresh_workbook.py`:
 Prüfmittel im Repo:
 
 - `python -m ruff check .`, `python -m ruff format --check .`, `python -m pyright`, `python -m pytest -q` und `python scripts/check_text_hygiene.py` (laut `automation/monthly-prompt.md` und `AGENTS.md` nach jedem Lauf; die Werkzeuge sind in `requirements-ci.txt` gepinnt und in `pyproject.toml` konfiguriert).
-- `python tools/check_manifest_hashes.py` prüft die SHA-256-Tabelle in `PROJECT_MANIFEST.md`; mit `--staged` prüft es den Git-Index (genutzt von `pre-commit`), damit teilweises Staging nicht am lokalen Gate vorbeikommt. Eine abweichende Tabelle blockiert in `pre-commit` und `pre-push`.
+- `python tools/check_manifest_hashes.py` prüft die SHA-256-Tabelle in der lokalen, nicht versionierten `PROJECT_MANIFEST.md`, sofern die Datei vorhanden ist; in einem frischen Klon und in der CI ohne die Datei wird der Nachweis übersprungen. Mit `--staged` kann die Tabelle gegen den Git-Index geprüft werden. Eine abweichende Tabelle blockiert lokal in `pre-commit` und `pre-push`, solange die Datei vorhanden ist.
 - `python tools/check_monthly_run_status.py` liest `review/monthly-runs/` und `automation/memory.md` und meldet im JSON ein `evidence`-Feld (`run_record`, `memory` oder `none`), die Wochenfelder `expected_run_at`, `expected_week`, `expected_week_start`, `expected_week_end`, `process_status`, `run_status`, `run_id` und das `verdict` der Kalenderwoche (Montag–Sonntag, letzter fälliger Montag 14:00 Uhr Ortszeit). Datensätze und Memory-Einträge werden zeitlich zusammengeführt; der jüngste Lauf bestimmt das Ergebnis. Eine Laufdatei zählt nur mit gültigem, nicht in der Zukunft liegendem Zeitstempel ab dem fälligen Termin; ihr `status` ist der Prozessstatus des Wrappers, der fachliche Laufstatus kommt aus dem Memory-Eintrag mit derselben `Lauf-ID` (nur ein zeilenverankertes `Status:`-Feld zählt: `FAILED` → `failed`, `SUCCESS`/`PARTIAL_SUCCESS`/`NO_UPDATE` → `completed`, fehlender/nicht passender Status → `unknown`). Memory-Einträge brauchen Laufdatum und -uhrzeit (erstes Datumstoken der Überschrift, nicht in der Zukunft); ein Eintrag am Fälligkeitstag (Montag) verlangt eine Uhrzeit ab 14:00, sonst gilt er als unverifiziert und ergibt `unknown`. Ein unverifizierter Eintrag oder Datensatz, der jünger als der letzte belegte Lauf sein könnte, sowie Datensatz und Memory-Eintrag in derselben Minute ergeben ebenfalls `unknown`.
 
 Hooks und Gates in den versionierten `.githooks/` (Aktivierung: `git config core.hooksPath .githooks` oder `pwsh -NoProfile -File scripts/enable-hooks.ps1`; Einzelheiten in [.githooks/README.md](.githooks/README.md)):
@@ -158,9 +158,9 @@ Ausgabegrenzen (verbindlich, siehe `AGENTS.md` und Policy):
 - Keine Veröffentlichung nach außen; kein Lesen, Schreiben oder Ändern unter `Documents`. Die Übergabe ist ein gesonderter Schritt.
 - Das Benchmarks-Projekt (`external/benchmarks`) wird von hier nicht geschrieben; der lokale Checkout ist gitignored.
 
-Versioniert werden Konfiguration, Skripte, Policy, Memory, Arbeitsmappen und Review-Berichte. Lokal und gitignored sind private Daten und Arbeitsordner (`data/`, `backups/`, `external/`). Gitignored sind außerdem regenerierbare QA-Artefakte (Render-, Profil- und Cache-Ordner unter `review/`, `qa/`, `staging/`, `__pycache__/` u. a. sowie die Rohprotokolle `review/monthly-runs/*.log`); die Statusdateien und Berichte dazu bleiben versioniert (siehe `.gitignore` und [README_de.md](README_de.md)).
+Versioniert werden Konfiguration, Skripte, Policy, Memory, Arbeitsmappen und Review-Berichte. Lokal und gitignored sind private Daten und Arbeitsordner (`data/`, `backups/`, `external/`) sowie die Projektakten (`MEMORIES.md`, `PLANUNG.md`, `PROJECT_MANIFEST.md`). Gitignored sind außerdem regenerierbare QA-Artefakte (Render-, Profil- und Cache-Ordner unter `review/`, `qa/`, `staging/`, `__pycache__/` u. a. sowie die Rohprotokolle `review/monthly-runs/*.log`); die Statusdateien und Berichte dazu bleiben versioniert (siehe `.gitignore` und [README_de.md](README_de.md)).
 
-Überholte Fassungen liegen unter `archive/` und in `automation/archive/` (dort die historischen Codex-Skripte mit eigenem README); dort wird nichts gelöscht. `automation/memory.md` hält die Betriebspolicy und jeden Laufeintrag; `PLANUNG.md` den Planungsstand; `CHANGELOG.md` die Änderungen; `PROJECT_MANIFEST.md` den Prüfnachweis.
+Überholte Fassungen liegen unter `archive/` und in `automation/archive/` (dort die historischen Codex-Skripte mit eigenem README); dort wird nichts gelöscht. `automation/memory.md` hält die Betriebspolicy und jeden Laufeintrag; `CHANGELOG.md` die Änderungen; `docs/adr/` die dauerhaften Entscheidungen. Die lokalen Projektakten `PLANUNG.md` (Planungsstand), `MEMORIES.md` (Sitzungsprotokoll) und `PROJECT_MANIFEST.md` (Prüfnachweis) bleiben gitignored.
 
 ## 8. Grenzen und bekannte Lücken
 
@@ -168,16 +168,14 @@ Versioniert werden Konfiguration, Skripte, Policy, Memory, Arbeitsmappen und Rev
 - **Wochensnapshots:** Ist für eine Woche kein Live-Abruf möglich, bricht der direkte Refresh ab; ein getrennter `--offline`-Lauf nutzt die vorhandenen Snapshots aus `data/` (der Bericht nennt sie). Fehlende Wochen werden nicht rekonstruiert.
 - **Kein planmäßiger Wächter:** Der externe Auslöser ist die Windows-Aufgabe; ohne gestarteten Rechner zur Terminzeit entsteht kein Lauf. Der Statusprüfer meldet das als `missing`.
 - **`external/benchmarks` lokal:** Der frühere Submodul-Checkout ist lokal und gitignored; das Repository enthält seit 17.12.2026 kein Submodul mehr (ADR 0004). Der Refresh braucht ihn nicht.
-- **Historische Codex-Konfiguration:** `automation/automation.toml` ist die frühere Codex-Automationskonfiguration. Sie ist kein aktiver Bestandteil des Wochenlaufs (der heute unter `automation/monthly-prompt.md`, `automation/start_monthly_run.ps1` und der Windows-Aufgabe läuft), bleibt aber als Nachweis im Repo. Offener Punkt: Sie soll später die Liste der Pareto-Modelle für die Codex-Konfigurationsdatei bereitstellen (`PLANUNG.md` §10.4); vorerst bleibt sie unverändert.
+- **Historische Codex-Konfiguration:** `automation/automation.toml` ist die frühere Codex-Automationskonfiguration. Sie ist kein aktiver Bestandteil des Wochenlaufs (der heute unter `automation/monthly-prompt.md`, `automation/start_monthly_run.ps1` und der Windows-Aufgabe läuft), bleibt aber als Nachweis im Repo. Offener Punkt: Sie soll später die Liste der Pareto-Modelle für die Codex-Konfigurationsdatei bereitstellen (`PLANUNG.md` §10.4, lokal); vorerst bleibt sie unverändert.
 - **Keine Geheimnisse in Artefakten:** Alle Skripte lesen Schlüssel nur aus Umgebungsvariablen; keine Schlüssel, Token oder persönlichen Pfade in Snapshots, Berichten, Arbeitsmappen oder Logs.
 
 ## 9. Verweise und Quellen
 
 - [README_de.md](README_de.md) – Überblick, Installation, Workflow, Schnittstellen.
-- [PLANUNG.md](PLANUNG.md) – Zielbild, Entscheidungen (u. a. §8 zur Submodul-Verwerfung und zur Zwei-Gruppen-Pareto), offene Punkte.
 - [CHANGELOG.md](CHANGELOG.md) – datierte Änderungsnachweise je Lauf.
-- [PROJECT_MANIFEST.md](PROJECT_MANIFEST.md) – Struktur und SHA-256-Nachweis.
-- [MEMORIES.md](MEMORIES.md) – Sitzungs- und Entscheidungsprotokoll.
+- Lokale Projektakten (gitignored, nicht versioniert): `PLANUNG.md` (Zielbild, Entscheidungen, offene Punkte), `PROJECT_MANIFEST.md` (Struktur und SHA-256-Nachweis), `MEMORIES.md` (Sitzungs- und Entscheidungsprotokoll).
 - [automation/memory.md](automation/memory.md) – Betriebspolicy und Laufnachweise; [automation/monthly-prompt.md](automation/monthly-prompt.md) ist die einzige Promptquelle des Laufs.
 - [skills/monthly-price-benchmark-workbook/SKILL.md](skills/monthly-price-benchmark-workbook/SKILL.md) mit [Policy](skills/monthly-price-benchmark-workbook/references/policy.md) und Review-Skript unter `scripts/`.
 - `docs/` – teils historischer Bestand, darunter das ursprüngliche Pflichtenheft `docs/Zusammenfassung Monatlicher Preis- und Benchmark-Abgleich.md`, die LM-Studio-Anleitung und die Abrechnungsreferenz; die aktuelle operative Kurzform steht in der Policy.

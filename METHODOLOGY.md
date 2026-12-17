@@ -4,7 +4,7 @@ Deutsch: [METHODOLOGY_de.md](METHODOLOGY_de.md)
 
 This document describes the technical and methodological system of the project: where the data comes from, how models are matched, how cost per task is calculated, how the Pareto selection is produced, and which checks delimit a run. It supplements [README.md](README.md) (getting started, installation, operation) and the operative [Policy](skills/monthly-price-benchmark-workbook/references/policy.md) wherever a justification or a delimitation is needed; rules are not copied from the policy or skill, but linked.
 
-The status and decisions of individual runs are in [PLANUNG.md](PLANUNG.md) (target picture, open points), in [CHANGELOG.md](CHANGELOG.md) (what was changed), and in [automation/memory.md](automation/memory.md) (run evidence). The SHA-256 evidence is in [PROJECT_MANIFEST.md](PROJECT_MANIFEST.md).
+The status and decisions of individual runs are in [CHANGELOG.md](CHANGELOG.md) (what was changed), in [automation/memory.md](automation/memory.md) (run evidence), and in `docs/adr/` (durable decisions). The local project files `PLANUNG.md`, `MEMORIES.md`, and `PROJECT_MANIFEST.md` are gitignored and not part of the published repository.
 
 ## 1. Data Sources and Collection
 
@@ -30,7 +30,7 @@ The status and decisions of individual runs are in [PLANUNG.md](PLANUNG.md) (tar
 
 ### On the Role of `external/benchmarks`
 
-The Benchmarks project lives locally under `external/benchmarks` and is no longer included as a Git submodule (removed on 17.12.2026 before publication); the folder is gitignored and not part of the repository. The active identity and matching logic lives in `automation/refresh_workbook.py` (its own functions `model_identity_key`, `aa_identity`, `or_identity`, etc.); no active script imports the local checkout, so the refresh does not need it. Taking over the former submodule logic was explicitly rejected on 11.12.2026 (see [CHANGELOG.md](CHANGELOG.md) and [PLANUNG.md](PLANUNG.md) §8). Policy, skill, and manifest texts follow the code again as of 17.12.2026.
+The Benchmarks project lives locally under `external/benchmarks` and is no longer included as a Git submodule (removed on 17.12.2026 before publication); the folder is gitignored and not part of the repository. The active identity and matching logic lives in `automation/refresh_workbook.py` (its own functions `model_identity_key`, `aa_identity`, `or_identity`, etc.); no active script imports the local checkout, so the refresh does not need it. Taking over the former submodule logic was explicitly rejected on 11.12.2026 (see [CHANGELOG.md](CHANGELOG.md) and the local project file `PLANUNG.md` §8, not versioned). Policy, skill, and manifest texts follow the code again as of 17.12.2026.
 
 ## 2. Identity and Matching
 
@@ -140,7 +140,7 @@ Protection mechanisms in `automation/refresh_workbook.py`:
 Check tools in the repo:
 
 - `python -m ruff check .`, `python -m ruff format --check .`, `python -m pyright`, `python -m pytest -q`, and `python scripts/check_text_hygiene.py` (required after every run per `automation/monthly-prompt.md` and `AGENTS.md`; the tools are pinned in `requirements-ci.txt` and configured in `pyproject.toml`).
-- `python tools/check_manifest_hashes.py` checks the SHA-256 table in `PROJECT_MANIFEST.md`; with `--staged` it checks the Git index (used by `pre-commit`), so partial staging cannot pass the local gate. A deviating table blocks in `pre-commit` and `pre-push`.
+- `python tools/check_manifest_hashes.py` checks the SHA-256 table in the local, non-versioned `PROJECT_MANIFEST.md` when that file exists; in a fresh clone and in CI without the file the check is skipped. With `--staged` the table can be checked against the Git index. A deviating table blocks locally in `pre-commit` and `pre-push` as long as the file is present.
 - `python tools/check_monthly_run_status.py` reads `review/monthly-runs/` and `automation/memory.md` and reports in the JSON an `evidence` field (`run_record`, `memory`, or `none`), the weekly fields `expected_run_at`, `expected_week`, `expected_week_start`, `expected_week_end`, `process_status`, `run_status`, `run_id`, and the `verdict` of the calendar week (Monday–Sunday, last due Monday 14:00 local time). Records and memory entries are merged by time so the latest run determines the verdict. A run record counts only with a valid, non-future timestamp at or after the due time; its `status` is the wrapper process status, while the factual run status comes from the memory entry with the same `Lauf-ID` (only a line-anchored `Status:` field counts: `FAILED` → `failed`, `SUCCESS`/`PARTIAL_SUCCESS`/`NO_UPDATE` → `completed`, missing/mismatched status → `unknown`). Memory entries need a documented run date and time (first date token in the heading, not in the future); an entry dated the due Monday requires a time at or after 14:00, otherwise it is unverified and gives `unknown`. An unverified entry or record that could be newer than the latest proven run, and a record and memory entry in the same minute, also give `unknown`.
 
 Hooks and gates in the versioned `.githooks/` (activation: `git config core.hooksPath .githooks` or `pwsh -NoProfile -File scripts/enable-hooks.ps1`; details in [.githooks/README.md](.githooks/README.md)):
@@ -157,9 +157,9 @@ Output limits (binding, see `AGENTS.md` and the Policy):
 - No publication to the outside; no reading, writing, or changing under `Documents`. Taking over the result is a separate step.
 - The Benchmarks project (`external/benchmarks`) is not written to from here; the local checkout is gitignored.
 
-Versioned are configuration, scripts, policy, memory, workbooks, and review reports. Local and gitignored are private data and working folders (`data/`, `backups/`, `external/`). Gitignored are also regenerable QA artifacts (render, profile, and cache folders under `review/`, `qa/`, `staging/`, `__pycache__/`, etc., and the raw logs `review/monthly-runs/*.log`); the associated status files and reports remain versioned (see `.gitignore` and [README.md](README.md)).
+Versioned are configuration, scripts, policy, memory, workbooks, and review reports. Local and gitignored are private data and working folders (`data/`, `backups/`, `external/`) as well as the project files (`MEMORIES.md`, `PLANUNG.md`, `PROJECT_MANIFEST.md`). Gitignored are also regenerable QA artifacts (render, profile, and cache folders under `review/`, `qa/`, `staging/`, `__pycache__/`, etc., and the raw logs `review/monthly-runs/*.log`); the associated status files and reports remain versioned (see `.gitignore` and [README.md](README.md)).
 
-Superseded versions are under `archive/` and in `automation/archive/` (there, the historical Codex scripts with their own README); nothing is deleted there. `automation/memory.md` holds the operating policy and every run entry; `PLANUNG.md` the planning status; `CHANGELOG.md` the changes; `PROJECT_MANIFEST.md` the evidence.
+Superseded versions are under `archive/` and in `automation/archive/` (there, the historical Codex scripts with their own README); nothing is deleted there. `automation/memory.md` holds the operating policy and every run entry; `CHANGELOG.md` the changes; `docs/adr/` the durable decisions. The local project files `PLANUNG.md` (planning status), `MEMORIES.md` (session log), and `PROJECT_MANIFEST.md` (evidence) remain gitignored.
 
 ## 8. Limits and Known Gaps
 
@@ -167,16 +167,14 @@ Superseded versions are under `archive/` and in `automation/archive/` (there, th
 - **Weekly snapshots:** If a live fetch is not possible for a week, the direct refresh aborts; a separate `--offline` run uses the existing snapshots from `data/` (the report names them). Missing weeks are not reconstructed.
 - **No scheduled watchdog:** The external trigger is the Windows task; without a started computer at the scheduled time, no run occurs. The status checker reports this as `missing`.
 - **`external/benchmarks` local:** The former submodule checkout is local and gitignored; the repository no longer contains a submodule since 17.12.2026 (ADR 0004). The refresh does not need it.
-- **Historical Codex configuration:** `automation/automation.toml` is the former Codex automation configuration. It is not an active part of the weekly run (which today runs under `automation/monthly-prompt.md`, `automation/start_monthly_run.ps1`, and the Windows task), but remains in the repo as evidence. Open point: it shall later provide the list of Pareto models for the Codex configuration (`PLANUNG.md` §10.4); for now it stays unchanged.
+- **Historical Codex configuration:** `automation/automation.toml` is the former Codex automation configuration. It is not an active part of the weekly run (which today runs under `automation/monthly-prompt.md`, `automation/start_monthly_run.ps1`, and the Windows task), but remains in the repo as evidence. Open point: it shall later provide the list of Pareto models for the Codex configuration (`PLANUNG.md` §10.4, local); for now it stays unchanged.
 - **No secrets in artifacts:** All scripts read keys only from environment variables; no keys, tokens, or personal paths in snapshots, reports, workbooks, or logs.
 
 ## 9. References and Sources
 
 - [README.md](README.md) – overview, installation, workflow, interfaces.
-- [PLANUNG.md](PLANUNG.md) – target picture, decisions (including §8 on rejecting the submodule and on the two-group Pareto), open points.
 - [CHANGELOG.md](CHANGELOG.md) – dated change evidence per run.
-- [PROJECT_MANIFEST.md](PROJECT_MANIFEST.md) – structure and SHA-256 evidence.
-- [MEMORIES.md](MEMORIES.md) – session and decision log.
+- Local project files (gitignored, not versioned): `PLANUNG.md` (target picture, decisions, open points), `PROJECT_MANIFEST.md` (structure and SHA-256 evidence), `MEMORIES.md` (session and decision log).
 - [automation/memory.md](automation/memory.md) – operating policy and run evidence; [automation/monthly-prompt.md](automation/monthly-prompt.md) is the run's single prompt source.
 - [skills/monthly-price-benchmark-workbook/SKILL.md](skills/monthly-price-benchmark-workbook/SKILL.md) with [Policy](skills/monthly-price-benchmark-workbook/references/policy.md) and review script under `scripts/`.
 - `docs/` – partly historical holdings, including the original requirements document `docs/Zusammenfassung Monatlicher Preis- und Benchmark-Abgleich.md`, the LM Studio guide, and the billing reference; the current operative short form is in the Policy.

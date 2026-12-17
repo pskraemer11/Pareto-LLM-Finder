@@ -50,17 +50,20 @@ The technical and methodological rules are in [METHODOLOGY.md](METHODOLOGY.md). 
 | ↳                                          | `core.hooksPath`)                                                                              |                |
 | `requirements-ci.txt`                      | Pinned test and CI tools: `ruff`, `pytest`, `pyright`, `pip-audit`, `openpyxl`                 | versioned      |
 | `pyproject.toml`                           | Configuration for Ruff, pytest, and Pyright (no runtime dependencies declared)                 | versioned      |
-| `PLANUNG.md`                               | Status, corrections to the target picture, and open points                                     | versioned      |
+| `PLANUNG.md`                               | Status, corrections to the target picture, and open points (local)                             | local,         |
+| ↳                                          |                                                                                                | gitignored     |
 | `CHANGELOG.md`                             | Change log in Keep-a-Changelog style                                                           | versioned      |
-| `MEMORIES.md`                              | Status and decision log of the work sessions                                                   | versioned      |
-| `PROJECT_MANIFEST.md`                      | Purpose, structure, SHA-256 evidence, and project status                                       | versioned      |
+| `MEMORIES.md`                              | Status and decision log of the work sessions (local)                                           | local,         |
+| ↳                                          |                                                                                                | gitignored     |
+| `PROJECT_MANIFEST.md`                      | Purpose, structure, SHA-256 evidence, and project status (local)                               | local,         |
+| ↳                                          |                                                                                                | gitignored     |
 | `METHODOLOGY.md`, `METHODOLOGY_de.md`      | Technical-methodological system in English and German (matching, costs, Pareto, gates)         | versioned      |
 
-\* Gitignored are private and local working folders (`data/`, `backups/`, `external/`) as well as regenerable artifacts (`.gitignore`): QA render and profile folders under `review/` (`review/render_*/`, `review/lo_*/`, `review/uno_*/`, `review/recalc_*/`, `review/qa/`), `qa/`, caches (`__pycache__/`, `.pytest_cache/`, `.ruff_cache/`), `staging/`, `tests/artifacts/` (pytest `tmp_path`), and the raw logs `review/monthly-runs/*.log`. The associated status files (`*.json`) and reports (`*.md`) remain versioned.
+\* Gitignored are private and local working folders (`data/`, `backups/`, `external/`), the local project files (`MEMORIES.md`, `PLANUNG.md`, `PROJECT_MANIFEST.md`) as well as regenerable artifacts (`.gitignore`): QA render and profile folders under `review/` (`review/render_*/`, `review/lo_*/`, `review/uno_*/`, `review/recalc_*/`, `review/qa/`), `qa/`, caches (`__pycache__/`, `.pytest_cache/`, `.ruff_cache/`), `staging/`, `tests/artifacts/` (pytest `tmp_path`), and the raw logs `review/monthly-runs/*.log`. The associated status files (`*.json`) and reports (`*.md`) remain versioned.
 
 ### Note on `external/benchmarks`
 
-The Benchmarks project lives locally under `external/benchmarks` and is no longer included as a Git submodule (the binding was removed on 17.12.2026 before publication); the folder is gitignored and not part of the repository. The active identity and matching logic lives in `automation/refresh_workbook.py` (its own functions `model_identity_key`, `aa_identity`, `or_identity`, …); no active script imports the local checkout, so the refresh does not need it. Taking over the former submodule logic was explicitly rejected on 11.12.2026 (see [CHANGELOG.md](CHANGELOG.md), [PLANUNG.md](PLANUNG.md) §8). The Benchmarks project is not written to from here.
+The Benchmarks project lives locally under `external/benchmarks` and is no longer included as a Git submodule (the binding was removed on 17.12.2026 before publication); the folder is gitignored and not part of the repository. The active identity and matching logic lives in `automation/refresh_workbook.py` (its own functions `model_identity_key`, `aa_identity`, `or_identity`, …); no active script imports the local checkout, so the refresh does not need it. Taking over the former submodule logic was explicitly rejected on 11.12.2026 (see [CHANGELOG.md](CHANGELOG.md) and the local project file `PLANUNG.md` §8, not versioned). The Benchmarks project is not written to from here.
 
 ## Workflow
 
@@ -76,7 +79,7 @@ Procedure (all three paths use the same scripts and rules):
 2. Local inventory (separate manual step, not part of the unattended weekly run): `pwsh -NoProfile -File automation/list-models.ps1 -ModelsRoot <models-folder>` writes `gguf-liste.txt`, `model-list.json`, and `artificial-analysis-models.json` into that folder (the script default is a machine-specific model directory outside the repository; set it explicitly). `automation/monthly-prompt.md` does not call it because its outputs are written outside the project folder. Name the source (`lms`, `api`, or `derived-from-filesystem`) in the inventory report. `refresh_workbook.py` does not read these files: it keeps the previous local area and always marks it `not updated`.
 3. Refresh: `python automation/refresh_workbook.py --run-date <YYYY-MM-DD>` creates the new workbook and, if the backup path does not exist yet, a byte-identical backup. With new Explorer CSVs, run `analysis/openrouter_explorer_profile.py` first. Without live sources: `--offline` with local snapshots from `data/`. A live fetch error aborts the direct refresh with an exception; a completed workbook then needs a separate manual run with `--offline` against existing snapshots.
 4. Review: Reopen the workbook (openpyxl), check error tokens and ZIP integrity, visual inspection in LibreOffice; report to `review/`.
-5. Completion: Add a run entry with status to `automation/memory.md`, update `PROJECT_MANIFEST.md` if evidence changed, run the check commands from [Installation and Setup](#installation-and-setup) (Ruff check and format, Pyright, pytest, text hygiene, manifest hashes).
+5. Completion: Add a run entry with status to `automation/memory.md`, update the local `PROJECT_MANIFEST.md` if evidence changed (when present; not versioned), run the check commands from [Installation and Setup](#installation-and-setup) (Ruff check and format, Pyright, pytest, text hygiene, manifest hashes locally only).
 
 Run status values: `SUCCESS`, `PARTIAL_SUCCESS`, `NO_UPDATE`, `FAILED`. The status checker `python tools/check_monthly_run_status.py` reads the run records in `review/monthly-runs/` and the memory entries in `automation/memory.md` and outputs a JSON verdict (`verdict`, `evidence`, `reason`) for the current calendar week (Monday–Sunday) and the last due Monday 14:00 local time. Records and memory entries are compared by time, so the latest run wins. A run record needs a valid, non-future timestamp at or after that due time; its `status` is the wrapper process status, and the factual run status comes from the memory entry with the same `Lauf-ID` (only a line-anchored `Status:` field counts; `FAILED` gives `failed`, `SUCCESS`/`PARTIAL_SUCCESS`/`NO_UPDATE` give `completed`, a missing or mismatched status gives `unknown`). Memory entries need a documented run date and time (read from the first date token in the heading; not in the future); an entry dated the due Monday needs a time at or after 14:00, otherwise it is unverified and gives `unknown`. An unverified entry or record that could be newer than the latest proven run, and a record and memory entry in the same minute, also give `unknown`.
 
@@ -111,7 +114,7 @@ The headless path writes, via `automation/start_monthly_run.ps1`, a record `revi
 | ↳                                                                    | `--workbook <path> --report <report.json> [--freshness-days N]`                       |
 | `tools/check_monthly_run_status.py`                                  | JSON run evidence for the current week (Monday–Sunday, last due Monday 14:00 local    |
 | ↳                                                                    | time) from `review/monthly-runs/` and `automation/memory.md`                          |
-| `tools/check_manifest_hashes.py`                                     | Check the SHA-256 table in `PROJECT_MANIFEST.md` (`--staged` checks the Git index;    |
+| `tools/check_manifest_hashes.py`                                     | Check the SHA-256 table in the local `PROJECT_MANIFEST.md` (only when present;        |
 | ↳                                                                    | `--update` updates the hashes)                                                        |
 | `automation/start_monthly_run.ps1`                                   | Headless run via `opencode run --agent general --auto`; accepts `-RunDate`, `-Model`, |
 | ↳                                                                    | `-CatchUp`                                                                            |
@@ -193,15 +196,13 @@ python tools\check_monthly_run_status.py
 pwsh -NoProfile -File automation/list-models.ps1 -ModelsRoot <models-folder>
 ```
 
-`actionlint` (installed separately; also part of the test gate) and `bash tools/githooks-test/testrun.sh` (hook behavior samples; needs Git Bash and gitleaks) complement the list.
+`actionlint` (installed separately; also part of the test gate) and `bash tools/githooks-test/testrun.sh` (hook behavior samples; needs Git Bash and gitleaks) complement the list. The manifest check runs locally only when the non-versioned `PROJECT_MANIFEST.md` exists; in a fresh clone it is skipped.
 
 ## Further Documentation
 
 - [METHODOLOGY.md](METHODOLOGY.md) – data sources, identity and matching, cost calculation, Pareto method, workbook structure, gates.
-- [PLANUNG.md](PLANUNG.md) – target picture, decisions, and open points.
 - [CHANGELOG.md](CHANGELOG.md) – the project's change log.
-- [MEMORIES.md](MEMORIES.md) – status and decision log.
-- [PROJECT_MANIFEST.md](PROJECT_MANIFEST.md) – structure and SHA-256 evidence.
 - [skills/monthly-price-benchmark-workbook/](skills/monthly-price-benchmark-workbook/SKILL.md) – binding skill with [Policy](skills/monthly-price-benchmark-workbook/references/policy.md).
-- `docs/adr/` contains accepted architecture decisions: weekly Monday schedule (`0001`), shared hook/CI test baseline (`0002`), and gitleaks without ignore exceptions plus the one-time history cleanup (`0003`).
+- Local project files (gitignored, not versioned): `PLANUNG.md`, `MEMORIES.md`, `PROJECT_MANIFEST.md`.
+- `docs/adr/` contains accepted architecture decisions: weekly Monday schedule (`0001`), shared hook/CI test baseline (`0002`), gitleaks without ignore exceptions plus history cleanup (`0003`), GitHub publication with cleanup and submodule removal (`0004`), and local project files outside the repository (`0005`).
 - `docs/` contains the original requirements document (`docs/Zusammenfassung Monatlicher Preis- und Benchmark-Abgleich.md`), the LM Studio guide, and further documents; they are partly historical and serve as provenance.

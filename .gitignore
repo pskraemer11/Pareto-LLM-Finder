@@ -15,7 +15,7 @@ staging/
 
 # --- Regenerierbare QA-Render-, Profil- und Testartefakte ---
 # Der Nachweis steht in review\*.md; die Dateien selbst sind jederzeit neu
-# erzeugbar und stehen deshalb nicht in der SHA-256-Tabelle des PROJECT_MANIFEST.md.
+# erzeugbar und stehen deshalb nicht in der lokalen SHA-256-Tabelle.
 qa/
 review/qa/
 review/lo_*/
@@ -36,6 +36,11 @@ tests/artifacts/
 data/
 backups/
 external/
+
+# Lokale Projektakten (nicht veroeffentlichen)
+/MEMORIES.md
+/PLANUNG.md
+/PROJECT_MANIFEST.md
 
 # Windows-Verknuepfungen mit lokalen Pfaden
 *.lnk
