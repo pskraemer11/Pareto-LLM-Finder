@@ -331,7 +331,9 @@ def test_add_chart_formula_result_caches_accepts_self_closing_empty_v(tmp_path: 
     # <v/> instead of <v></v>. Rewrite the saved sheet to cover that form.
     with zipfile.ZipFile(path) as archive:
         entries = {name: archive.read(name) for name in archive.namelist()}
-    sheet_xml, replacements = re.subn(r"</f><v></v>", "</f><v/>", entries["xl/worksheets/sheet1.xml"].decode("utf-8"))
+    sheet_xml, replacements = re.subn(
+        r"</f><v(?:\s*/>|></v>)", "</f><v/>", entries["xl/worksheets/sheet1.xml"].decode("utf-8")
+    )
     assert replacements >= 1
     entries["xl/worksheets/sheet1.xml"] = sheet_xml.encode("utf-8")
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:

@@ -1451,10 +1451,9 @@ def add_chart_formula_result_caches(path: Path) -> None:
                 text = data.decode("utf-8")
                 for cell_ref, value in values.items():
                     pattern = re.compile(
-                        rf'(<c\b(?=[^>]*\br="{re.escape(cell_ref)}")[^>]*>.*?<f(?:\s[^>]*)?>.*?</f>\s*)'
-                        r"(?:<v(?:\s[^>]*)?>.*?</v>|<v(?:\s[^>]*)?/>)"
-                        r"(\s*</c>)",
-                        re.DOTALL,
+                        rf'(<c\b(?=[^>]*\br="{re.escape(cell_ref)}")[^>]*>\s*<f(?:\s[^>]*)?>[^<]*</f>\s*)'
+                        r"(?:<v(?:\s[^>]*)?>[^<]*</v>|<v(?:\s[^>]*)?/>)"
+                        r"(\s*</c>)"
                     )
                     text, count = pattern.subn(rf"\g<1><v>{value}</v>\g<2>", text, count=1)
                     if count != 1:
