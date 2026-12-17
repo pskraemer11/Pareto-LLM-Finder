@@ -7,20 +7,25 @@ import json
 import os
 import re
 import shutil
+import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard, cast
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import openpyxl
-from openpyxl.comments import Comment
-from openpyxl.chart import Reference, ScatterChart, Series
+from openpyxl.cell import Cell
+from openpyxl.chart import Reference, ScatterChart
 from openpyxl.chart.label import DataLabelList
 from openpyxl.chart.series import SeriesLabel
+from openpyxl.chart.series_factory import SeriesFactory
+from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.cell import range_boundaries
+from openpyxl.worksheet.worksheet import Worksheet
 
 AA_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 AA_DOCS = "https://artificialanalysis.ai/data-api/docs#getLanguageModelsFree"
@@ -44,7 +49,7 @@ LOG_REPORT = ROOT / "analysis" / "openrouter_token_profile_explorer_20260630_202
 
 
 def now_utc() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def sha256_path(path: Path) -> str:
@@ -182,7 +187,7 @@ def compatible_effort(aa_effort: str, or_effort: str) -> bool:
 
 
 def pareto_frontier(
-    candidates: list[tuple[float, float, str, Any]],
+    candidates: Sequence[tuple[float, float, str, Any]],
 ) -> list[tuple[float, float, str, Any]]:
     ordered = sorted(candidates, key=lambda item: (item[0], -item[1], item[2]))
     frontier: list[tuple[float, float, str, Any]] = []
@@ -208,7 +213,7 @@ def is_free_price(prompt: object, completion: object) -> bool:
 
 
 def best_free_candidate(
-    candidates: list[tuple[float, float, str, Any]],
+    candidates: Sequence[tuple[float, float, str, Any]],
 ) -> tuple[float, float, str, Any] | None:
     """Winner of the free group: highest intelligence; first one on ties.
 
@@ -304,11 +309,13 @@ def build_aa_or_matches(
 
 
 def fetch_json(url: str, key: str | None = None, key_header: str = "Authorization") -> dict[str, Any]:
+    if urllib.parse.urlparse(url).scheme not in {"http", "https"}:
+        raise ValueError(f"Refusing non-http(s) URL: {url!r}")
     headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
     if key:
         headers[key_header] = f"Bearer {key}" if key_header == "Authorization" else key
-    request = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(request, timeout=90) as response:
+    request = urllib.request.Request(url, headers=headers)  # noqa: S310
+    with urllib.request.urlopen(request, timeout=90) as response:  # noqa: S310
         payload = json.load(response)
     if not isinstance(payload, dict):
         raise RuntimeError(f"Unexpected JSON object from {url}")
@@ -430,16 +437,14 @@ def exact_or_for_slug(slug: str, models: list[dict[str, Any]]) -> tuple[str | No
     return matches[0] if len(matches) == 1 else (None, None)
 
 
-def copy_style(source: openpyxl.cell.cell.Cell, target: openpyxl.cell.cell.Cell) -> None:
+def copy_style(source: Cell, target: Cell) -> None:
     if source.has_style:
         target._style = copy.copy(source._style)
-    target.alignment = copy.copy(source.alignment)
+    target.alignment = cast(Alignment, copy.copy(source.alignment))
     target.number_format = source.number_format
 
 
-def setup_sheet_title(
-    ws: openpyxl.worksheet.worksheet.Worksheet, title: str, subtitle: str, note: str, end_col: int
-) -> None:
+def setup_sheet_title(ws: Worksheet, title: str, subtitle: str, note: str, end_col: int) -> None:
     end_letter = get_column_letter(end_col)
     ws.merge_cells(f"A1:{end_letter}1")
     ws.merge_cells(f"A2:{end_letter}2")
@@ -459,7 +464,7 @@ def setup_sheet_title(
     ws.sheet_view.showGridLines = True
 
 
-def apply_header(ws: openpyxl.worksheet.worksheet.Worksheet, row: int, headers: list[str]) -> None:
+def apply_header(ws: Worksheet, row: int, headers: list[str]) -> None:
     fill = PatternFill("solid", fgColor="5B9BD5")
     for index, header in enumerate(headers, 1):
         cell = ws.cell(row, index, header)
@@ -481,7 +486,7 @@ def weighted_formula(row: int, first_col: str) -> str:
     )
 
 
-def is_numeric_cell_value(value: object) -> bool:
+def is_numeric_cell_value(value: object) -> TypeGuard[int | float]:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
@@ -498,7 +503,7 @@ def weighted_task_cost(
     input_price: object,
     output_price: object,
     cached_read_price: object,
-    profile_ws: openpyxl.worksheet.worksheet.Worksheet,
+    profile_ws: Worksheet,
 ) -> float | None:
     """Calculate the value represented by weighted_formula for number styling."""
     if not is_numeric_cell_value(input_price) or not is_numeric_cell_value(output_price):
@@ -1000,7 +1005,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
     eligible_source_rows.sort(
         key=lambda source_row: (
             task_cost_for_source_row(source_row),
-            -(source.cell(source_row, 4).value or 0),
+            -(cast(float, source.cell(source_row, 4).value or 0)),
             str(source.cell(source_row, 1).value or ""),
         )
     )
@@ -1061,7 +1066,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         if static_cost is None:
             raise ValueError(f"Pareto cost unexpectedly unverified for comparison row {source_row}")
         cost = static_cost * 1000
-        intelligence = float(source.cell(source_row, 4).value)
+        intelligence = float(cast("int | float", source.cell(source_row, 4).value))
         label = str(source.cell(source_row, 1).value or "")
         candidate = (cost, intelligence, label, label)
         # Same two groups as in the comparison sheet: the paid models form the
@@ -1154,7 +1159,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         # one-point series after E4 changes.
         x_values = Reference(ws, min_col=14, min_row=6, max_row=bound_start - 1)
         y_values = Reference(ws, min_col=15, min_row=6, max_row=bound_start - 1)
-        series = Series(y_values, x_values)
+        series = SeriesFactory(y_values, x_values)
         series.tx = SeriesLabel(v="AA Intelligence")
         series.marker.symbol = "circle"
         series.marker.size = 5
@@ -1168,7 +1173,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         # separate one-point series, never a segment of the line. With no paid
         # frontier at all, no line is drawn and only the free point remains.
         if pareto_records:
-            pareto_line = Series(
+            pareto_line = SeriesFactory(
                 Reference(ws, min_col=26, min_row=pareto_start, max_row=pareto_end),
                 Reference(ws, min_col=25, min_row=pareto_start, max_row=pareto_end),
             )
@@ -1186,7 +1191,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         for record_index, (_, _, label) in enumerate(line_records):
             record_row = pareto_start + record_index
             marker_color = "ED7D31" if record_index >= len(pareto_records) else "444444"
-            label_series = Series(
+            label_series = SeriesFactory(
                 Reference(ws, min_col=26, min_row=record_row, max_row=record_row),
                 Reference(ws, min_col=25, min_row=record_row, max_row=record_row),
             )
@@ -1212,7 +1217,7 @@ def rebuild_aa_intelligence_cost_chart(wb: openpyxl.Workbook) -> dict[str, int]:
         # its numeric endpoints in Calc's automatic scale but draws no diagonal
         # across the plot. Automatic scaling follows the recalculated boundary
         # formulas instead of a stale chart snapshot.
-        axis_bounds = Series(
+        axis_bounds = SeriesFactory(
             Reference(ws, min_col=17, min_row=bound_start, max_row=bound_start + 1),
             Reference(ws, min_col=16, min_row=bound_start, max_row=bound_start + 1),
         )
@@ -1276,11 +1281,16 @@ def add_scatter_chart_caches(path: Path) -> None:
     # largest Pareto x when that exceeds E4. The main window stays at E4.
     upper_cell = ws.cell(axis_bound_start + 1, 16).value
     if isinstance(upper_cell, str) and re.fullmatch(r"=MAX\(\$E\$4,MAX\(\$V\$6:\$V\$\d+\)\)", upper_cell):
-        axis_bound_x = [bound_x[0], max([float(bound_x[1]), *[float(x) for x, _ in frontier]])]
+        axis_bound_x = [
+            bound_x[0],
+            max([float(cast("int | float", bound_x[1])), *[float(cast("int | float", x)) for x, _ in frontier]]),
+        ]
     else:
         axis_bound_x = list(bound_x)
     valid_main = [
-        (x, y) for x, y in zip(base_x, base_y) if bound_x[0] <= x <= bound_x[1] and bound_y[0] <= y <= bound_y[1]
+        (x, y)
+        for x, y in zip(base_x, base_y, strict=True)
+        if bound_x[0] <= x <= bound_x[1] and bound_y[0] <= y <= bound_y[1]
     ]
     # Pareto frontier is not axis-window filtered (mirrors the Y/Z formulas).
     valid_frontier = list(frontier)
@@ -1301,7 +1311,7 @@ def add_scatter_chart_caches(path: Path) -> None:
 
         def cache(values: list[object]) -> str:
             points = "".join(
-                f'<{xml_prefix}pt idx="{index}"><{xml_prefix}v>{format(float(value), ".17g")}</{xml_prefix}v></{xml_prefix}pt>'
+                f'<{xml_prefix}pt idx="{index}"><{xml_prefix}v>{format(float(cast("int | float", value)), ".17g")}</{xml_prefix}v></{xml_prefix}pt>'
                 for index, value in enumerate(values)
             )
             return f'<{xml_prefix}numCache><{xml_prefix}formatCode>General</{xml_prefix}formatCode><{xml_prefix}ptCount val="{len(values)}"/>{points}</{xml_prefix}numCache>'
@@ -1369,7 +1379,7 @@ def add_chart_formula_result_caches(path: Path) -> None:
     bounds = tuple(float(ws[cell].value) for cell in ("C4", "E4", "G4", "I4"))
     min_x, max_x, min_y, max_y = bounds
 
-    def numeric(value: object) -> bool:
+    def numeric(value: object) -> TypeGuard[int | float]:
         return isinstance(value, (int, float)) and not isinstance(value, bool)
 
     def in_bounds(x: object, y: object) -> bool:
@@ -1382,9 +1392,9 @@ def add_chart_formula_result_caches(path: Path) -> None:
         pareto_x = ws.cell(row, 22).value
         pareto_y = ws.cell(row, 23).value
         if str(ws.cell(row, 14).value or "").startswith("="):
-            values[f"N{row}"] = format(float(base_x), ".17g") if in_bounds(base_x, base_y) else ""
+            values[f"N{row}"] = format(float(cast("int | float", base_x)), ".17g") if in_bounds(base_x, base_y) else ""
         if str(ws.cell(row, 15).value or "").startswith("="):
-            values[f"O{row}"] = format(float(base_y), ".17g") if in_bounds(base_x, base_y) else ""
+            values[f"O{row}"] = format(float(cast("int | float", base_y)), ".17g") if in_bounds(base_x, base_y) else ""
         # Pareto caches mirror the Y/Z formulas: unfiltered by the axis window.
         if str(ws.cell(row, 25).value or "").startswith("="):
             values[f"Y{row}"] = format(float(pareto_x), ".17g") if numeric(pareto_x) else ""
@@ -1398,7 +1408,7 @@ def add_chart_formula_result_caches(path: Path) -> None:
         match = re.fullmatch(r"=MAX\(\$E\$4,MAX\(\$V\$6:\$V\$(\d+)\)\)", str(cell_value or ""))
         if match:
             pareto_xs = [
-                float(ws.cell(pareto_row, 22).value)
+                float(cast("int | float", ws.cell(pareto_row, 22).value))
                 for pareto_row in range(6, int(match.group(1)) + 1)
                 if numeric(ws.cell(pareto_row, 22).value)
             ]
@@ -1525,10 +1535,10 @@ def rebuild_lmstudio_status(wb: openpyxl.Workbook, status: str) -> None:
             "Lokaler Bereich erhält PARTIAL_SUCCESS",
         ],
         [
-            "Blacklist / identity",
+            "Identity logic",
             "reference",
-            "external/benchmarks/src/benchmark_config.py; model_identity.py",
-            "Regeln vorhanden, aber ohne aktuelles Inventory nicht ausgeführt",
+            "automation/refresh_workbook.py",
+            "Aktive Identitäts- und Matching-Logik; lokale Inventur wird vom Refresh nicht verarbeitet",
             "Kein neuer lokaler Datensatz erzeugt",
         ],
     ]
@@ -1547,6 +1557,7 @@ def format_workbook_tables(
 ) -> None:
     """Apply the numeric, USD, date, and thin-grid presentation contract."""
     from datetime import date
+
     from openpyxl.utils.datetime import from_excel
 
     thin = Side(style="thin", color="B7B7B7")
@@ -1616,7 +1627,7 @@ def format_workbook_tables(
 
     def excel_date(value: int | float) -> datetime:
         if abs(float(value)) >= 100_000_000:
-            return datetime.fromtimestamp(float(value), timezone.utc).replace(tzinfo=None)
+            return datetime.fromtimestamp(float(value), UTC).replace(tzinfo=None)
         converted = from_excel(float(value))
         if isinstance(converted, datetime):
             return converted
@@ -1635,7 +1646,11 @@ def format_workbook_tables(
         if ws.title == "AA Intelligence vs OR Kosten":
             header_row = 5
             main_last_row = max(
-                (cell.row for cell in ws._cells.values() if cell.column == 1 and is_numeric_cell_value(cell.value)),
+                (
+                    cast(int, cell.row)
+                    for cell in ws._cells.values()
+                    if cell.column == 1 and is_numeric_cell_value(cell.value)
+                ),
                 default=header_row,
             )
             format_last_row = max(
@@ -1651,7 +1666,9 @@ def format_workbook_tables(
             format_last_row = default_last_row
             if ws.auto_filter.ref:
                 try:
-                    _, filter_header_row, filter_max_col, filter_last_row = range_boundaries(ws.auto_filter.ref)
+                    _, filter_header_row, filter_max_col, filter_last_row = cast(
+                        "tuple[int, int, int, int]", range_boundaries(ws.auto_filter.ref)
+                    )
                     if filter_header_row == header_row:
                         format_last_row = filter_last_row
                         format_max_col = filter_max_col
@@ -1687,7 +1704,7 @@ def format_workbook_tables(
                     continue
                 if kind == "date":
                     if is_numeric_cell_value(value):
-                        cell.value = excel_date(value)
+                        cast(Any, cell).value = excel_date(value)
                     if isinstance(cell.value, (datetime, date)) or isinstance(cached, (datetime, date)):
                         cell.number_format = date_format
                     elif is_formula and is_numeric_cell_value(cached):

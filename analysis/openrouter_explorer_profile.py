@@ -439,7 +439,8 @@ def fetch_request_counts(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        # ANALYTICS_QUERY_URL is a trusted module constant (https), no user input.
+        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
             raw = response.read()
     except urllib.error.HTTPError as exc:
         raise RuntimeError(f"OpenRouter analytics query failed with HTTP {exc.code}") from None
@@ -768,7 +769,8 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
         cache_per = safe_ratio(float(sums["cache"]), float(sums["input_uncached"]))
         output_per = safe_ratio(float(sums["output"]), float(sums["input_uncached"]))
         if request_mode:
-            assert requests_by_key is not None
+            if requests_by_key is None:
+                raise RuntimeError("request_mode requires request counts")
             cohort_requests = sum(int(requests_by_key.get(key, 0)) for key in keys)
             return {
                 "name": name,
@@ -1048,7 +1050,8 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
         "model_values": models,
     }
     if request_mode:
-        assert requests_by_key is not None
+        if requests_by_key is None:
+            raise RuntimeError("request_mode requires request counts")
         data_quality.update(
             {
                 "requests_rows": join_stats["requests_rows"],

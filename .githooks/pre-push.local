@@ -13,6 +13,13 @@
 # ---------------------------------------------------------------------------
 set -eu
 
+# Die CI-Hook-Regeln (.github/workflows/hook-regeln.yml) und
+# tools/githooks-test/testrun.sh pruefen nur die gemeinsamen
+# Privacy-/Secret-Regeln; das projektlokale PowerShell-Gate
+# (.githooks/pre_push.ps1: Ruff/Manifest) laeuft dort nicht.
+# Echte Pushes ohne die Variable fuehren es weiter aus.
+if [ "${GITHOOKS_LOCAL_GATE:-1}" = "0" ]; then exit 0; fi
+
 repo_root="$(git rev-parse --show-toplevel)"
 exec pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass \
   -File "$repo_root/.githooks/pre_push.ps1" "$@"

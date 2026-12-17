@@ -147,7 +147,7 @@ def test_fetch_request_counts_posts_time_range_and_parses(monkeypatch: pytest.Mo
     captured: dict[str, object] = {}
 
     class _Response(io.BytesIO):
-        def __enter__(self) -> "_Response":
+        def __enter__(self) -> _Response:
             return self
 
         def __exit__(self, *exc: object) -> bool:

@@ -7,7 +7,7 @@ import math
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 TOKEN_FIELDS = ("tokens_prompt", "tokens_cached", "tokens_completion", "tokens_reasoning")
 COST_FIELDS = ("cost_total", "cost_cache", "cost_web_search", "cost_file_processing", "byok_usage_inference")
@@ -15,7 +15,9 @@ PRIMARY_FINISH_REASONS = {"complete", "stop", "tool_calls"}
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Derive a reproducible token-volume profile from an OpenRouter activity CSV.")
+    parser = argparse.ArgumentParser(
+        description="Derive a reproducible token-volume profile from an OpenRouter activity CSV."
+    )
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--json", required=True, type=Path)
     parser.add_argument("--markdown", required=True, type=Path)
@@ -155,9 +157,15 @@ def aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
     ratios = {
         field: {
             "n": sum(item["metrics"][field] is not None for item in metric_rows),
-            "median": quantile([item["metrics"][field] for item in metric_rows if item["metrics"][field] is not None], 0.5),
-            "p25": quantile([item["metrics"][field] for item in metric_rows if item["metrics"][field] is not None], 0.25),
-            "p75": quantile([item["metrics"][field] for item in metric_rows if item["metrics"][field] is not None], 0.75),
+            "median": quantile(
+                [item["metrics"][field] for item in metric_rows if item["metrics"][field] is not None], 0.5
+            ),
+            "p25": quantile(
+                [item["metrics"][field] for item in metric_rows if item["metrics"][field] is not None], 0.25
+            ),
+            "p75": quantile(
+                [item["metrics"][field] for item in metric_rows if item["metrics"][field] is not None], 0.75
+            ),
         }
         for field in ratio_fields
     }
@@ -171,9 +179,15 @@ def aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "output": sums["output"],
             "cache_per_uncached_input": safe_ratio(sums["cache"], sums["input_uncached"]),
             "output_per_uncached_input": safe_ratio(sums["output"], sums["input_uncached"]),
-            "uncached_input_share_of_three_way_volume": safe_ratio(sums["input_uncached"], sums["input_uncached"] + sums["cache"] + sums["output"]),
-            "cache_share_of_three_way_volume": safe_ratio(sums["cache"], sums["input_uncached"] + sums["cache"] + sums["output"]),
-            "output_share_of_three_way_volume": safe_ratio(sums["output"], sums["input_uncached"] + sums["cache"] + sums["output"]),
+            "uncached_input_share_of_three_way_volume": safe_ratio(
+                sums["input_uncached"], sums["input_uncached"] + sums["cache"] + sums["output"]
+            ),
+            "cache_share_of_three_way_volume": safe_ratio(
+                sums["cache"], sums["input_uncached"] + sums["cache"] + sums["output"]
+            ),
+            "output_share_of_three_way_volume": safe_ratio(
+                sums["output"], sums["input_uncached"] + sums["cache"] + sums["output"]
+            ),
         },
         "row_level_ratio_distribution": ratios,
         "actual_cost": actual_cost_summary(metric_rows),
@@ -181,7 +195,9 @@ def aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def actual_cost_summary(metric_rows: list[dict[str, Any]]) -> dict[str, Any]:
-    observed = [item["metrics"]["actual_cost_total"] for item in metric_rows if item["metrics"]["actual_cost_total"] is not None]
+    observed = [
+        item["metrics"]["actual_cost_total"] for item in metric_rows if item["metrics"]["actual_cost_total"] is not None
+    ]
     cache_adjustments = [item["metrics"]["cache_cost_adjustment"] for item in metric_rows]
     total = sum(observed)
     cache_adjustment = sum(cache_adjustments)
@@ -212,13 +228,23 @@ def group_summary(rows: list[dict[str, Any]], key: str, limit: int = 30) -> list
                 "finish_reasons": dict(Counter(row["finish_reason_normalized"] for row in group_rows)),
                 "provider_names": dict(Counter(row["provider_name"] for row in group_rows)),
                 "sums": sums,
-                "cache_per_uncached_input": profile["volume_relation_uncached_input_cache_output"]["cache_per_uncached_input"],
-                "output_per_uncached_input": profile["volume_relation_uncached_input_cache_output"]["output_per_uncached_input"],
-                "median_cache_share_of_prompt": profile["row_level_ratio_distribution"]["cache_share_of_prompt"]["median"],
-                "median_output_to_uncached_input": profile["row_level_ratio_distribution"]["output_to_uncached_input"]["median"],
+                "cache_per_uncached_input": profile["volume_relation_uncached_input_cache_output"][
+                    "cache_per_uncached_input"
+                ],
+                "output_per_uncached_input": profile["volume_relation_uncached_input_cache_output"][
+                    "output_per_uncached_input"
+                ],
+                "median_cache_share_of_prompt": profile["row_level_ratio_distribution"]["cache_share_of_prompt"][
+                    "median"
+                ],
+                "median_output_to_uncached_input": profile["row_level_ratio_distribution"]["output_to_uncached_input"][
+                    "median"
+                ],
             }
         )
-    summaries.sort(key=lambda item: item["sums"]["input_uncached"] + item["sums"]["cache"] + item["sums"]["output"], reverse=True)
+    summaries.sort(
+        key=lambda item: item["sums"]["input_uncached"] + item["sums"]["cache"] + item["sums"]["output"], reverse=True
+    )
     return summaries[:limit]
 
 
@@ -234,9 +260,15 @@ def weighted_cost_profile(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "name": name,
             "rows": count,
             "task_share": safe_ratio(count, len(rows)),
-            "average_tokens_per_task": {field: safe_ratio(sums[field], count) for field in ("input_uncached", "cache", "output")},
-            "cache_per_uncached_input": aggregate_profile["volume_relation_uncached_input_cache_output"]["cache_per_uncached_input"],
-            "output_per_uncached_input": aggregate_profile["volume_relation_uncached_input_cache_output"]["output_per_uncached_input"],
+            "average_tokens_per_task": {
+                field: safe_ratio(sums[field], count) for field in ("input_uncached", "cache", "output")
+            },
+            "cache_per_uncached_input": aggregate_profile["volume_relation_uncached_input_cache_output"][
+                "cache_per_uncached_input"
+            ],
+            "output_per_uncached_input": aggregate_profile["volume_relation_uncached_input_cache_output"][
+                "output_per_uncached_input"
+            ],
             "actual_cost": aggregate_profile["actual_cost"],
         }
 
@@ -244,10 +276,22 @@ def weighted_cost_profile(rows: list[dict[str, Any]]) -> dict[str, Any]:
     cache_active = profile("with_cache", cache_active_rows)
     total_actual_cost = sum((row.get("cost_total") or 0.0) for row in rows)
     for profile_data in (no_cache, cache_active):
-        profile_data["actual_cost"]["cost_share_of_observed_total"] = safe_ratio(profile_data["actual_cost"]["cost_total_sum_usd"], total_actual_cost)
+        profile_data["actual_cost"]["cost_share_of_observed_total"] = safe_ratio(
+            profile_data["actual_cost"]["cost_total_sum_usd"], total_actual_cost
+        )
     weighted_average_cost = safe_ratio(total_actual_cost, len(rows))
     weighted_tokens = {
-        field: safe_ratio(sum((row.get("tokens_prompt") or 0) - (row.get("tokens_cached") or 0) if field == "input_uncached" else (row.get("tokens_cached") or 0) if field == "cache" else (row.get("tokens_completion") or 0) for row in rows), len(rows))
+        field: safe_ratio(
+            sum(
+                (row.get("tokens_prompt") or 0) - (row.get("tokens_cached") or 0)
+                if field == "input_uncached"
+                else (row.get("tokens_cached") or 0)
+                if field == "cache"
+                else (row.get("tokens_completion") or 0)
+                for row in rows
+            ),
+            len(rows),
+        )
         for field in ("input_uncached", "cache", "output")
     }
     reconstructed_total = sum(
@@ -266,7 +310,9 @@ def weighted_cost_profile(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "observed_total_cost_usd": total_actual_cost,
             "observed_average_cost_usd_per_task": weighted_average_cost,
             "reconstructed_average_from_two_profiles_usd": reconstructed_total,
-            "reconstruction_residual_usd": reconstructed_total - weighted_average_cost if reconstructed_total is not None and weighted_average_cost is not None else None,
+            "reconstruction_residual_usd": reconstructed_total - weighted_average_cost
+            if reconstructed_total is not None and weighted_average_cost is not None
+            else None,
             "cache_adjustment_is_not_a_positive_cache_price": True,
         },
         "interpretation": "The two-profile weighting exactly reconstructs the observed mean cost when weighted by request count. It validates the cohort weighting, not a universal three-component price table. Exact price-based prediction still requires a historical, exact model/provider price snapshot for the log period.",
@@ -291,17 +337,24 @@ def build_report(
             timestamps.append(datetime.fromisoformat(row["created_at"]))
         except ValueError:
             continue
-    valid_token_rows = [row for row in rows if row_metrics(row) and not row_metrics(row).get("invalid_cache_gt_prompt")]
+    valid_token_rows = [
+        row for row in rows if (metrics := row_metrics(row)) is not None and not metrics.get("invalid_cache_gt_prompt")
+    ]
     cache_active_rows = [row for row in primary_rows if (row.get("tokens_cached") or 0) > 0]
     cost_total_values = [row.get("cost_total") for row in rows]
-    cost_cache_values = [row.get("cost_cache") for row in rows if row.get("cost_cache") is not None]
+    cost_cache_values: list[float] = [
+        cast(float, row.get("cost_cache")) for row in rows if row.get("cost_cache") is not None
+    ]
     return {
         "analysis_version": "1.2",
         "input": str(path),
         "generated_at": datetime.now().astimezone().isoformat(),
         "schema": metadata,
         "row_count": len(rows),
-        "date_range": {"min": min(timestamps).isoformat(sep=" ") if timestamps else None, "max": max(timestamps).isoformat(sep=" ") if timestamps else None},
+        "date_range": {
+            "min": min(timestamps).isoformat(sep=" ") if timestamps else None,
+            "max": max(timestamps).isoformat(sep=" ") if timestamps else None,
+        },
         "data_quality": {
             "missing_required_token_rows": len(rows) - len(valid_token_rows),
             "cancelled_rows": sum(row["cancelled"] is True for row in rows),
@@ -310,7 +363,9 @@ def build_report(
             "providers": len({row["provider_name"] for row in rows}),
             "active_days": len({row["day"] for row in rows if row["day"] != "<missing-day>"}),
             "reasoning_nonzero_rows": sum((row.get("tokens_reasoning") or 0) > 0 for row in rows),
-            "reasoning_gt_completion_rows": sum((row.get("tokens_reasoning") or 0) > (row.get("tokens_completion") or 0) for row in rows),
+            "reasoning_gt_completion_rows": sum(
+                (row.get("tokens_reasoning") or 0) > (row.get("tokens_completion") or 0) for row in rows
+            ),
             "completion_token_sum": sum((row.get("tokens_completion") or 0) for row in rows),
             "reasoning_token_sum": sum((row.get("tokens_reasoning") or 0) for row in rows),
             "cost_total_missing_rows": sum(value is None for value in cost_total_values),
@@ -320,9 +375,18 @@ def build_report(
             "cost_cache_positive_rows": sum(value > 0 for value in cost_cache_values),
         },
         "cohorts": {
-            "all_rows_with_valid_tokens": {"definition": "Required token fields present, non-negative, and tokens_cached <= tokens_prompt.", "profile": all_profile},
-            "primary_rows": {"definition": "Not cancelled, valid token fields, finish_reason_normalized in complete|stop|tool_calls; length-truncated and other finishes are excluded from the primary relation.", "profile": primary_profile},
-            "cache_active_primary_rows": {"definition": "Primary rows with tokens_cached > 0; characterizes cache-bearing traffic separately from the typical uncached row.", "profile": aggregate(cache_active_rows)},
+            "all_rows_with_valid_tokens": {
+                "definition": "Required token fields present, non-negative, and tokens_cached <= tokens_prompt.",
+                "profile": all_profile,
+            },
+            "primary_rows": {
+                "definition": "Not cancelled, valid token fields, finish_reason_normalized in complete|stop|tool_calls; length-truncated and other finishes are excluded from the primary relation.",
+                "profile": primary_profile,
+            },
+            "cache_active_primary_rows": {
+                "definition": "Primary rows with tokens_cached > 0; characterizes cache-bearing traffic separately from the typical uncached row.",
+                "profile": aggregate(cache_active_rows),
+            },
             "excluded_from_primary": len(rows) - len(primary_rows),
         },
         "weighted_cost_profile": weighted_cost_profile(primary_rows),
@@ -358,7 +422,9 @@ def billing_reconciliation(
     observed = log_profile["actual_cost_reconciliation"]["observed_total_cost_usd"]
     difference = observed - billing_total_usd if billing_total_usd is not None else None
     tolerance = 0.01
-    start_covered = billing_period_start is None or (log_start_date is not None and log_start_date <= billing_period_start)
+    start_covered = billing_period_start is None or (
+        log_start_date is not None and log_start_date <= billing_period_start
+    )
     end_covered = billing_period_end is None or (log_end_date is not None and log_end_date >= billing_period_end)
     coverage_complete = start_covered and end_covered
     within_tolerance = difference is not None and abs(difference) <= tolerance
@@ -391,9 +457,13 @@ def billing_reconciliation(
 
 
 def markdown(report: dict[str, Any]) -> str:
-    all_relation = report["cohorts"]["all_rows_with_valid_tokens"]["profile"]["volume_relation_uncached_input_cache_output"]
+    all_relation = report["cohorts"]["all_rows_with_valid_tokens"]["profile"][
+        "volume_relation_uncached_input_cache_output"
+    ]
     primary_relation = report["cohorts"]["primary_rows"]["profile"]["volume_relation_uncached_input_cache_output"]
-    active_relation = report["cohorts"]["cache_active_primary_rows"]["profile"]["volume_relation_uncached_input_cache_output"]
+    active_relation = report["cohorts"]["cache_active_primary_rows"]["profile"][
+        "volume_relation_uncached_input_cache_output"
+    ]
     weighted = report["weighted_cost_profile"]
     no_cache_cost = weighted["profiles"]["without_cache"]
     cache_active_cost = weighted["profiles"]["with_cache"]
@@ -441,7 +511,9 @@ def markdown(report: dict[str, Any]) -> str:
         ("output_to_prompt", "Output / Prompt"),
     ):
         values = report["cohorts"]["primary_rows"]["profile"]["row_level_ratio_distribution"][field]
-        lines.append(f"| {label} | {format_number(values['median'])} | {format_number(values['p25'])} | {format_number(values['p75'])} |")
+        lines.append(
+            f"| {label} | {format_number(values['median'])} | {format_number(values['p25'])} | {format_number(values['p75'])} |"
+        )
     lines.extend(
         [
             "",
@@ -486,15 +558,23 @@ def markdown(report: dict[str, Any]) -> str:
         ]
     )
     for item in report["by_model"][:15]:
-        lines.append(f"| `{item['group']}` | {item['rows']} | {format_number(item['sums']['input_uncached'], 0)} | {format_number(item['sums']['cache'], 0)} | {format_number(item['sums']['output'], 0)} | {format_number(item['cache_per_uncached_input'])} | {format_number(item['output_per_uncached_input'])} |")
+        lines.append(
+            f"| `{item['group']}` | {item['rows']} | {format_number(item['sums']['input_uncached'], 0)} | {format_number(item['sums']['cache'], 0)} | {format_number(item['sums']['output'], 0)} | {format_number(item['cache_per_uncached_input'])} | {format_number(item['output_per_uncached_input'])} |"
+        )
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
     args = parse_args()
     rows, metadata = read_rows(args.input)
-    valid_rows = [row for row in rows if row_metrics(row) and not row_metrics(row).get("invalid_cache_gt_prompt")]
-    primary_rows = [row for row in valid_rows if row["cancelled"] is not True and row["finish_reason_normalized"] in PRIMARY_FINISH_REASONS]
+    valid_rows = [
+        row for row in rows if (metrics := row_metrics(row)) is not None and not metrics.get("invalid_cache_gt_prompt")
+    ]
+    primary_rows = [
+        row
+        for row in valid_rows
+        if row["cancelled"] is not True and row["finish_reason_normalized"] in PRIMARY_FINISH_REASONS
+    ]
     report = build_report(
         args.input,
         metadata,
@@ -511,7 +591,17 @@ def main() -> None:
     args.markdown.parent.mkdir(parents=True, exist_ok=True)
     args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     args.markdown.write_text(markdown(report), encoding="utf-8")
-    print(json.dumps({"rows": report["row_count"], "primary_rows": len(primary_rows), "json": str(args.json), "markdown": str(args.markdown)}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "rows": report["row_count"],
+                "primary_rows": len(primary_rows),
+                "json": str(args.json),
+                "markdown": str(args.markdown),
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":

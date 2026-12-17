@@ -116,8 +116,8 @@ fi
 # Urteilsdatei aus dem Arbeitsbaum neu berechnet und mitgestaged.
 #
 # Zwei Faelle werden abgelehnt, weil die Datei sonst einen Stand beschriebe,
-# der nicht im Commit ist: nicht versionierte Python-Dateien unter skills/ und
-# Python-Aenderungen, die noch nicht gestaged sind. Andere Dateitypen gehen
+# der nicht im Commit ist: nicht versionierte Skript-Dateien unter skills/ und
+# Skript-Aenderungen, die noch nicht gestaged sind. Reine Dokumentationsdateien gehen
 # nicht in die Hashes ein und blockieren deshalb nicht.
 #
 # Eine Freigabe bleibt nur bei unveraenderten Hashes bestehen; sonst faellt
@@ -139,20 +139,20 @@ if [ -f "$_verdicts_tool" ] && [ -f "$_verdicts_db" ] \
     exit 1
   fi
 
-  _untracked=$(git ls-files --others --exclude-standard -- skills/ | grep -E '[.]py$' | head -n 5)
+  _untracked=$(git ls-files --others --exclude-standard -- skills/ | grep -E '[.](py|js|mjs|cjs|ts|sh|ps1)$' | head -n 5)
   if [ -n "$_untracked" ]; then
     echo "" >&2
-    echo "COMMIT BLOCKIERT - nicht versionierte Python-Dateien unter skills/." >&2
+    echo "COMMIT BLOCKIERT - nicht versionierte Skript-Dateien unter skills/." >&2
     printf '%s\n' "$_untracked" | sed 's/^/  /' >&2
     echo "  Sie gehoeren nicht zum Commit, wuerden aber in die Hashes eingehen." >&2
     echo "  Naechster Schritt: git add skills/ oder die Dateien ignorieren." >&2
     exit 1
   fi
 
-  _unstaged=$(git diff --name-only -- skills/ | grep -E '[.]py$' | head -n 5)
+  _unstaged=$(git diff --name-only -- skills/ | grep -E '[.](py|js|mjs|cjs|ts|sh|ps1)$' | head -n 5)
   if [ -n "$_unstaged" ]; then
     echo "" >&2
-    echo "COMMIT BLOCKIERT - Python-Aenderungen unter skills/ sind nicht vollstaendig gestaged." >&2
+    echo "COMMIT BLOCKIERT - Skript-Aenderungen unter skills/ sind nicht vollstaendig gestaged." >&2
     printf '%s\n' "$_unstaged" | sed 's/^/  /' >&2
     echo "  Die Urteilsdatei wuerde sonst einen Stand beschreiben, der nicht im Commit ist." >&2
     echo "  Naechster Schritt: git add skills/" >&2

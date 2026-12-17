@@ -7,8 +7,10 @@ import zipfile
 from datetime import date, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+from xml.etree.ElementTree import ParseError
 
 import openpyxl
+from openpyxl.utils.exceptions import InvalidFileException
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -20,20 +22,44 @@ DATE_PATTERNS = (
     re.compile(r"(?P<year>20\d{2})-(?P<month>\d{2})-(?P<day>\d{2})"),
 )
 REQUIRED_SHEETS = {"Vergleich Marktplätze"}
-RECOMMENDED_TERMS = {
-    "provider_model_id": ("model id", "provider model", "permaslug", "provider-id"),
-    "benchmark_source": ("benchmark source", "benchmark_source"),
-    "transport_source": ("transport source", "transport_source"),
-    "retrieval_date": ("retrieved", "retrieval", "abruf", "as_of", "as of"),
-    "status": ("status", "unverified", "stale", "not updated"),
-    "math": ("math-500", "aime", "gpqa"),
-    "local_identity": ("lm studio", "gguf", "quant", "local model", "model-list.json"),
-}
+FORBIDDEN_LEGACY_SHEETS = {"OpenCode Zen", "OpenAI_ChatGPT", "OpenRouter Modelle", "OpenRouter Free"}
+HEADER_ROW = 4
+REQUIRED_COLUMNS = (
+    "Model / Variante",
+    "Modellidentität",
+    "AA Creator",
+    "AA Intelligence",
+    "OpenRouter Input $/1M",
+    "OpenRouter Output $/1M",
+    "OpenRouter Cached Read $/1M",
+    "OpenRouter Cached Write $/1M",
+    "OpenRouter Kosten / Aufgabe",
+    "Pareto",
+    "AA slug / ID",
+    "OpenRouter model ID",
+    "OpenRouter canonical slug",
+    "OpenRouter display name",
+    "OR Short Context",
+    "Identity match",
+    "Benchmark source",
+    "Price source",
+    "AA retrieved",
+    "OR retrieved",
+    "Release",
+    "Status",
+    "Notes",
+)
+RETRIEVAL_COLUMNS = ("AA retrieved", "OR retrieved")
+LEGACY_COLUMN_TOKENS = ("coding", "agentic")
+PARETO_JA = "JA"
+PARETO_JA_FREE = "JA (Free)"
+PARETO_FILLS = {PARETO_JA: "E2F0D9", PARETO_JA_FREE: "DDEBF7"}
+LOCAL_INVENTORY_MARKERS = ("lm studio", "model-list.json", "gguf-liste", "installed", "inventory")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Read-only conformance review for the monthly price/benchmark workbook."
+        description="Read-only conformance review for the weekly price/benchmark workbook."
     )
     parser.add_argument("--workbook", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
@@ -72,6 +98,18 @@ def date_hits(text: str) -> list[dict[str, str]]:
     return hits
 
 
+def retrieval_date(value: Any) -> date | None:
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    if isinstance(value, str):
+        hits = date_hits(value)
+        if hits:
+            return date.fromisoformat(hits[0]["date"])
+    return None
+
+
 def make_finding(
     code: str, severity: str, confidence: str, message: str, evidence: Any, remediation: str
 ) -> dict[str, Any]:
@@ -85,21 +123,83 @@ def make_finding(
     }
 
 
+def verdict_for(findings: list[dict[str, Any]]) -> str:
+    if any(item["severity"] == "critical" for item in findings):
+        return "non-conformant / blocked"
+    if any(item["severity"] == "high" for item in findings):
+        return "needs revision"
+    if findings:
+        return "partially conformant"
+    return "conformant"
+
+
+def cell_fill_rgb(cell: Any) -> str | None:
+    try:
+        rgb = cell.fill.start_color.rgb
+    except AttributeError:
+        return None
+    return rgb if isinstance(rgb, str) else None
+
+
+def fill_matches_expected(cell: Any, expected_prefix: str) -> bool:
+    rgb = cell_fill_rgb(cell)
+    # openpyxl stores a 6-digit colour with an alpha prefix (e.g. 00E2F0D9),
+    # so the expected RGB is the suffix rather than the literal start.
+    return rgb is not None and rgb.upper().endswith(expected_prefix)
+
+
+def row_fill_matches(worksheet: Any, row: int, expected_prefix: str) -> bool:
+    for column in range(1, worksheet.max_column + 1):
+        if fill_matches_expected(worksheet.cell(row, column), expected_prefix):
+            return True
+    return False
+
+
+def unreadable_report(path: Path, freshness_days: int, exc: BaseException, zip_testzip: Any) -> dict[str, Any]:
+    findings = [
+        make_finding(
+            "workbook-zip",
+            "critical",
+            "high",
+            "The workbook is not a valid readable XLSX ZIP archive.",
+            str(exc),
+            "Stop publication and restore the last valid workbook.",
+        )
+    ]
+    verdict = verdict_for(findings)
+    return {
+        "review_version": "1.2",
+        "workbook": str(path),
+        "reviewed_at": datetime.now().astimezone().isoformat(),
+        "freshness_days": freshness_days,
+        "verdict": verdict,
+        "sheets": [],
+        "sheet_dimensions": {},
+        "zip_testzip": zip_testzip if zip_testzip is not None else f"error: {exc}",
+        "formula_error_count": 0,
+        "stale_date_count": 0,
+        "source_date_hits": [],
+        "findings": findings,
+        "checks": {
+            "openpyxl_reopen": False,
+            "zip_integrity": False,
+            "formula_error_tokens": False,
+            "cost_formula_documentation": {
+                "openrouter": False,
+                "log": False,
+                "sample": False,
+                "empirical_derivation": False,
+            },
+            "render_check": "not_run_by_python_helper",
+            "semantic_conformance": verdict,
+        },
+    }
+
+
 def review(path: Path, freshness_days: int) -> dict[str, Any]:
     findings: list[dict[str, Any]] = []
-    workbook = openpyxl.load_workbook(path, data_only=False)
-    values = openpyxl.load_workbook(path, data_only=True)
-    all_text, by_sheet = text_inventory(workbook)
-    dates = date_hits(all_text)
-    today = date.today()
-    stale_dates = []
-    for hit in dates:
-        parsed = date.fromisoformat(hit["date"])
-        age = (today - parsed).days
-        hit["age_days"] = str(age)
-        if age > freshness_days:
-            stale_dates.append(hit)
 
+    zip_testzip: Any = None
     try:
         with zipfile.ZipFile(path) as archive:
             zip_testzip = archive.testzip()
@@ -115,6 +215,35 @@ def review(path: Path, freshness_days: int) -> dict[str, Any]:
                 "Stop publication and restore the last valid workbook.",
             )
         )
+    else:
+        if zip_testzip is not None:
+            findings.append(
+                make_finding(
+                    "workbook-zip",
+                    "critical",
+                    "high",
+                    "The workbook is not a valid readable XLSX ZIP archive.",
+                    str(zip_testzip),
+                    "Stop publication and restore the last valid workbook.",
+                )
+            )
+
+    try:
+        workbook = openpyxl.load_workbook(path, data_only=False)
+        values = openpyxl.load_workbook(path, data_only=True)
+    except (
+        OSError,
+        zipfile.BadZipFile,
+        InvalidFileException,
+        KeyError,
+        ValueError,
+        EOFError,
+        ParseError,
+    ) as exc:
+        return unreadable_report(path, freshness_days, exc, zip_testzip)
+
+    all_text, by_sheet = text_inventory(workbook)
+    today = date.today()
 
     missing_sheets = sorted(REQUIRED_SHEETS.difference(workbook.sheetnames))
     if missing_sheets:
@@ -129,130 +258,215 @@ def review(path: Path, freshness_days: int) -> dict[str, Any]:
             )
         )
 
+    forbidden_sheets = sorted(FORBIDDEN_LEGACY_SHEETS.intersection(workbook.sheetnames))
+    if forbidden_sheets:
+        findings.append(
+            make_finding(
+                "forbidden-legacy-sheets",
+                "high",
+                "high",
+                "Legacy provider/model sheets that are no longer part of the workbook are still present.",
+                forbidden_sheets,
+                "Remove the legacy sheets; keep only the consolidated comparison, the local bench sheet, and provenance.",
+            )
+        )
+
+    compare = workbook["Vergleich Marktplätze"] if "Vergleich Marktplätze" in workbook.sheetnames else None
+    missing_columns: list[str] = list(REQUIRED_COLUMNS)
+    legacy_columns: list[str] = []
+    stale_dates: list[dict[str, Any]] = []
+    retrieval_hits: list[dict[str, Any]] = []
+    missing_retrieval: list[dict[str, Any]] = []
+    pareto_invalid: list[dict[str, Any]] = []
+    pareto_fill_mismatches: list[dict[str, Any]] = []
+    pareto_free_evidence: list[dict[str, Any]] = []
+
+    if compare is not None:
+        header_map: dict[str, tuple[int, str]] = {}
+        for column in range(1, compare.max_column + 1):
+            header_value = compare.cell(HEADER_ROW, column).value
+            if isinstance(header_value, str) and header_value.strip():
+                trimmed = header_value.strip()
+                header_map.setdefault(trimmed.lower(), (column, trimmed))
+
+        missing_columns = [name for name in REQUIRED_COLUMNS if name.lower() not in header_map]
+        if missing_columns:
+            findings.append(
+                make_finding(
+                    "required-columns",
+                    "high",
+                    "high",
+                    "Required columns are missing from the comparison header row.",
+                    missing_columns,
+                    "Restore the missing columns in header row 4 with the documented names.",
+                )
+            )
+
+        legacy_columns = [
+            original
+            for lowered, (_, original) in header_map.items()
+            if any(token in lowered for token in LEGACY_COLUMN_TOKENS)
+        ]
+        if legacy_columns:
+            findings.append(
+                make_finding(
+                    "legacy-columns",
+                    "high",
+                    "high",
+                    "Legacy benchmark columns outside the AA-Intelligence scope are present in the comparison.",
+                    legacy_columns,
+                    "Remove legacy coding/agentic columns from the active comparison table.",
+                )
+            )
+
+        retrieval_columns = {
+            name: header_map[name.lower()][0] for name in RETRIEVAL_COLUMNS if name.lower() in header_map
+        }
+        pareto_column = header_map["pareto"][0] if "pareto" in header_map else None
+
+        for row_index in range(HEADER_ROW + 1, compare.max_row + 1):
+            row_has_value = False
+            for column in range(1, compare.max_column + 1):
+                cell_value = compare.cell(row_index, column).value
+                if cell_value is not None and not (isinstance(cell_value, str) and not cell_value.strip()):
+                    row_has_value = True
+                    break
+            if not row_has_value:
+                continue
+
+            for column_name, column_index in retrieval_columns.items():
+                cell = compare.cell(row_index, column_index)
+                parsed = retrieval_date(cell.value)
+                if parsed is None:
+                    missing_retrieval.append(
+                        {
+                            "sheet": compare.title,
+                            "cell": cell.coordinate,
+                            "column": column_name,
+                            "value": str(cell.value) if cell.value is not None else None,
+                        }
+                    )
+                    continue
+                hit: dict[str, Any] = {
+                    "text": cell.value.isoformat() if isinstance(cell.value, (date, datetime)) else str(cell.value),
+                    "date": parsed.isoformat(),
+                    "sheet": compare.title,
+                    "cell": cell.coordinate,
+                    "column": column_name,
+                }
+                age = (today - parsed).days
+                hit["age_days"] = str(age)
+                retrieval_hits.append(hit)
+                if age > freshness_days:
+                    stale_dates.append(hit)
+
+            if pareto_column is not None:
+                pareto_cell = compare.cell(row_index, pareto_column)
+                raw_value = pareto_cell.value
+                normalized = (
+                    raw_value.strip()
+                    if isinstance(raw_value, str)
+                    else ""
+                    if raw_value is None
+                    else str(raw_value).strip()
+                )
+                if normalized == "":
+                    continue
+                if normalized not in PARETO_FILLS:
+                    pareto_invalid.append(
+                        {
+                            "sheet": compare.title,
+                            "cell": pareto_cell.coordinate,
+                            "value": normalized,
+                        }
+                    )
+                    continue
+                if normalized == PARETO_JA_FREE:
+                    pareto_free_evidence.append(
+                        {"sheet": compare.title, "cell": pareto_cell.coordinate, "value": normalized}
+                    )
+                expected_fill = PARETO_FILLS[normalized]
+                if not row_fill_matches(compare, row_index, expected_fill):
+                    pareto_fill_mismatches.append(
+                        {
+                            "sheet": compare.title,
+                            "cell": pareto_cell.coordinate,
+                            "value": normalized,
+                            "expected_fill_prefix": expected_fill,
+                            "actual_rgb": cell_fill_rgb(pareto_cell),
+                        }
+                    )
+
     if stale_dates:
         findings.append(
             make_finding(
                 "freshness",
                 "high",
                 "high",
-                "The workbook contains dated source sections older than the configured freshness window.",
+                "Retrieval dates in the AA/OR retrieval columns are older than the configured freshness window.",
                 stale_dates[:20],
-                "Refresh each stale provider section and retain an explicit as-of/retrieval field.",
+                "Refresh the stale retrieval values; release dates are not freshness evidence.",
             )
         )
 
-    compare = workbook["Vergleich Marktplätze"] if "Vergleich Marktplätze" in workbook.sheetnames else None
-    compare_headers: list[str] = []
-    compare_header_text = ""
-    if compare is not None:
-        for row in compare.iter_rows(min_row=1, max_row=min(compare.max_row, 12)):
-            for cell in row:
-                if isinstance(cell.value, str):
-                    compare_headers.append(cell.value.strip().lower())
-        compare_header_text = " ".join(compare_headers)
-        has_excluded_block = any(
-            isinstance(compare.cell(2, column).value, str)
-            and any(word in compare.cell(2, column).value.lower() for word in ("openai", "opencode zen"))
-            for column in range(1, min(compare.max_column, 30) + 1)
-        )
-        if has_excluded_block:
-            findings.append(
-                make_finding(
-                    "scope-provider-block",
-                    "medium",
-                    "high",
-                    "The comparison contains an OpenAI or OpenCode Zen provider block although the target evaluation is OpenRouter-only.",
-                    [
-                        compare.cell(2, column).coordinate
-                        for column in range(1, min(compare.max_column, 30) + 1)
-                        if isinstance(compare.cell(2, column).value, str)
-                        and any(word in compare.cell(2, column).value.lower() for word in ("openai", "opencode zen"))
-                    ],
-                    "Keep excluded providers out of the active comparison.",
-                )
-            )
-
-    missing_fields: dict[str, list[str]] = {}
-    for field, terms in RECOMMENDED_TERMS.items():
-        matches = [term for term in terms if term in all_text]
-        if not matches:
-            missing_fields[field] = list(terms)
-    central_id_terms = RECOMMENDED_TERMS["provider_model_id"]
-    if not any(term in compare_header_text for term in central_id_terms):
+    if missing_retrieval:
         findings.append(
             make_finding(
-                "identity-columns",
-                "high",
-                "high",
-                "No explicit provider model-ID/permaslug field was found in the central comparison headers.",
-                list(central_id_terms),
-                "Add exact provider IDs to the central model grain; do not rely on display names or free-form match notes.",
-            )
-        )
-    central_provenance_missing = {
-        key: list(RECOMMENDED_TERMS[key])
-        for key in ("benchmark_source", "transport_source")
-        if not any(term in compare_header_text for term in RECOMMENDED_TERMS[key])
-    }
-    if central_provenance_missing:
-        findings.append(
-            make_finding(
-                "benchmark-provenance",
-                "high",
-                "high",
-                "Separate benchmark-source and transport-source fields are missing from the central comparison headers.",
-                central_provenance_missing,
-                "Add source, transport, as-of/version, fallback level, and snapshot metadata as explicit columns or source records.",
-            )
-        )
-    if not any(term in compare_header_text for term in RECOMMENDED_TERMS["retrieval_date"]):
-        findings.append(
-            make_finding(
-                "retrieval-metadata",
+                "retrieval-missing",
                 "medium",
                 "high",
-                "Per-source retrieval/as-of metadata is not explicit enough for a recurring update.",
-                list(RECOMMENDED_TERMS["retrieval_date"]),
-                "Store retrieval time and source as-of/version for every provider section.",
+                "Data rows are missing a parseable AA/OR retrieval date.",
+                missing_retrieval[:20],
+                "Fill AA retrieved and OR retrieved with the actual retrieval date for every data row.",
+            )
+        )
+
+    if pareto_invalid:
+        findings.append(
+            make_finding(
+                "pareto-value",
+                "high",
+                "high",
+                "Pareto values outside JA, JA (Free), and empty were found.",
+                pareto_invalid[:20],
+                "Use only JA, JA (Free), or an empty Pareto cell.",
+            )
+        )
+
+    if len(pareto_free_evidence) > 1:
+        findings.append(
+            make_finding(
+                "pareto-free-count",
+                "high",
+                "high",
+                "More than one row is marked JA (Free) on the Pareto frontier.",
+                pareto_free_evidence,
+                "Keep at most one JA (Free) marker.",
+            )
+        )
+
+    if pareto_fill_mismatches:
+        findings.append(
+            make_finding(
+                "pareto-fill",
+                "medium",
+                "medium",
+                "Marked Pareto rows do not carry the expected fill colour.",
+                pareto_fill_mismatches[:20],
+                "Apply the green E2F0D9 fill for JA and the light-blue DDEBF7 fill for JA (Free).",
             )
         )
 
     local_text = "\n".join(by_sheet.get("whichllm - local Bench", []))
-    local_inventory_markers = ("lm studio", "model-list.json", "gguf-liste", "installed", "inventory")
-    if not any(marker in local_text.lower() for marker in local_inventory_markers):
+    if not any(marker in local_text.lower() for marker in LOCAL_INVENTORY_MARKERS):
         findings.append(
             make_finding(
                 "local-lmstudio",
                 "high",
                 "high",
                 "The workbook has no explicit evidence of the standalone LM Studio main-model inventory.",
-                list(local_inventory_markers),
+                list(LOCAL_INVENTORY_MARKERS),
                 "Integrate the reconciled LM Studio candidate list and exact local identities; a whichllm hardware/recommendation sheet is insufficient.",
-            )
-        )
-
-    if "math" in missing_fields or not any(term in " ".join(compare_headers) for term in ("math-500", "aime", "gpqa")):
-        findings.append(
-            make_finding(
-                "math-fields",
-                "high",
-                "high",
-                "The central comparison has no dedicated MATH-500/AIME/GPQA benchmark fields.",
-                [header for header in compare_headers if "math" in header or "knowledge" in header],
-                "Add separate exact benchmark columns and provenance; keep legacy math/knowledge material historical or out of scope.",
-            )
-        )
-
-    knowledge_headers = [header for header in compare_headers if "knowledge" in header]
-    if knowledge_headers:
-        findings.append(
-            make_finding(
-                "knowledge-scope",
-                "medium",
-                "high",
-                "Knowledge scoring remains in the central benchmark header even though Knowledge indices are out of scope.",
-                knowledge_headers,
-                "Remove it from the active ranking or label it strictly historical/out of scope.",
             )
         )
 
@@ -319,19 +533,10 @@ def review(path: Path, freshness_days: int) -> dict[str, Any]:
             )
         )
 
-    critical = any(item["severity"] == "critical" for item in findings)
-    high = any(item["severity"] == "high" for item in findings)
-    if critical:
-        verdict = "non-conformant / blocked"
-    elif high:
-        verdict = "needs revision"
-    elif findings:
-        verdict = "partially conformant"
-    else:
-        verdict = "conformant"
+    verdict = verdict_for(findings)
 
     return {
-        "review_version": "1.1",
+        "review_version": "1.2",
         "workbook": str(path),
         "reviewed_at": datetime.now().astimezone().isoformat(),
         "freshness_days": freshness_days,
@@ -344,13 +549,18 @@ def review(path: Path, freshness_days: int) -> dict[str, Any]:
         "zip_testzip": zip_testzip,
         "formula_error_count": len(formula_errors),
         "stale_date_count": len(stale_dates),
-        "source_date_hits": dates,
+        "source_date_hits": retrieval_hits,
         "findings": findings,
         "checks": {
             "openpyxl_reopen": True,
             "zip_integrity": zip_testzip is None,
             "formula_error_tokens": not formula_errors,
             "cost_formula_documentation": cost_method_evidence,
+            "required_columns": not missing_columns,
+            "forbidden_legacy_sheets": not forbidden_sheets,
+            "legacy_columns": not legacy_columns,
+            "pareto_values": not pareto_invalid and len(pareto_free_evidence) <= 1,
+            "retrieval_dates": not stale_dates and not missing_retrieval,
             "render_check": "not_run_by_python_helper",
             "semantic_conformance": verdict,
         },

@@ -1,23 +1,100 @@
+# Tool configuration: ruff, pytest, pyright.
+#
+# The rules match the shared workspace baseline: Bugbear, isort, pyupgrade and
+# bandit on top of the ruff defaults. Keep the version pinned so every caller
+# checks with the same rule set.
+
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-# Historische Review-Belege, archivierte Einmal-Skripte und Sicherungskopien sind
-# Nachweis, nicht laufender Code, und werden nicht gelintet.
-extend-exclude = [
-    "review",
-    "backups",
-    "automation/archive",
-]
+cache-dir = ".ruff_cache"
+
+# One version for every caller: python -m ruff, uvx ruff, CI.
+required-version = "==0.17.5"
 
 # Nur Python pruefen. Ruff 0.17 nimmt sonst auch `*.md` auf und formatiert
 # Python-Bloecke in der Doku; das ist hier kein Pruefziel.
 include = ["*.py", "*.pyi"]
 
+# Historische Review-Belege, archivierte Einmal-Skripte, Sicherungskopien und
+# das gepinnte Submodul sind Nachweis bzw. fremder Code, nicht Teil dieses
+# Projekts.
+extend-exclude = [
+    "review",
+    "backups",
+    "automation/archive",
+    "external",
+    "staging",
+    "tests/artifacts",
+    "*.md",
+]
+
 [tool.ruff.lint]
-# Ruff-Standardregelwerk (Syntax- und Namefehler), bewusst eng gehalten.
-select = ["E4", "E7", "E9", "F"]
+select = [
+    "F",   # Pyflakes
+    "E4",  # import order
+    "E7",  # syntax
+    "E9",  # runtime errors
+    "B",   # flake8-bugbear
+    "I",   # isort
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit (Security: shell=True, pickle, eval, SQL-Strings)
+]
+ignore = [
+    "E501",  # long lines in documentation strings and prompts are intentional
+]
+
+[tool.ruff.lint.per-file-ignores]
+# assert ist in Tests erlaubt; die uebrigen Security-Regeln greifen auch dort.
+"tests/**" = ["S101"]
 
 [tool.pytest.ini_options]
 # Nur die Tests dieses Projekts. Das Submodul external/benchmarks hat eine
 # eigene Conftest und wird nicht vom Testlauf des Verbrauchers gesammelt.
 testpaths = ["tests"]
+pythonpath = [
+    "analysis",
+    "tools",
+    "automation",
+    "scripts",
+    "skills/monthly-price-benchmark-workbook/scripts",
+]
+norecursedirs = [
+    "external",
+    "review",
+    "backups",
+    "automation/archive",
+    "staging",
+    "tests/artifacts",
+    "__pycache__",
+    ".git",
+]
+
+[tool.pyright]
+pythonVersion = "3.12"
+pythonPlatform = "All"
+typeCheckingMode = "basic"
+extraPaths = [
+    "analysis",
+    "tools",
+    "automation",
+    "scripts",
+    "skills/monthly-price-benchmark-workbook/scripts",
+]
+include = [
+    "tools",
+    "tests",
+    "analysis",
+    "scripts",
+    "automation/refresh_workbook.py",
+    "skills/monthly-price-benchmark-workbook/scripts",
+]
+exclude = [
+    "**/__pycache__",
+    "tests/artifacts",
+    "external",
+    "automation/archive",
+    "review",
+    "backups",
+    "staging",
+]

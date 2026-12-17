@@ -1,25 +1,27 @@
-* text=auto eol=lf
+# Line endings: LF for every text file, independent of the clone's
+# core.autocrlf. Without this, a Windows clone writes CRLF into the worktree
+# and the next commit shows whole-file diffs.
+* text eol=lf
 
-*.md text
-*.py text
-*.toml text
-*.json text
-*.csv text
-*.yaml text
-*.yml text
-*.ipynb text
-*.ps1 text
-
-*.xlsx binary
-*.ods binary
-*.pdf binary
+# Binary files keep their bytes; never normalise them. These lines must stay
+# after the default above, because the last matching rule wins.
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.gguf binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.xlsx binary
+*.ods binary
+*.ods.bak binary
 *.lnk binary
 
-# Native Windows-Skripte bleiben CRLF.
-*.ps1 text eol=crlf
-*.psm1 text eol=crlf
-*.psd1 text eol=crlf
-*.bat text eol=crlf
-*.cmd text eol=crlf
+# Kept explicit next to the default: they document the files that break first
+# and survive a later change of the default.
+*.py text eol=lf
+*.sh text eol=lf
+.githooks/* text eol=lf
+.github/workflows/* text eol=lf

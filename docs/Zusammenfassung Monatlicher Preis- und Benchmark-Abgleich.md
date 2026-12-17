@@ -1,3 +1,7 @@
+> **Historisch – Stand 2026-10-13.** Dies ist die ursprüngliche Zusammenfassung beider Codex-Chatverläufe und dient als Herkunftsnachweis. Verbindlich sind heute [PLANUNG.md](../PLANUNG.md), [README_de.md](../README_de.md), [METHODOLOGY_de.md](../METHODOLOGY_de.md) und die [Policy](../skills/monthly-price-benchmark-workbook/references/policy.md).
+>
+> Korrekturen gegenüber dem damaligen Stand (17.12.2026): Der Turnus ist wöchentlich (montags 14:00 Uhr). Artificial Analysis veröffentlicht keinen Coding- und keinen Agentic-Index mehr; es gilt nur der Intelligence Index. OpenCode-Zen-/Go-Preisspalten und das OpenAI-Blatt sind entfallen. Der OpenRouter-Transportfallback für AA-Benchmarks und der Management-Key sind nicht mehr Teil des Ablaufs. `max_price=2` begrenzt den Katalog; die aktive Identitäts- und Matching-Logik liegt in `automation/refresh_workbook.py`, nicht im Submodul `external/benchmarks`. Die lokale LM-Studio-Inventur ist vom Refresh getrennt.
+
 ## Zusammenfassung Monatlicher Preis- und Benchmark-Abgleich_2 aus Codex / Projekt Benchmarks
 
 Die beiden Chatverläufe behandeln dasselbe Vorhaben, aber mit unterschiedlichen Schwerpunkten:
@@ -313,14 +317,14 @@ Die beiden Chatverläufe wurden wie folgt behandelt:
 - `_1` wurde nach erfolgreicher Prüfung archiviert.
 - Ein Übergabe- und Konsolidierungsbericht wurde erstellt.
 
-Relevante Dateien:
+Relevante Dateien (Herkunftspfade unter `$HOME`; die beiden Exporte und der Bericht liegen im Projekt unter `docs/Chat-Konsolidierung-2026-10-13/`):
 
-- [Konsolidierungsbericht.md]($HOME\Python-Projekte\Benchmarks\Doku-intern\Chat-Konsolidierung-2026-10-13\Konsolidierungsbericht.md)
-- [Export von Chat `_1`]($HOME\Python-Projekte\Benchmarks\Doku-intern\Chat-Konsolidierung-2026-10-13\Monatlicher%20Preis-%20und%20Benchmark-Abgleich_1.export.json)
-- [Export von Chat `_2`]($HOME\Python-Projekte\Benchmarks\Doku-intern\Chat-Konsolidierung-2026-10-13\Monatlicher%20Preis-%20und%20Benchmark-Abgleich_2.export.json)
-- [Aktueller Automationsauftrag]($HOME\.codex\automations\monatlicher-preis-und-benchmark-abgleich\memory.md)
-- [Arbeitskopie der Excel-Datei]($HOME\Python-Projekte\Benchmarks\Doku-intern\Preisvergleich%20OpenCode%20Go%2BZen%2C%20Marktpl%C3%A4tze_Arbeitskopie_20261010_aktualisiert.xlsx)
-- [Originale Excel-Datei]($HOME\Python-Projekte\Benchmarks\Doku-intern\Preisvergleich%20OpenCode%20Go%2BZen%2C%20Marktpl%C3%A4tze.xlsx)
+- [Konsolidierungsbericht.md](Chat-Konsolidierung-2026-10-13/Konsolidierungsbericht.md)
+- Export von Chat `_1`: `Chat-Konsolidierung-2026-10-13/Monatlicher Preis- und Benchmark-Abgleich_1.export.json`
+- Export von Chat `_2`: `Chat-Konsolidierung-2026-10-13/Monatlicher Preis- und Benchmark-Abgleich_2.export.json`
+- Damaliger Automationsauftrag (historisch): `$HOME\.codex\automations\monatlicher-preis-und-benchmark-abgleich\memory.md`
+- Arbeitskopie der Excel-Datei (damals): `$HOME\Python-Projekte\Benchmarks\Doku-intern\Preisvergleich OpenCode Go+Zen, Marktplätze_Arbeitskopie_20261010_aktualisiert.xlsx`
+- Originale Excel-Datei (damals): `$HOME\Python-Projekte\Benchmarks\Doku-intern\Preisvergleich OpenCode Go+Zen, Marktplätze.xlsx`
 
 Die Konsolidierung selbst hat die Excel-Dateien nicht verändert. Das Original und das byte-identische Backup wurden erfolgreich geöffnet, auf ZIP-Integrität geprüft und auf Formel- beziehungsweise Strukturfehler untersucht. Die Arbeitskopie ist davon getrennt und enthält die dokumentierten Aktualisierungen.
 

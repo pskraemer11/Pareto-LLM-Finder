@@ -14,8 +14,8 @@ staging/
 *.xlsx#
 
 # --- Regenerierbare QA-Render-, Profil- und Testartefakte ---
-# Nachweis und Hashes stehen in review\*.md sowie in der SHA-256-Tabelle des
-# PROJECT_MANIFEST.md; die Dateien selbst sind jederzeit neu erzeugbar.
+# Der Nachweis steht in review\*.md; die Dateien selbst sind jederzeit neu
+# erzeugbar und stehen deshalb nicht in der SHA-256-Tabelle des PROJECT_MANIFEST.md.
 qa/
 review/qa/
 review/lo_*/
@@ -26,8 +26,14 @@ review/render_*/
 **/lo_profile*/
 **/uno_chart_profile*/
 
+# Test artifacts (pytest tmp_path fixture under tests/artifacts/)
+tests/artifacts/
+
 # Review reports
 .full-review/
+
+# Lokale Historie-Backups vor einer Bereinigung (nicht versionieren)
+backups/*.bundle
 
 # Rohprotokolle der Monatsläufe; die Statusdateien bleiben versioniert
 review/monthly-runs/*.log

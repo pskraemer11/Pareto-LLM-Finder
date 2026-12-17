@@ -1,0 +1,32 @@
+# Runs the permission-guard test suite from its own repository.
+#
+# The called workflow checks out pskraemer11/permission-guard explicitly, so
+# this repository needs no vendored copy. The plugin repository is public.
+name: permission-guard
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    uses: pskraemer11/permission-guard/.github/workflows/guard.yml@eeecc973d6d6d11ea12578efcad6eb330e5f50ca # commit eeecc973
+
+  # Stable check name for the repository ruleset. always() keeps the required
+  # check from being skipped when the reusable guard workflow fails; the step
+  # fails unless the guard result is success.
+  permission-guard:
+    name: permission-guard
+    needs: guard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Guard result
+        env:
+          GUARD_RESULT: ${{ needs.guard.result }}
+        run: |
+          echo "guard result: $GUARD_RESULT"
+          test "$GUARD_RESULT" = "success"

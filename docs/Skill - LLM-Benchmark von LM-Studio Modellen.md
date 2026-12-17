@@ -1,3 +1,5 @@
+> **Historisch – Stand 03.11.2026.** Dies ist die Anleitung für die getrennte lokale LM-Studio-Inventur und dient als Herkunftsnachweis. Korrekturen (17.12.2026): Die Inventur wird im Projekt über `automation/list-models.ps1` ausgeführt (Ausgaben in den mit `-ModelsRoot` gewählten Ordner, Standard `D:\LLM-Modelle\Llama-GGUF`); `automation/refresh_workbook.py` liest diese Dateien nicht und lässt den lokalen Bereich `not updated`. Artificial Analysis veröffentlicht keinen Coding- und keinen Agentic-Index mehr; der Free-Endpunkt liefert nur den Intelligence Index, die Coding-/Agentic-Felder sind `null`. Der Skill heißt im Arbeitsbereich `local-llm-runner`. Ein Pfad unter `Documents` ist durch einen `$HOME`-Platzhalter ersetzt.
+
 <!-- Pfadkorrektur 03.11.2026: Die unten genannten Pfade `D:\LLM-Modelle\models\...` existieren nicht. Die Inventurdateien liegen unter `D:\LLM-Modelle\Llama-GGUF\model-list.json` und `D:\LLM-Modelle\Llama-GGUF\gguf-liste.txt`. Das Dokument bleibt ansonsten unveraendert. -->
 ## Skill: LLM-Benchmark von LM-Studio Modellen
 Ziel: Eine präzise Übersicht meiner generativen Modelle, inklusive deren Benchmark-Leistungsdaten unter Berücksichtigung der Basismodell-Referenz.
@@ -35,5 +37,5 @@ b)
 5. Formatierung: Erstelle eine Markdown-Tabelle mit folgenden Spalten: | Publisher | Basismodell | Quantisierung | GGUF-Größe | AA Intelligence Index | AA Agentic Coding Index | .
 Layout: Verwende striktes Padding, damit alle vertikalen Spaltentrennstriche '|' exakt untereinander stehen (vgl. Tabellen-Skill).
 
-6. Speichern: Speichere die Datei als modell_uebersicht_{Datum}.md und als gleichnamige Excel-Datei im Pfad `$HOME\Documents\Computer+Handy\AI-Grundsatz_u_Prompting\Benchmarks, Modellvergleich`. 
+6. Speichern: Speichere die Datei als modell_uebersicht_{Datum}.md und als gleichnamige Excel-Datei im damaligen Pfad `$HOME\Documents\Computer+Handy\AI-Grundsatz_u_Prompting\Benchmarks, Modellvergleich` (historischer Zielordner der Anleitung).
 

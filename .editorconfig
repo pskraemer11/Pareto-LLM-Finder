@@ -1,4 +1,7 @@
-# Einheitliche Zeilenenden und Kodierung fuer alle Bearbeiter.
+# Editor defaults. .gitattributes pins the checkout to LF, but only the editor
+# decides what gets written next: without this file the next save in a CRLF
+# editor undoes the pin. charset = utf-8 means UTF-8 without BOM; utf-8-bom
+# would add one.
 root = true
 
 [*]
@@ -6,8 +9,5 @@ charset = utf-8
 end_of_line = lf
 insert_final_newline = true
 
-# .gitattributes haelt Windows-Skripte auf CRLF. Ohne die Gegenregel schreibt
-# ein Editor sie mit LF, und Git meldet die Datei danach als geaendert.
 [*.ps1]
-end_of_line = crlf
 indent_size = 4

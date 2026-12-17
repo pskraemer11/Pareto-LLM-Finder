@@ -1,6 +1,6 @@
-# Pflichtenheft: monatlicher Preis- und Benchmark-Abgleich
+# Pflichtenheft: wöchentlicher Preis- und Benchmark-Abgleich
 
-This reference is the compact operational form of the user's target document `Zusammenfassung Monatlicher Preis- und Benchmark-Abgleich.md`, updated with the decisions in `PLANUNG.md` (10.12.2026).
+This reference is the compact operational form of the user's target document `Zusammenfassung Monatlicher Preis- und Benchmark-Abgleich.md`, updated with the decisions in `PLANUNG.md` (10.12.2026 and 17.12.2026: weekly cycle, active identity logic in `automation/refresh_workbook.py`).
 
 ## Target workbook
 
@@ -16,9 +16,9 @@ The active table joins **OpenRouter model IDs and prices** with the **Artificial
 
 ## Shared identity logic
 
-- The canonical identity and inventory logic comes from the pinned git submodule `external/benchmarks` of the canonical project folder (source `../Benchmarks`). Use `external/benchmarks/src/model_identity.py` and `external/benchmarks/src/benchmark_config.py`; do not re-implement the logic in the project.
-- The upstream project owns the update: its `post-commit` hook raises the submodule pointer after every commit on `main`. The consumer refreshes it at the start of a run with `git -c protocol.file.allow=always submodule update --remote external/benchmarks`.
-- `data/model_registry.yaml` is not part of the submodule (it contains concrete user paths and cannot be versioned under the privacy gate). Read it optionally at runtime; otherwise the quantization fallback applies.
+- The active identity and matching logic lives in `automation/refresh_workbook.py` (`model_identity_key`, `aa_identity`, `or_identity`, etc.); do not introduce a second active implementation in the project.
+- `external/benchmarks` is a pinned, optional git submodule of the canonical project folder (local source `../Benchmarks`). No active script imports it, and the refresh does not need it; taking over its logic was rejected on 11.12.2026 (see `PLANUNG.md` §8). The Benchmarks project is not written to from here.
+- `data/model_registry.yaml` is not part of the submodule (it contains concrete user paths and cannot be versioned under the privacy gate). It is not read by the active refresh.
 
 ## Output scope
 
@@ -28,16 +28,16 @@ The active table joins **OpenRouter model IDs and prices** with the **Artificial
 
 ## Inventory and Artificial Analysis access
 
-- Refresh the local inventory with `pwsh -NoProfile -File automation\list-models.ps1` (canonical copy in the versioned project folder; outputs still go to `D:\LLM-Modelle\Llama-GGUF`). It writes `gguf-liste.txt`, `model-list.json`, and `artificial-analysis-models.json`. Report the model-list source (`lms`, `api`, or `derived-from-filesystem`); a derived list replaces the file list, not the LM Studio internals. `lms ls --json` needs a running `llmster` daemon (logon task `LLMStudio Daemon (llmster)` → `automation/start_llmster_daemon.ps1`). GUI and daemon are mutually exclusive.
+- The local inventory is a separate manual step outside the unattended weekly run: `automation/monthly-prompt.md` does not call it because its outputs are written outside the project folder. Refresh it manually with `pwsh -NoProfile -File automation\list-models.ps1` (canonical copy in the versioned project folder; outputs still go to `D:\LLM-Modelle\Llama-GGUF`). It writes `gguf-liste.txt`, `model-list.json`, and `artificial-analysis-models.json`. Report the model-list source (`lms`, `api`, or `derived-from-filesystem`); a derived list replaces the file list, not the LM Studio internals. `lms ls --json` needs a running `llmster` daemon (logon task `LLMStudio Daemon (llmster)` → `automation/start_llmster_daemon.ps1`). GUI and daemon are mutually exclusive.
 - The Artificial Analysis free endpoint is `https://artificialanalysis.ai/api/v2/language/models/free` and must be read completely (all pages until `has_more` is false). The legacy `/api/v2/data/*` paths retire and answer HTTP 410.
 - Copy the raw AA dataset into the canonical project folder (`data/artificial-analysis-models_<JJJJMMTT>.json`) and record endpoint, retrieval time, tier, index version, page count, record count, and SHA-256.
 
 ## Local inventory
 
-- The LM Studio inventory is read from `D:\LLM-Modelle\Llama-GGUF\model-list.json` and `D:\LLM-Modelle\Llama-GGUF\gguf-liste.txt`. The older path `D:\LLM-Modelle\models\...` does not exist and must not be used.
+- The LM Studio inventory files live at `D:\LLM-Modelle\Llama-GGUF\model-list.json` and `D:\LLM-Modelle\Llama-GGUF\gguf-liste.txt`. The older path `D:\LLM-Modelle\models\...` does not exist and must not be used.
 - The local LM Studio API `http://localhost:1234/api/v1/models` answers HTTP 401 without a configured API key. Treat it as an optional extra source, never as a gate.
 - Reconcile both files, report counts before and after the join, and state the ratio explicitly.
-- Each run reflects the data state of its run date. Earlier monthly states are not reconstructed.
+- Each run reflects the data state of its run date. Earlier weekly states are not reconstructed.
 
 ## Benchmark policy
 
@@ -48,7 +48,7 @@ The active table joins **OpenRouter model IDs and prices** with the **Artificial
 
 ## Identity and provenance
 
-The join grain is the exact provider/model variant. Preserve provider ID, source model ID, release/date variant, reasoning/effort, context variant, quantization, format, and local runtime identity. Use the project's identity logic from `external/benchmarks/src/model_identity.py` and candidate/support logic from `external/benchmarks/src/benchmark_config.py`.
+The join grain is the exact provider/model variant. Preserve provider ID, source model ID, release/date variant, reasoning/effort, context variant, quantization, format, and local runtime identity. Use the project's active identity and matching logic in `automation/refresh_workbook.py`.
 
 Every source-backed value needs enough provenance to answer:
 
@@ -62,7 +62,7 @@ Every source-backed value needs enough provenance to answer:
 
 Use one consolidated table for OpenRouter prices and AA Intelligence. OpenRouter model IDs and price components must be explicit, including `:free`, cache-read, and cache-write semantics. For an explicitly free model whose prompt and completion prices are both exactly zero, cache-read and cache-write prices are also zero even when the API omits those fields; the task cost is then zero. Missing cache prices on paid models remain unverified and produce no task cost. Use explicit task profiles with token assumptions and units for cost-per-task. An empirically derived coefficient from OpenRouter logs is allowed, but the workbook must name the log period, sample size, task mix, calculation, units, outlier treatment, and refresh rule. A formula such as `+10*cached_read` is non-conformant when that evidence is absent. Pareto membership requires comparable benchmark and price evidence, and Pareto rows are visibly highlighted.
 
-The reproducible log analysis is `analysis/openrouter_token_profile.py` with outputs under `analysis/`. Use the current monthly token and cost CSV exports under `data/OpenRouter/` (period through 01.12.2026). Fetch request counts from the Analytics API (`POST /api/v1/analytics/query`, metric `request_count`, month granularity, `time_range` in snake_case) with a management key (process environment, otherwise User/Machine registry) and join them to the explorer keys via the OpenRouter catalog snapshot; weight the profiles by request count and report the join coverage. Token-weighted weighting is only the fallback when no requests are joined. The cost CSV stores apostrophe-quoted decimals split across two columns, so parse explicitly; a naive float conversion returns zero. Derive uncached input as `tokens_prompt - tokens_cached`, keep cache tokens separate, use reported completion tokens as output, and report reasoning tokens separately. Build no-cache and cache-active profiles, weight both by request count, keep request share and observed cost share separate, and reconcile the full-period total against the user-reported **116 USD**. Report any difference; never force the numbers to match. Treat signed `cost_cache` as an adjustment, not a positive cache price. Row-level medians are descriptive only. A measured token relation must not be silently converted into a price factor.
+The reproducible log analysis is `analysis/openrouter_token_profile.py` with outputs under `analysis/`. Use the current token and cost CSV exports under `data/OpenRouter/` (monthly buckets, period through 01.12.2026). Fetch request counts from the Analytics API (`POST /api/v1/analytics/query`, metric `request_count`, month granularity, `time_range` in snake_case) with a management key (process environment, otherwise User/Machine registry) and join them to the explorer keys via the OpenRouter catalog snapshot; weight the profiles by request count and report the join coverage. Token-weighted weighting is only the fallback when no requests are joined. The cost CSV stores apostrophe-quoted decimals split across two columns, so parse explicitly; a naive float conversion returns zero. Derive uncached input as `tokens_prompt - tokens_cached`, keep cache tokens separate, use reported completion tokens as output, and report reasoning tokens separately. Build no-cache and cache-active profiles, weight both by request count, keep request share and observed cost share separate, and reconcile the full-period total against the user-reported **116 USD**. Report any difference; never force the numbers to match. Treat signed `cost_cache` as an adjustment, not a positive cache price. Row-level medians are descriptive only. A measured token relation must not be silently converted into a price factor.
 
 ## Local models
 

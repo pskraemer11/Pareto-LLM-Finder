@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "automation"))
 
 from refresh_workbook import (
+    OR_MODELS_URL,
     _default_source_workbook,
     _find_latest_snapshot,
     _next_free_path,
@@ -26,7 +27,6 @@ from refresh_workbook import (
     model_identity_key,
     normalize,
     or_identity,
-    OR_MODELS_URL,
     pareto_frontier,
     price_values,
     provider_key,
@@ -93,8 +93,10 @@ def test_pareto_frontier_of_paid_group_is_unaffected_by_free_models() -> None:
     assert [item[2] for item in frontier] == ["Terra", "Sol"]
     # The free winner must not join the paid frontier and must be the free
     # model with the highest intelligence only.
-    assert best_free_candidate(free)[2] == "Free Best"
-    assert best_free_candidate(free)[1] == 41.0
+    free_winner = best_free_candidate(free)
+    assert free_winner is not None
+    assert free_winner[2] == "Free Best"
+    assert free_winner[1] == 41.0
 
 
 def test_best_free_candidate_is_deterministic_and_handles_empty_groups() -> None:
@@ -103,7 +105,9 @@ def test_best_free_candidate_is_deterministic_and_handles_empty_groups() -> None
         (0.0, 50.0, "First", 5),
         (0.0, 50.0, "Second", 6),
     ]
-    assert best_free_candidate(ties)[2] == "First"
+    winner = best_free_candidate(ties)
+    assert winner is not None
+    assert winner[2] == "First"
 
 
 def test_is_long_context_detects_markers() -> None:
@@ -259,11 +263,11 @@ def test_add_chart_formula_result_caches_accepts_max_axis_bound(tmp_path: Path) 
     import zipfile
 
     import openpyxl
-
     from refresh_workbook import add_chart_formula_result_caches
 
     wb = openpyxl.Workbook()
     ws = wb.active
+    assert ws is not None
     ws.title = "AA Intelligence vs OR Kosten"
     ws["C4"] = 0
     ws["E4"] = 10
@@ -523,7 +527,6 @@ def _cost_profile_report(grain: str) -> dict:
 
 def test_build_cost_profile_explorer_requests_labels() -> None:
     import openpyxl
-
     from refresh_workbook import build_cost_profile
 
     wb = openpyxl.Workbook()
@@ -588,6 +591,7 @@ def _chart_workbook(*, profile_complete: bool):
 
     wb = openpyxl.Workbook()
     source = wb.active
+    assert source is not None
     source.title = "Vergleich Marktplätze"
     source["A4"] = "Model / Variante"
     source["D4"] = "AA Intelligence"
@@ -617,8 +621,10 @@ def test_rebuild_chart_incomplete_profile_skips_with_note() -> None:
     result = rebuild_aa_intelligence_cost_chart(wb)
 
     assert result == {"intelligence_rows": 0, "pareto_points": 0, "pareto_free_points": 0}
+    from typing import Any, cast
+
     chart_ws = wb["AA Intelligence vs OR Kosten"]
-    assert not chart_ws._charts
+    assert not cast(Any, chart_ws)._charts
     assert any("Kostenprofil unvollstaendig" in str(value or "") for row in chart_ws.values for value in row)
 
 

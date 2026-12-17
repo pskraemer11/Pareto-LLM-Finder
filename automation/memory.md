@@ -1,3 +1,17 @@
+## Betriebspolicy-Stand 17.12.2026 (maßgeblich vor älteren Abschnitten)
+
+Abweichende Regeln in den folgenden historischen Abschnitten sind hiermit überholt. Maßgeblich sind `AGENTS.md`, `skills/monthly-price-benchmark-workbook/SKILL.md`, `skills/monthly-price-benchmark-workbook/references/policy.md` und `automation/monthly-prompt.md`; Entscheidungen stehen in `PLANUNG.md` §10/§11 und `docs/adr/`.
+
+- **Turnus:** Wöchentlich montags 14:00 Uhr Ortszeit über die Windows-Aufgabe `Monatlicher Benchmark-Abgleich (OpenCode)` (Name unverändert; Neu-Registrierung per `pwsh -NoProfile -File automation\register_monthly_task.ps1`). `tools/check_monthly_run_status.py` wertet die Kalenderwoche (Montag–Sonntag, letzter fälliger Montag 14:00 Uhr Ortszeit) aus und liefert `expected_run_at`, `expected_week`, `expected_week_start`, `expected_week_end`. Eine Laufdatei braucht einen gültigen, nicht in der Zukunft liegenden Zeitstempel ab dem fälligen Termin; ihr `status` ist der Prozessstatus (`process_status`), der fachliche Laufstatus (`run_status`) kommt aus dem Memory-Eintrag mit derselben Lauf-ID (`run_id`; nur zeilenverankerte `Status:`-Felder: `FAILED` → `failed`, `SUCCESS`/`PARTIAL_SUCCESS`/`NO_UPDATE` → `completed`, sonst `unknown`; `FAILED` überdeckt einen `completed`-Prozessrecord). Memory-Einträge brauchen Datum und Uhrzeit (Montag ab 14:00, nicht in der Zukunft); ein Montagseintrag ohne Uhrzeit ergibt `unknown`. Frühere Wochenstände werden nicht rekonstruiert.
+- **Identität und Submodul:** Die aktive Identitäts- und Matching-Logik liegt in `automation/refresh_workbook.py`; `external/benchmarks` ist ein gepinntes, optionales Submodul ohne aktive Nutzung. Der Refresh liest und aktualisiert es nicht; kein aktives Skript importiert es.
+- **Artificial Analysis:** Einzige Benchmarkquelle ist der Intelligence Index aus dem Free-Endpunkt `https://artificialanalysis.ai/api/v2/language/models/free` (alle Seiten, Schema-/Zählprüfung, SHA-256-Nachweis). Coding- und Agentic-Indizes veröffentlicht AA nicht mehr; die Felder bleiben dauerhaft `null`. Der frühere OpenRouter-Transport `/api/v1/benchmarks` ist nicht mehr Teil des Ablaufs.
+- **OpenRouter:** `/api/v1/models?max_price=2` mit `OPENROUTER_API_KEY`; kein `category`- und kein `zdr`-Filter (Safe Data Retention ist Kontoeinstellung, kein Katalogparameter). `max_price` begrenzt den Prompt-/Inputpreis, nicht den Outputpreis.
+- **Lokale LM-Studio-Inventur:** Getrennte Inventur über `pwsh -NoProfile -File automation\list-models.ps1` (manueller Schritt, nicht Teil des Wochenprompts; Ausgaben in `-ModelsRoot` außerhalb des Projektordners); der Refresh liest die Inventurdateien nicht und lässt den lokalen Bereich `not updated`.
+- **Prüfungen und Hooks:** `python -m ruff check .`, `python -m ruff format --check .`, `python -m pyright`, `python -m pytest -q`, `python scripts/check_text_hygiene.py`, `python tools/check_manifest_hashes.py`. Die versionierten Hooks (`.githooks/`) und die CI (`.github/workflows/`) blockieren bei Ruff-Befunden, Format-/Typfehlern, Testfehlern, CRLF/BOM und einer abweichenden SHA-256-Tabelle in `PROJECT_MANIFEST.md`; aktualisieren mit `python tools/check_manifest_hashes.py --update`. `pre-commit` prüft die Tabelle und die Geheimnis-Muster gegen den Git-Index (`--staged` bzw. Index-Blobs); die Hook-Einstiege sind im Index ausführbar (100755). gitleaks läuft ohne Ausnahmenliste (`.gitleaksignore` entfernt; `docs/adr/0003`).
+- **Review-Helfer:** `skills/monthly-price-benchmark-workbook/scripts/review_workbook.py` (Version 1.2) prüft die AA-Intelligence-only-Tabelle (Pflichtspalten, verbotene Altblätter/Spalten, Pareto-Werte/Fills, Abruf-Frische, Formelfehler, Snapshot-/Inventurmarker); der Wochenprompt ruft ihn auf und nennt Verdikt und Befunde im Laufbericht.
+- **Commit-Regel:** Läufe committen nicht; die Prüfschritte in `automation/monthly-prompt.md` und die Skill-Anweisung verlangen keinen Commit mehr, die Änderungen bleiben zur Prüfung durch den Nutzer unversioniert. Commit und Push nur auf ausdrückliche Anweisung.
+- **Laufeintrag-Format:** Überschrift mit Laufdatum und Uhrzeit (`## Workbook-Refresh JJJJ-MM-TT HH:MM Europe/Berlin`), Zeile `- Lauf-ID: <Lauf-ID>` (Headless-Lauf: Lauf-ID aus der ersten Zeile des Auftrags; manuell: `manuell`) und Zeile `- Status: <SUCCESS|PARTIAL_SUCCESS|NO_UPDATE|FAILED>`; `tools/check_monthly_run_status.py` verknüpft Wrapper-Record und Memory-Eintrag über die Lauf-ID. Ein Memory-Eintrag am Fälligkeitstag (Montag) ohne Uhrzeit oder mit Uhrzeit vor 14:00 belegt keinen Lauf nach dem Termin; zukünftige Einträge zählen nicht.
+
 Lauf 2026-09-01 11:50 Europe/Berlin
 
 - Arbeitsmappe aktualisiert: `$HOME\Documents\Computer+Handy\AI-Grundsatz_u_Prompting\Preise (Online)\Preisvergleich OpenCode Go+Zen, Marktplätze.xlsx`
@@ -54,6 +68,7 @@ Eine Veröffentlichung nach außen findet nicht statt; kein Zugriff auf das Benu
 
 - Für den lokalen Bestand die Projektkopie `$HOME\Python-Projekte\automatisierter Benchmark-Abgleich\docs\Skill - LLM-Benchmark von LM-Studio Modellen.md` befolgen;
    die Projektlogik im Gitsubmodul `external\benchmarks\src\` (gepinnter Stand des Benchmarks-Projekts, Quelle `../Benchmarks`) bleibt maßgeblich.
+   *(überholt seit 17.12.2026: aktive Identitäts- und Matching-Logik in `automation/refresh_workbook.py`; `external/benchmarks` optional ohne aktive Nutzung, siehe Betriebspolicy-Stand oben.)*
 - Den dort beschriebenen Modellbestand scannen, OCR-, Embedding-, `mmproj*.gguf`-, MTP-, DSpark- und DFlash/Drafter-Hilfsmodelle ausschließen und nur eine positive Liste generativer Modelle übernehmen.
 - Jedes lokale Modell eindeutig als `Publisher/Modellname@Quantisierung` erfassen und zusätzlich GGUF-Größe, Kontextlänge sowie – sofern vorhanden – relevante Runtime-/Benchmark-Metadaten dokumentieren.
 - Die Basismodellfamilie aus LM-Studio-Bezeichnung, Dateipfad, Tags und Modellmetadaten ableiten. Quantisierte Modelle nicht als eigene unabhängige Qualitätsmessung ausgeben,
@@ -85,7 +100,7 @@ Eine Veröffentlichung nach außen findet nicht statt; kein Zugriff auf das Benu
 ## Produktionsreife Präzisierung ab 30.09.2026
 
 Die folgenden Regeln konkretisieren und, bei Widersprüchen, überschreiben die allgemeineren Regeln des aktualisierten Auftrags.
-Der monatliche Lauf ist **gestuft fail-closed**: Sicherheits-, Integritäts- und neue Identitäts-/Formelfehler blockieren den Gesamt-Lauf;
+Der Lauf ist **gestuft fail-closed** (Turnus seit 17.12.2026 wöchentlich; früherer monatlicher Turnus überholt): Sicherheits-, Integritäts- und neue Identitäts-/Formelfehler blockieren den Gesamt-Lauf;
 Ausfälle einzelner Datenquellen blockieren nur den betroffenen Bereich; einzelne unvollständige Modelle werden aus der betroffenen Auswertung ausgeschlossen.
 Die bestehende Arbeitsmappe bleibt bei einem Gesamt-Lauf-Blocker unverändert.
 
@@ -113,6 +128,7 @@ die tatsächlich gelieferte Gesamtzahl, eindeutige Modell-IDs sowie konsistente 
 
 - Artificial Analysis liefert zunächst drei priorisierte Gruppen: **Intelligence Index**, **Coding Index** und **Agentic Index**. Diese Gruppen sind zusammengesetzte Komposit-Indizes.
    Sie sind die primären Vergleichswerte und haben bei Konflikten, Überschneidungen oder unvollständiger Abdeckung Vorrang vor einzelnen Tests aus OpenRouter, Hugging Face oder anderen Quellen.
+   *(überholt seit 17.12.2026: aktiv nur Intelligence Index; Coding und Agentic veröffentlicht AA nicht mehr und bleiben `null`, siehe Betriebspolicy-Stand oben.)*
 - Die AA-Gruppen dürfen nicht durch einen einzelnen Test ersetzt oder aus einzelnen Fremdtests nachgebildet werden. Einzeltests dürfen nur als ergänzende, separat beschriftete Evidenz erscheinen.
 - Knowledge-Indizes werden für diese Arbeitsmappe grundsätzlich nicht erhoben, nicht gewichtet und nicht für die Pareto-Auswahl verwendet.
 - Für die getrennte Mathematik-Evidenz bevorzugen, sofern mit exakter Modellidentität und aktueller Version verfügbar: `MATH-500`, `AIME 2025`, `AIME 2026` und bedingt `GPQA Diamond`.
@@ -128,6 +144,7 @@ die tatsächlich gelieferte Gesamtzahl, eindeutige Modell-IDs sowie konsistente 
 - Berücksichtigt werden ausschließlich selbständige Hauptmodelle, keine Neben- oder Supportdateien. Es gibt keine zusätzliche, handgepflegte Ausschlusslogik:
    Für die Aufnahme ist die bestehende Projektlogik im Gitsubmodul `external\benchmarks\src\benchmark_config.py` maßgeblich, insbesondere `is_registry_candidate`, `is_support_file` und
    `is_support_model_record` sowie deren `BLACKLIST`/`EXCLUDE_KEYWORDS`.
+   *(überholt seit 17.12.2026: die aktive Logik liegt in `automation/refresh_workbook.py`; `external/benchmarks` ist optionales Submodul ohne aktive Nutzung, siehe Betriebspolicy-Stand oben.)*
 - Alle nicht blackgelisteten, selbständigen Hauptmodelle aufnehmen, auch wenn sie nicht in einer bevorzugten Benchmarkfamilie liegen.
    Keine zusätzlichen manuellen Ausschlüsse aufgrund von Größe, Vision-Fähigkeit, Modellname oder vermuteter Eignung erfinden. Supportdateien wie `mmproj`,
    DFlash/DSpark-Sidecars, MTP-Supportdateien und IMatrix-Artefakte bleiben aufgrund der Projektlogik ausgeschlossen;
@@ -136,6 +153,7 @@ die tatsächlich gelieferte Gesamtzahl, eindeutige Modell-IDs sowie konsistente 
    (kanonische Fundstelle im Projektordner; Ausgabe in `D:\LLM-Modelle\Llama-GGUF`).
 - Gitsubmodul 2026-11-03: Die gemeinsame Identitaets- und Inventarlogik kommt aus dem Gitsubmodul `external\benchmarks` (Quelle `../Benchmarks`, gepinnter Commit, flacher Klon).
    Nach jedem Commit auf `main` im Benchmarks-Projekt hebt dessen `post-commit`-Hook den Pointer hier automatisch an - die Bring-Schuld liegt beim Benchmarks-Projekt, das Verbraucherprojekt muss nichts selbst nachziehen. Der Monatslauf aktualisiert den Pointer vor dem Laufbeginn mit `git -c protocol.file.allow=always submodule update --remote external/benchmarks`. Nicht Teil des Submoduls ist `data/model_registry.yaml`, weil die Datei konkrete Nutzerpfade enthaelt und vom Privacy-Gate nicht versioniert werden darf; sie wird zur Laufzeit optional aus dem Benchmarks-Projekt gelesen, sonst greift der Quantisierungs-Fallback.
+   *(überholt seit 17.12.2026: `external/benchmarks` ist gepinntes, optionales Submodul ohne aktive Nutzung; die aktive Logik liegt in `automation/refresh_workbook.py`; der Wochenlauf aktualisiert den Pointer nicht und liest `model_registry.yaml` nicht, siehe Betriebspolicy-Stand oben.)*
 - **Inventur über das Pfadskript (03.11.2026):**
    Die lokalen Modelllisten erzeugt `pwsh -NoProfile -File automation\list-models.ps1` (kanonische Fundstelle im Projektordner, versioniert;
    die Ausgaben entstehen weiterhin in `D:\LLM-Modelle\Llama-GGUF`).
@@ -194,6 +212,7 @@ die tatsächlich gelieferte Gesamtzahl, eindeutige Modell-IDs sowie konsistente 
    Wird der optionale Transportfallback doch genutzt, akzeptiert `https://openrouter.ai/api/v1/benchmarks` auch den normalen `OPENROUTER_API_KEY`
    (am 03.11.2026 mit HTTP 200 fuer intelligence, coding und agentic verifiziert); ein eigener Management-Key ist damit optional.
    Schlüssel nur im jeweiligen Request einsetzen; niemals ausgeben, loggen oder persistieren.
+   *(überholt seit 17.12.2026: aktiv ist `/api/v1/models?max_price=2` ohne `category`/`zdr`; der OpenRouter-Transportfallback ist nicht mehr Teil des Ablaufs, siehe Betriebspolicy-Stand oben.)*
 - Aktuelle Providerpreise primär über den gefilterten OpenRouter-Katalog erfassen. Input, Output, Cached Read und Cached Write getrennt speichern, inklusive Einheit,
    Währung, Provider, exakter OpenRouter-Modell-ID, Modellvariante, Free-/Paid-Status, Abrufzeit und Evidenzstatus.
    `max_price` ist ausdrücklich kein Outputpreis-Limit; Outputkosten weiterhin aus dem gelieferten Modellpreisfeld erfassen.
@@ -266,6 +285,7 @@ die tatsächlich gelieferte Gesamtzahl, eindeutige Modell-IDs sowie konsistente 
 - OpenRouter-Bereich: gefilterter Request mit exakt `category=programming&max_price=1&zdr=true` erfolgreich, angefragte URL und Filter im Snapshot/Provenienzfeld festgehalten,
    Modell-IDs eindeutig, Preisfelder numerisch oder ausdrücklich leer, keine unbehandelten negativen Preise, Cachekomponenten getrennt, Short-Context-Auswahl nachvollziehbar.
    `max_price` wird als Promptpreis-Grenze behandelt, nicht als Outputpreisgrenze. OpenRouter-Benchmark-API und Management-Key sind kein aktives Gate.
+   *(überholt seit 17.12.2026: aktiv ist `/api/v1/models?max_price=2` ohne `category`/`zdr`; siehe Betriebspolicy-Stand oben.)*
 - LM-Studio-Bereich: Blacklist-/Supportdatei-Entscheidungen aus der Projektlogik, Reconciliation-Counts, eindeutige vollständige Identitäten und keine mehrdeutigen Joins.
    Mehrdeutige einzelne Modelle werden ausgeschlossen; ein globaler Joinfehler wird zum Gesamt-Lauf-Gate.
 - Benchmarkbereich: AA-Kompositwerte haben Vorrang, Knowledge-Spalten fehlen oder sind ausdrücklich out of scope, MATH-500/AIME/GPQA und HF MATH Level 5 bleiben quellen- und versionsgetrennt.

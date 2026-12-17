@@ -1,16 +1,17 @@
 <#
 .SYNOPSIS
-    Richtet die Windows-Aufgabe für den monatlichen Benchmark-Abgleich ein.
+    Richtet die Windows-Aufgabe fuer den woechentlichen Benchmark-Abgleich ein.
 
 .DESCRIPTION
-    OpenCode V2 hat keinen eigenen Cron. Diese Aufgabe löst am 1. des Monats um
+    OpenCode V2 hat keinen eigenen Cron. Diese Aufgabe loest montags um
     14:00 Uhr (Ortszeit) automation\start_monthly_run.ps1 aus, die den Lauf
-    headless über `opencode run` startet und Status/Protokoll unter
+    headless ueber `opencode run` startet und Status/Protokoll unter
     review\monthly-runs\ schreibt.
 
-    Die Anlage erfolgt über die COM-Schnittstelle der Aufgabenplanung
-    (Schedule.Service), weil New-ScheduledTaskTrigger in dieser
-    PowerShell-Version kein -Monthly kennt. Das Skript registriert die
+    Die Anlage erfolgt ueber die COM-Schnittstelle der Aufgabenplanung
+    (Schedule.Service). Die vorhandene COM-Mechanik wird beibehalten; ein
+    Wechsel zum Cmdlet New-ScheduledTaskTrigger ist nicht noetig, weil der
+    Wochen-Trigger ueber COM direkt gesetzt wird. Das Skript registriert die
     Aufgabe nur; es startet keinen Lauf. Mit -Remove wird sie entfernt.
 
 .EXAMPLE
@@ -20,6 +21,8 @@
     pwsh -NoProfile -File .\automation\register_monthly_task.ps1 -Remove
 #>
 param(
+    # TaskName bewusst unveraendert: ein erneutes Ausfuehren ueberschreibt die
+    # bestehende Windows-Aufgabe per TASK_CREATE_OR_UPDATE direkt.
     [string] $TaskName = 'Monatlicher Benchmark-Abgleich (OpenCode)',
     [switch] $Remove
 )
@@ -47,17 +50,20 @@ if ($Remove) {
     exit 0
 }
 
-# Naechster Monatsanfang 14:00 Uhr als Startgrenze des Monatstriggers.
+# Naechster Montag 14:00 Uhr als Startgrenze des Wochentriggers.
+# [int][DayOfWeek]::Monday = 1, Sonntag = 0.
 $now = Get-Date
-$start = Get-Date -Date ('{0:D4}-{1:D2}-01 14:00' -f $now.Year, $now.Month)
-if ($now -gt $start) { $start = $start.AddMonths(1) }
+$days = (1 - [int]$now.DayOfWeek + 7) % 7
+$start = $now.Date.AddHours(14).AddDays($days)
+if ($start -le $now) { $start = $start.AddDays(7) }
 
 $taskDef = $service.NewTask(0)
-$taskDef.RegistrationInfo.Description = 'Monatlicher Preis- und Benchmark-Abgleich ueber OpenCode (headless).'
+$taskDef.RegistrationInfo.Description = 'Woechentlicher Preis- und Benchmark-Abgleich ueber OpenCode (headless), montags 14:00 Uhr.'
 
-$trigger = $taskDef.Triggers.Create(4)  # TASK_TRIGGER_MONTHLY
+$trigger = $taskDef.Triggers.Create(3)  # TASK_TRIGGER_WEEKLY
 $trigger.StartBoundary = $start.ToString('yyyy-MM-ddTHH:mm:ss')
-$trigger.DaysOfMonth = 1
+$trigger.DaysOfWeek = 2  # Montag (Bitmaske: So=1, Mo=2, Di=4, ...)
+$trigger.WeeksInterval = 1
 $trigger.Enabled = $true
 
 $action = $taskDef.Actions.Create(0)  # TASK_ACTION_EXEC
