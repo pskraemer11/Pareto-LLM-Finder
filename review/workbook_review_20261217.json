@@ -1,0 +1,3534 @@
+{
+  "review_version": "1.2",
+  "workbook": "workbook\\Preisvergleich OpenCode Go+Zen, Marktplätze_aktualisiert_20261217_v2.xlsx",
+  "reviewed_at": "2026-12-17T17:49:55.322340+01:00",
+  "freshness_days": 31,
+  "verdict": "conformant",
+  "sheets": [
+    "whichllm - local Bench",
+    "Benchmarks",
+    "Vergleich Marktplätze",
+    "AA Intelligence vs OR Kosten",
+    "Kostenprofil OpenRouter",
+    "Datenquellen",
+    "LM Studio Status"
+  ],
+  "sheet_dimensions": {
+    "whichllm - local Bench": {
+      "rows": 1026,
+      "columns": 257
+    },
+    "Benchmarks": {
+      "rows": 43,
+      "columns": 257
+    },
+    "Vergleich Marktplätze": {
+      "rows": 345,
+      "columns": 23
+    },
+    "AA Intelligence vs OR Kosten": {
+      "rows": 111,
+      "columns": 27
+    },
+    "Kostenprofil OpenRouter": {
+      "rows": 13,
+      "columns": 10
+    },
+    "Datenquellen": {
+      "rows": 9,
+      "columns": 8
+    },
+    "LM Studio Status": {
+      "rows": 9,
+      "columns": 5
+    }
+  },
+  "zip_testzip": null,
+  "formula_error_count": 0,
+  "stale_date_count": 0,
+  "source_date_hits": [
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S5",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S6",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S7",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S8",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S9",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S10",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S11",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S12",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S13",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S14",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S15",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S16",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S17",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S18",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S19",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S20",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S21",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S22",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T22",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S23",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S24",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S25",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T25",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S26",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S27",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S28",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T28",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S29",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T29",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S30",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S31",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S32",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T32",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S33",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S34",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S35",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S36",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T36",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S37",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T37",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S38",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S39",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S40",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S41",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S42",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T42",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S43",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S44",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T44",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S45",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T45",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S46",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S47",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S48",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S49",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S50",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S51",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T51",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S52",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S53",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S54",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T54",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S55",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T55",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S56",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S57",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S58",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T58",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S59",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S60",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S61",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S62",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T62",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S63",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S64",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S65",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S66",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T66",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S67",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S68",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T68",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S69",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S70",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S71",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T71",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S72",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T72",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S73",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T73",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S74",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T74",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S75",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T75",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S76",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T76",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S77",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S78",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S79",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S80",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S81",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T81",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S82",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S83",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T83",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S84",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T84",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S85",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T85",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S86",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T86",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S87",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T87",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S88",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S89",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S90",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T90",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S91",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S92",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T92",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S93",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S94",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T94",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S95",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T95",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S96",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S97",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T97",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S98",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T98",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S99",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T99",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S100",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T100",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S101",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T101",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S102",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S103",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S104",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S105",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T105",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S106",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S107",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T107",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S108",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S109",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S110",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T110",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S111",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S112",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S113",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T113",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S114",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T114",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S115",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S116",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T116",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S117",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T117",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S118",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T118",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S119",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T119",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S120",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S121",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S122",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T122",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S123",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T123",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S124",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T124",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S125",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T125",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S126",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S127",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T127",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S128",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T128",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S129",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T129",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S130",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T130",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S131",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T131",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S132",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T132",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S133",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T133",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S134",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T134",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S135",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S136",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S137",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T137",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S138",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T138",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S139",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S140",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T140",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S141",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T141",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S142",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T142",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S143",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T143",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S144",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T144",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S145",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T145",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S146",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T146",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S147",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S148",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T148",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S149",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T149",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S150",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T150",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S151",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T151",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S152",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S153",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T153",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S154",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T154",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S155",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S156",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T156",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S157",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T157",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S158",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T158",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S159",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T159",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S160",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S161",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T161",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S162",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S163",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T163",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S164",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T164",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S165",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S166",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T166",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S167",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T167",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S168",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T168",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S169",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S170",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S171",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S172",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T172",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S173",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T173",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S174",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T174",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S175",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T175",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S176",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T176",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S177",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S178",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S179",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S180",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S181",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T181",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S182",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T182",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S183",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T183",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S184",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T184",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S185",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T185",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S186",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S187",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S188",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S189",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T189",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S190",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T190",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S191",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S192",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T192",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S193",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S194",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T194",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S195",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T195",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S196",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S197",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S198",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S199",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T199",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S200",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T200",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S201",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S202",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S203",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S204",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:34.765522+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "S205",
+      "column": "AA retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T206",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T207",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T208",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T209",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T210",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T211",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T212",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T213",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T214",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T215",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T216",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T217",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T218",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T219",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T220",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T221",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T222",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T223",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T224",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T225",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T226",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T227",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T228",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T229",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T230",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T231",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T232",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T233",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T234",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T235",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T236",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T237",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T238",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T239",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T240",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T241",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T242",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T243",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T244",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T245",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T246",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T247",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T248",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T249",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T250",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T251",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T252",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T253",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T254",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T255",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T256",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T257",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T258",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T259",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T260",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T261",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T262",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T263",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T264",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T265",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T266",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T267",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T268",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T269",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T270",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T271",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T272",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T273",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T274",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T275",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T276",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T277",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T278",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T279",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T280",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T281",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T282",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T283",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T284",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T285",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T286",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T287",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T288",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T289",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T290",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T291",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T292",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T293",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T294",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T295",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T296",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T297",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T298",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T299",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T300",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T301",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T302",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T303",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T304",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T305",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T306",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T307",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T308",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T309",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T310",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T311",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T312",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T313",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T314",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T315",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T316",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T317",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T318",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T319",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T320",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T321",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T322",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T323",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T324",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T325",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T326",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T327",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T328",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T329",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T330",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T331",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T332",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T333",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T334",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T335",
+      "column": "OR retrieved",
+      "age_days": "0"
+    },
+    {
+      "text": "2026-12-17T16:46:35.655575+00:00",
+      "date": "2026-12-17",
+      "sheet": "Vergleich Marktplätze",
+      "cell": "T336",
+      "column": "OR retrieved",
+      "age_days": "0"
+    }
+  ],
+  "findings": [],
+  "checks": {
+    "openpyxl_reopen": true,
+    "zip_integrity": true,
+    "formula_error_tokens": true,
+    "cost_formula_documentation": {
+      "openrouter": true,
+      "log": true,
+      "sample": false,
+      "empirical_derivation": true
+    },
+    "required_columns": true,
+    "forbidden_legacy_sheets": true,
+    "legacy_columns": true,
+    "pareto_values": true,
+    "retrieval_dates": true,
+    "render_check": "not_run_by_python_helper",
+    "semantic_conformance": "conformant"
+  }
+}
