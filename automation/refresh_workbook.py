@@ -150,7 +150,17 @@ def aa_identity(row: dict[str, Any]) -> tuple[str, str, str]:
     creator = provider_key((row.get("model_creator") or {}).get("name"))
     slug = str(row.get("slug") or "")
     name = str(row.get("name") or "")
-    return model_identity_key(slug or name), model_effort(f"{slug} {name}"), creator
+    slug_key = model_identity_key(slug or name)
+    name_key = model_identity_key(name)
+    key = slug_key
+    # AA sometimes puts the release version only in the display name while
+    # the slug stays versionless (e.g. slug deepseek-v4-1-flash, name
+    # "DeepSeek V4.1 Flash 1214"). Prefer the more specific name key when it
+    # extends the slug key by a numeric release suffix, so older OpenRouter
+    # versions with the same date-stripped canonical key are not matched.
+    if slug_key and name_key != slug_key and name_key.startswith(slug_key) and name_key[len(slug_key) :].isdigit():
+        key = name_key
+    return key, model_effort(f"{slug} {name}"), creator
 
 
 def or_identity(model: dict[str, Any]) -> tuple[str, str, str]:

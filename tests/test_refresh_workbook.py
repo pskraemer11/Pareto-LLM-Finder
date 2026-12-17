@@ -346,6 +346,54 @@ def test_build_aa_or_matches_primary_hit_unchanged() -> None:
     assert build_aa_or_matches([aa], [or_model])[id(aa)] == [or_model]
 
 
+def test_aa_identity_prefers_numeric_release_suffix_from_name() -> None:
+    from refresh_workbook import aa_identity
+
+    deepseek = {
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash 1214 (Max)",
+        "model_creator": {"name": "DeepSeek"},
+    }
+    assert aa_identity(deepseek)[0] == "deepseekv41flash1214"
+    command = {
+        "slug": "command-a-plus",
+        "name": "Command A+",
+        "model_creator": {"name": "Cohere"},
+    }
+    assert aa_identity(command)[0] == "commandaplus"
+
+
+def test_build_aa_or_matches_keeps_deepseek_release_versions_apart() -> None:
+    aa_1214 = {
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash 1214 (Max)",
+        "model_creator": {"name": "DeepSeek"},
+    }
+    aa_1017 = {
+        "slug": "deepseek-v4-1-flash-1017",
+        "name": "DeepSeek V4.1 Flash 1017 (Max)",
+        "model_creator": {"name": "DeepSeek"},
+    }
+    or_1214 = {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "canonical_slug": "deepseek/deepseek-v4.1-flash-20261214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+    }
+    or_1017 = {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+    }
+    or_0910 = {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
+        "name": "DeepSeek: DeepSeek V4.1 Flash",
+    }
+    matches = build_aa_or_matches([aa_1214, aa_1017], [or_1214, or_1017, or_0910])
+    assert matches[id(aa_1214)] == [or_1214]
+    assert matches[id(aa_1017)] == [or_1017]
+
+
 def test_build_aa_or_matches_provider_alias_fallback() -> None:
     aa = {
         "slug": "nvidia-nemotron-3-ultra-550b-a55b",
